@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "baseline": "d6fdee2545f2c090eac90793a7be44abded59eac",
+  "items": {
+    "skill:skills/palistor-field-mapping/SKILL.md": {
+      "fingerprint": "9a2f47eba3c948d3f77fa7da130c07b519891242ef2fa6900bb3f0552f2aa9e5",
+      "snapshot": {
+        "cube/core/mapping.ts": "2edbb168f58b193d0c1e8500416e5832cf8a4ccb3ab75823eedef7090f8f2816",
+        "skills/palistor-field-mapping/SKILL.md": "268a428c651e50397b397e39f71eba4aa2f6a217dbd7f0223021b054ab17ed54",
+        "store/constants.ts": "f890cabc82298b55061c8b7271afe8d52e6fe0941b72828f2091e2fc9b8d9f1b",
+        "store/defineFieldMapping.ts": "388c9c0a9e79cbb66894ee765cc8b81fd1c46013787e2fbc255eba6df4efc998"
+      },
+      "head": "edd62f9e66ee35407894285d05cc2a6731068ae5",
+      "outcome": "no-change",
+      "reason": "Release-only change for 0.1.1-cube.3: metadata.library_version on the five skills and the 'Targets palistor v' line in skills/palistor/SKILL.md; no guidance text changed. The guidance was reviewed against the sources of this version (6e831a5, 06aa4ae, c239cd8) in the review recorded with edd62f9; npm run typecheck:skills and npm run test:skills pass (58 checks, 17 expected failures).",
+      "evidence": [
+        "Changed: skills/palistor-field-mapping/SKILL.md at edd62f9e66ee35407894285d05cc2a6731068ae5"
+      ]
+    },
+    "skill:skills/palistor-flows/SKILL.md": {
+      "fingerprint": "dfc7da4b9143c6a36cf53f3a56c13eeead7822d37f6c1d45c094f0820bac5ea4",
+      "snapshot": {
+        "cube/core/flow.ts": "c4b4b0fa8aa0f75cb39f7917493886e2c55105ac23361b00a10f387f475bab1c",
+        "cube/defineFlow.ts": "2268691db49dda8b28488d025448775dfd6c70288d33f4de156100e54d3b765b",
+        "cube/react/usePalistor.ts": "846a7cf818b815330b2a457e42bce781cf208e9a3daaeb7da081686749ed110e",
+        "skills/palistor-flows/SKILL.md": "c3f5b31a70db303b985bd36c64b5cc2e99d541d66314fa8fade6a6c2973e45c5",
+        "skills/palistor-flows/references/flow-api.md": "cb851933afdb9924fc92098cdbed18b67365f8372b83c1ab215b39a028ebb0c9",
+        "store/flow/defineFlow.ts": "bce9fd63ae7627282aeeb80fb6ecf5f37f7cc47968cecae5d19e6b5b3f4c4f81"
+      },
+      "head": "edd62f9e66ee35407894285d05cc2a6731068ae5",
+      "outcome": "no-change",
+      "reason": "Release-only change for 0.1.1-cube.3: metadata.library_version on the five skills and the 'Targets palistor v' line in skills/palistor/SKILL.md; no guidance text changed. The guidance was reviewed against the sources of this version (6e831a5, 06aa4ae, c239cd8) in the review recorded with edd62f9; npm run typecheck:skills and npm run test:skills pass (58 checks, 17 expected failures).",
+      "evidence": [
+        "Changed: skills/palistor-flows/SKILL.md at edd62f9e66ee35407894285d05cc2a6731068ae5"
+      ]
+    },
+    "skill:skills/palistor-lists/SKILL.md": {
+      "fingerprint": "6e7ab54ee040226a25ebbfdbc6c334be3d21dd2e3c59419ed1b022a1e826df34",
+      "snapshot": {
+        "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
+        "cube/core/filter.ts": "7980c046fb034b6abc63762056712d41c6faf9f18fc2658cd36117d220effb14",
+        "cube/core/hub.ts": "186f0bb70456361d64ea47c6903a4c080b3fd0cd3c19c3fda0ef3b973bb009c2",
+        "cube/core/listCube.ts": "613665819048fadd89494ea90d04f69e1d0b245668ab0806887ca912da76f3de",
+        "cube/core/node.ts": "6be1c0613f7751ee3f5a7dbdbfb22b578d1ad31c80597582710744d785ea2b0d",
+        "cube/core/pagination.ts": "32ceb8a63af6a1264cceb744af36ccae1862291a6bbd3b53d67dc00683cc71ee",
+        "cube/core/registry.ts": "778494e866e34b8ff680834131511840669f6f59bc60105b5f17685501e0595d",
+        "cube/core/resolve.ts": "3fb87a92acb0ea23e0eb032f4dccc446b5a616ec5814000f6877e5db013908dd",
+        "cube/core/sort.ts": "fb44b531a573ecd4f9b80df5ea55d281f6039ec86dc58c0f5638a47236695422",
+        "cube/defineList.ts": "ea53adaec3a89262ea3d40e8007485744e91ed4a73bb86d80f61de782cc61b87",
+        "cube/react/useForm.ts": "78c489fcd1635d45a6af39a7852227bc505f1602da6c60dccc24e5cbea85efa3",
+        "cube/react/usePalistor.ts": "846a7cf818b815330b2a457e42bce781cf208e9a3daaeb7da081686749ed110e",
+        "react/useForm.ts": "01f4afc6605ad34e9f26cbccc43f7488fc26c6db066256fd79624a084eaff94f",
+        "skills/palistor-lists/SKILL.md": "2ef77e4aaaec78cca01ade7189c97a855eb9ce3c0163fe262b4d5f90012d303d",
+        "skills/palistor-lists/references/entity-editing.md": "e145b654f3d67b60af057c861c4e2213523fdd658c4284691faa3f0d51ee7fa6",
+        "skills/palistor-lists/references/filtering.md": "4698cf6168e483ef245c2942aa1dc50f6012c70aadc704fbcd4a945501444e6a",
+        "skills/palistor-lists/references/list-api.md": "e508e01ac35a6f7650889764024ecb5e7d39d2936ca18493cd4bb8f2259edca4",
+        "skills/palistor-lists/references/pagination.md": "b9f330ca612b6253ee677284968ae563e1367f3dccea8e92ce7d8ab081737635",
+        "skills/palistor-lists/references/sorting.md": "9ef6e3ec63c0b4933890fe28ccd5fe07f40c0e39a9d00c81299fdd3cae332eb0",
+        "store/defineList.ts": "eae2bba663a061e24e0b0db54e19f6e38fc0085833bf53780bd6ecc7ae6e2dda",
+        "store/pagination/types.ts": "3e3ef8e8f7928b9ca1822746c40ed5fca13fe67a8c9e9cd240a14240b95e2118",
+        "store/store/types.ts": "d1cab747a9a44216a05c6de19cf9d57199dedea031afa31d99a77534050afef8"
+      },
+      "head": "7572329899a34b8399a0ea5e33a59f9051cc1f01",
+      "outcome": "updated",
+      "reason": "Release audit of 0.1.1-cube.3 (skill_spec.md, batch 7): eleven statements in sorting.md, filtering.md, pagination.md and SKILL.md corrected against cube/** (legacy-entry claims removed, dirOf, re-render with memo, dotted keys need { by } in a typed template, compare and staleTime caveats, manual-mode set/clear with an automatic field, $all/$toParams typing, initialData, keepPreviousData pager, persist restore and flush conditions); queryKey caveat added for server filter and sort.",
+      "evidence": [
+        "cube/core/filter.ts (setFields, issue, apply), cube/core/sort.ts (dirOf, parse, comparator), cube/core/pagination.ts (computeKey, retrigger, ensureFamily, hasNextPage, hasPrevPage, seed), cube/core/persist.ts (save, fetchingPage), cube/core/config.ts (isDirtyValue), cube/exports/store/store.ts, store/store/types.ts (FilterBlock, TemplateConfig), cube/react/sort.react.test.tsx (memo row); release-audit probes (queryKey: 0 requests for filter.set and sort.toggle); strict compile of 74 fences; intent validate."
+      ]
+    },
+    "skill:skills/palistor/SKILL.md": {
+      "fingerprint": "06f9fde14de116ea1a5f7da38524d9370cbc7faf38cc88cfc1af37d223f10a81",
+      "snapshot": {
+        "cube/core/config.ts": "835df88b1f5e75ba07c3dbfef16886eb330f2d2de8985ca67011651e704c4703",
+        "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
+        "cube/core/hub.ts": "186f0bb70456361d64ea47c6903a4c080b3fd0cd3c19c3fda0ef3b973bb009c2",
+        "cube/core/node.ts": "6be1c0613f7751ee3f5a7dbdbfb22b578d1ad31c80597582710744d785ea2b0d",
+        "cube/core/persist.ts": "83b09d5ee7fb175b2472cbbdd0b1627d8fc0fed821dbd6f1ddbcbe44f1a3de6b",
+        "cube/core/resolve.ts": "3fb87a92acb0ea23e0eb032f4dccc446b5a616ec5814000f6877e5db013908dd",
+        "cube/index.ts": "bb0a63a5d78eb2db3368eb3c769ac35fa032a15b796117ef9977cd6ff7bd1c0c",
+        "cube/palistor.ts": "dfd8b394828573ad0f0a95a9ad1445cdd673d44dd0ff2cdb92b4791ff7acc069",
+        "cube/react/useForm.ts": "78c489fcd1635d45a6af39a7852227bc505f1602da6c60dccc24e5cbea85efa3",
+        "cube/react/useNotifier.ts": "17c19482fc27a1e5aeeb18452bd977b52dac34a9da5ea78d306452152a587fb9",
+        "cube/react/usePalistor.ts": "846a7cf818b815330b2a457e42bce781cf208e9a3daaeb7da081686749ed110e",
+        "cube/react/usePersist.ts": "5cd849e559b807ac085464b38da6b76f15289eae4dcb93916ad5744cefdd20c8",
+        "cube/react/useStoreContext.ts": "58f2a3e7be4dbccaa7bcde2061718cb2d50ea412918bd9ef46dc4705f432b52f",
+        "cube/react/useTranslator.ts": "97fbdebfb0adb7aee4720305ece698ffa47a69c949815e0af19a2a7c02312b5c",
+        "cube/types.ts": "5e14db630cb76b45576626f187ae6ef765684872f831d5d72ff89afbaf19cb65",
+        "index.ts": "e89f0234c4483f7829d788d27c56245ffca8f03cc50e9eec808cbf6f922add63",
+        "react/useForm.ts": "01f4afc6605ad34e9f26cbccc43f7488fc26c6db066256fd79624a084eaff94f",
+        "skills/palistor/SKILL.md": "e46ae04d57382989b62193376eb455bf22e23df36397490f71b1082dffcc5391",
+        "skills/palistor/references/async-resolve.md": "02dd1ce2b253b4a06c6125206bc9c265e54cf72cc4e2825d9866cee2049d600e",
+        "skills/palistor/references/config-options.md": "b93f57bdda71385a371e683a70c3e9a4c06d1677b86ffe4796bf96716f1f34cf",
+        "skills/palistor/references/integrations.md": "5531b9a2a7dfa4d66cd9a59784ef275bfd23d5e4878eb898de62ee733af075fe",
+        "skills/palistor/references/proxy-api.md": "3465a8b2727464cd6dee28758e3ed1b21897faa6a38561b2167a906f4934b1ff",
+        "skills/palistor/references/typescript.md": "db1986233148f4b5d5de5770ab6b88ad08b3d885b1933f867f54e2a157aa80ef",
+        "store/persist/types.ts": "14da386af601f02137e586a31843480b696b0bbbe80f5bb355bccf45d20de4df",
+        "store/resolvePipeline/types.ts": "ded83d82da1298a254699b3b913de44da45e7bc489a00ce729b97d59fc1d57d5",
+        "store/store/palistor.ts": "e60967a11853dcae933f2b55b4961077de538bedfab3bb56eceeed9032d0e4bf",
+        "store/store/types.ts": "d1cab747a9a44216a05c6de19cf9d57199dedea031afa31d99a77534050afef8"
+      },
+      "head": "edd62f9e66ee35407894285d05cc2a6731068ae5",
+      "outcome": "no-change",
+      "reason": "Release-only change for 0.1.1-cube.3: metadata.library_version on the five skills and the 'Targets palistor v' line in skills/palistor/SKILL.md; no guidance text changed. The guidance was reviewed against the sources of this version (6e831a5, 06aa4ae, c239cd8) in the review recorded with edd62f9; npm run typecheck:skills and npm run test:skills pass (58 checks, 17 expected failures).",
+      "evidence": [
+        "Changed: skills/palistor/SKILL.md at edd62f9e66ee35407894285d05cc2a6731068ae5"
+      ]
+    },
+    "planning:skills/_artifacts": {
+      "fingerprint": "8d283ea686ab2eff013da4c171abf90ba1c48e4adba3735ac27735587bea4f9f",
+      "snapshot": {
+        "cube/core/config.ts": "835df88b1f5e75ba07c3dbfef16886eb330f2d2de8985ca67011651e704c4703",
+        "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
+        "cube/core/filter.ts": "7980c046fb034b6abc63762056712d41c6faf9f18fc2658cd36117d220effb14",
+        "cube/core/flow.ts": "c4b4b0fa8aa0f75cb39f7917493886e2c55105ac23361b00a10f387f475bab1c",
+        "cube/core/hub.ts": "186f0bb70456361d64ea47c6903a4c080b3fd0cd3c19c3fda0ef3b973bb009c2",
+        "cube/core/listCube.ts": "613665819048fadd89494ea90d04f69e1d0b245668ab0806887ca912da76f3de",
+        "cube/core/mapping.ts": "2edbb168f58b193d0c1e8500416e5832cf8a4ccb3ab75823eedef7090f8f2816",
+        "cube/core/node.ts": "6be1c0613f7751ee3f5a7dbdbfb22b578d1ad31c80597582710744d785ea2b0d",
+        "cube/core/pagination.ts": "32ceb8a63af6a1264cceb744af36ccae1862291a6bbd3b53d67dc00683cc71ee",
+        "cube/core/persist.ts": "83b09d5ee7fb175b2472cbbdd0b1627d8fc0fed821dbd6f1ddbcbe44f1a3de6b",
+        "cube/core/registry.ts": "778494e866e34b8ff680834131511840669f6f59bc60105b5f17685501e0595d",
+        "cube/core/resolve.ts": "3fb87a92acb0ea23e0eb032f4dccc446b5a616ec5814000f6877e5db013908dd",
+        "cube/core/restore.ts": "97cd7541c617d0aa7058d6204ef708260055d3626e39ba593f8a9735c4f3aafd",
+        "cube/core/sort.ts": "fb44b531a573ecd4f9b80df5ea55d281f6039ec86dc58c0f5638a47236695422",
+        "cube/defineFlow.ts": "2268691db49dda8b28488d025448775dfd6c70288d33f4de156100e54d3b765b",
+        "cube/defineList.ts": "ea53adaec3a89262ea3d40e8007485744e91ed4a73bb86d80f61de782cc61b87",
+        "cube/index.ts": "bb0a63a5d78eb2db3368eb3c769ac35fa032a15b796117ef9977cd6ff7bd1c0c",
+        "cube/palistor.ts": "dfd8b394828573ad0f0a95a9ad1445cdd673d44dd0ff2cdb92b4791ff7acc069",
+        "cube/react/provider.tsx": "53aeb679ea77ad335ecd25591a54f02babc0f08bcfbb23193243051d10c2e6d9",
+        "cube/react/useForm.ts": "78c489fcd1635d45a6af39a7852227bc505f1602da6c60dccc24e5cbea85efa3",
+        "cube/react/useNotifier.ts": "17c19482fc27a1e5aeeb18452bd977b52dac34a9da5ea78d306452152a587fb9",
+        "cube/react/usePalistor.ts": "846a7cf818b815330b2a457e42bce781cf208e9a3daaeb7da081686749ed110e",
+        "cube/react/usePersist.ts": "5cd849e559b807ac085464b38da6b76f15289eae4dcb93916ad5744cefdd20c8",
+        "cube/react/useStoreContext.ts": "58f2a3e7be4dbccaa7bcde2061718cb2d50ea412918bd9ef46dc4705f432b52f",
+        "cube/react/useTranslator.ts": "97fbdebfb0adb7aee4720305ece698ffa47a69c949815e0af19a2a7c02312b5c",
+        "cube/types.ts": "5e14db630cb76b45576626f187ae6ef765684872f831d5d72ff89afbaf19cb65",
+        "index.ts": "e89f0234c4483f7829d788d27c56245ffca8f03cc50e9eec808cbf6f922add63",
+        "react/useForm.ts": "01f4afc6605ad34e9f26cbccc43f7488fc26c6db066256fd79624a084eaff94f",
+        "skills/_artifacts/domain_map.yaml": "76689b45c9f59af0555af04e46e5f32146763d5ef31a0f32856be166b68a702e",
+        "skills/_artifacts/skill_spec.md": "2db365b83c1169e2cf5f59c67bc16e73704a40995af80dc73b5c5c5b4d5bb0c1",
+        "skills/_artifacts/skill_tree.yaml": "50e4deacd84f9f766eee29c47989c680ec50b4d96263a854ffa063e417915983",
+        "skills/palistor-field-mapping/SKILL.md": "268a428c651e50397b397e39f71eba4aa2f6a217dbd7f0223021b054ab17ed54",
+        "skills/palistor-flows/SKILL.md": "c3f5b31a70db303b985bd36c64b5cc2e99d541d66314fa8fade6a6c2973e45c5",
+        "skills/palistor-flows/references/flow-api.md": "cb851933afdb9924fc92098cdbed18b67365f8372b83c1ab215b39a028ebb0c9",
+        "skills/palistor-lists/SKILL.md": "2ef77e4aaaec78cca01ade7189c97a855eb9ce3c0163fe262b4d5f90012d303d",
+        "skills/palistor-lists/references/entity-editing.md": "e145b654f3d67b60af057c861c4e2213523fdd658c4284691faa3f0d51ee7fa6",
+        "skills/palistor-lists/references/filtering.md": "4698cf6168e483ef245c2942aa1dc50f6012c70aadc704fbcd4a945501444e6a",
+        "skills/palistor-lists/references/list-api.md": "e508e01ac35a6f7650889764024ecb5e7d39d2936ca18493cd4bb8f2259edca4",
+        "skills/palistor-lists/references/pagination.md": "b9f330ca612b6253ee677284968ae563e1367f3dccea8e92ce7d8ab081737635",
+        "skills/palistor-lists/references/sorting.md": "9ef6e3ec63c0b4933890fe28ccd5fe07f40c0e39a9d00c81299fdd3cae332eb0",
+        "skills/palistor-ssr/SKILL.md": "3ad871026400269d8ac183da1eefea03667afdb6b473979fc9561dc259b55fed",
+        "skills/palistor/SKILL.md": "e46ae04d57382989b62193376eb455bf22e23df36397490f71b1082dffcc5391",
+        "skills/palistor/references/async-resolve.md": "02dd1ce2b253b4a06c6125206bc9c265e54cf72cc4e2825d9866cee2049d600e",
+        "skills/palistor/references/config-options.md": "b93f57bdda71385a371e683a70c3e9a4c06d1677b86ffe4796bf96716f1f34cf",
+        "skills/palistor/references/integrations.md": "5531b9a2a7dfa4d66cd9a59784ef275bfd23d5e4878eb898de62ee733af075fe",
+        "skills/palistor/references/proxy-api.md": "3465a8b2727464cd6dee28758e3ed1b21897faa6a38561b2167a906f4934b1ff",
+        "skills/palistor/references/typescript.md": "db1986233148f4b5d5de5770ab6b88ad08b3d885b1933f867f54e2a157aa80ef",
+        "store/constants.ts": "f890cabc82298b55061c8b7271afe8d52e6fe0941b72828f2091e2fc9b8d9f1b",
+        "store/defineFieldMapping.ts": "388c9c0a9e79cbb66894ee765cc8b81fd1c46013787e2fbc255eba6df4efc998",
+        "store/defineList.ts": "eae2bba663a061e24e0b0db54e19f6e38fc0085833bf53780bd6ecc7ae6e2dda",
+        "store/flow/defineFlow.ts": "bce9fd63ae7627282aeeb80fb6ecf5f37f7cc47968cecae5d19e6b5b3f4c4f81",
+        "store/pagination/types.ts": "3e3ef8e8f7928b9ca1822746c40ed5fca13fe67a8c9e9cd240a14240b95e2118",
+        "store/persist/types.ts": "14da386af601f02137e586a31843480b696b0bbbe80f5bb355bccf45d20de4df",
+        "store/resolvePipeline/types.ts": "ded83d82da1298a254699b3b913de44da45e7bc489a00ce729b97d59fc1d57d5",
+        "store/store/palistor.ts": "e60967a11853dcae933f2b55b4961077de538bedfab3bb56eceeed9032d0e4bf",
+        "store/store/types.ts": "d1cab747a9a44216a05c6de19cf9d57199dedea031afa31d99a77534050afef8"
+      },
+      "head": "7572329899a34b8399a0ea5e33a59f9051cc1f01",
+      "outcome": "updated",
+      "reason": "Batch 7 recorded: domain_map.yaml header and three gaps (queryKey drops filter and sort, groups in a typed template, Clear all next to an automatic field); skill_spec.md Remaining Gaps rows, the version row resolved at 7572329, and the Batch 7 section; skill_tree.yaml unchanged because no skill, reference or source was added.",
+      "evidence": [
+        "skills/_artifacts/domain_map.yaml, skills/_artifacts/skill_spec.md (Batch 7), skills/_artifacts/skill_tree.yaml (unchanged)."
+      ]
+    },
+    "skill:skills/palistor-ssr/SKILL.md": {
+      "fingerprint": "754f593729893a05c21ed9606e43d29138d2cc7736ef418b32057735c1ce27ae",
+      "snapshot": {
+        "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
+        "cube/core/flow.ts": "c4b4b0fa8aa0f75cb39f7917493886e2c55105ac23361b00a10f387f475bab1c",
+        "cube/core/hub.ts": "186f0bb70456361d64ea47c6903a4c080b3fd0cd3c19c3fda0ef3b973bb009c2",
+        "cube/core/listCube.ts": "613665819048fadd89494ea90d04f69e1d0b245668ab0806887ca912da76f3de",
+        "cube/core/node.ts": "6be1c0613f7751ee3f5a7dbdbfb22b578d1ad31c80597582710744d785ea2b0d",
+        "cube/core/pagination.ts": "32ceb8a63af6a1264cceb744af36ccae1862291a6bbd3b53d67dc00683cc71ee",
+        "cube/core/resolve.ts": "3fb87a92acb0ea23e0eb032f4dccc446b5a616ec5814000f6877e5db013908dd",
+        "cube/core/restore.ts": "97cd7541c617d0aa7058d6204ef708260055d3626e39ba593f8a9735c4f3aafd",
+        "cube/palistor.ts": "dfd8b394828573ad0f0a95a9ad1445cdd673d44dd0ff2cdb92b4791ff7acc069",
+        "cube/react/provider.tsx": "53aeb679ea77ad335ecd25591a54f02babc0f08bcfbb23193243051d10c2e6d9",
+        "cube/react/usePalistor.ts": "846a7cf818b815330b2a457e42bce781cf208e9a3daaeb7da081686749ed110e",
+        "cube/types.ts": "5e14db630cb76b45576626f187ae6ef765684872f831d5d72ff89afbaf19cb65",
+        "skills/palistor-ssr/SKILL.md": "3ad871026400269d8ac183da1eefea03667afdb6b473979fc9561dc259b55fed"
+      },
+      "head": "edd62f9e66ee35407894285d05cc2a6731068ae5",
+      "outcome": "no-change",
+      "reason": "Release-only change for 0.1.1-cube.3: metadata.library_version on the five skills and the 'Targets palistor v' line in skills/palistor/SKILL.md; no guidance text changed. The guidance was reviewed against the sources of this version (6e831a5, 06aa4ae, c239cd8) in the review recorded with edd62f9; npm run typecheck:skills and npm run test:skills pass (58 checks, 17 expected failures).",
+      "evidence": [
+        "Changed: skills/palistor-ssr/SKILL.md at edd62f9e66ee35407894285d05cc2a6731068ae5"
+      ]
+    },
+    "source:cube/core/index.ts": {
+      "fingerprint": "5cccf8732c880d2001c0713ec20c446eb3c3acc99de881ab6174fa43672fdd4f",
+      "snapshot": {
+        "cube/core/index.ts": "00c0c71982e7e0f36be8e011cb3679b6bce1a1faa460d8a7e5a56290a8f63871"
+      },
+      "head": "617edd100fa27e187038447e364434ba0887f659",
+      "outcome": "no-change",
+      "reason": "Internal barrel only: it re-exports SORT_STATE_KEYS and SortCube for cube/react/useForm.ts. Not a public entry and no behavior of its own; the behavior is documented in palistor-lists (sorting reference), whose sources include cube/core/sort.ts and cube/core/node.ts.",
+      "evidence": [
+        "git diff b97de98 HEAD -- cube/core/index.ts (two export lines). Source: 6e831a5 (client sort), 06aa4ae (filter $apply), c239cd8 (server sort); HEAD 617edd1 adds app-demo only (review-ignored)."
+      ]
+    },
+    "source:cube/exports/react/useForm.ts": {
+      "fingerprint": "4173174ecb84a132eda86fba34e302efcc19aa4f7c9a99607fb912e1934ee4a4",
+      "snapshot": {
+        "cube/exports/react/useForm.ts": "eec462a1e499b84233de48fc290c1646b7b2c0193f9e062ec96af2db410ca8e2"
+      },
+      "head": "617edd100fa27e187038447e364434ba0887f659",
+      "outcome": "no-change",
+      "reason": "Only the header comment changed (it now mentions the sort-node overload of cube/types.ts); the file still re-exports useForm from cube/index.ts. The subpath export palistor/react/useForm is outside the assessed scope (skill_spec.md, 'Assessed scope'), and no skill documents this file.",
+      "evidence": [
+        "git diff b97de98 HEAD -- cube/exports/react/useForm.ts (one comment line). Source: 6e831a5 (client sort), 06aa4ae (filter $apply), c239cd8 (server sort); HEAD 617edd1 adds app-demo only (review-ignored)."
+      ]
+    },
+    "source:cube/core/memo.ts": {
+      "fingerprint": "cae391902b11fb181a198f01c40976866111d1e6591788087d5009ef6ae36d91",
+      "snapshot": {
+        "cube/core/memo.ts": "e82e9a2aa9d263177b777122b018b5dfea24b6363fd52accc38d82351730c872"
+      },
+      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "outcome": "no-change",
+      "reason": "Internal lazy memo. No skill describes it or contradicts it. Its one consumer-visible effect, the error 'computed cycle (a computed value reads itself)', is not covered by the skills; the message names the cause.",
+      "evidence": [
+        "cube/core/memo.ts: Memo.get",
+        "grep over skills/palistor*: no statement about memoization or computed cycles"
+      ]
+    },
+    "source:cube/core/track.ts": {
+      "fingerprint": "90afeab3800af8a64a306540171c2fee5b16b0ab4aaab7e2b51faa1a1d7ff65c",
+      "snapshot": {
+        "cube/core/track.ts": "9380cbf460177fb222eec40a99cf6a446cd968d7f7b295942e83bcfbf9a9e515"
+      },
+      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "outcome": "no-change",
+      "reason": "Internal dependency tracking. The skills only say that reads are tracked automatically, which is what Observer/track do.",
+      "evidence": [
+        "cube/core/track.ts: Observer, track, observe",
+        "skills/palistor-lists/references/list-api.md:34 (resolve.deps)"
+      ]
+    },
+    "source:cube/exports/react/useNotifier.ts": {
+      "fingerprint": "01f0a2bf96cf42ee0e3a0eebcb8032d9081e1738c58037815b61d1ebbac32f96",
+      "snapshot": {
+        "cube/exports/react/useNotifier.ts": "c7167e0861cd62428508d8940111c7fe20e20521d55904cbcf7413f6cfbdf1f6"
+      },
+      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "outcome": "no-change",
+      "reason": "Re-export of the same symbol from cube/index; the skills import only from the package root \"palistor\", so no guidance names this entry.",
+      "evidence": [
+        "cube/exports/react/useNotifier.ts",
+        "grep over skills/palistor*: every import is from \"palistor\""
+      ]
+    },
+    "source:cube/exports/react/usePersist.ts": {
+      "fingerprint": "11311e2c4af3c627de4174e3f61dfe79ce9c21fefc166f24c0db18bcd8d3c68e",
+      "snapshot": {
+        "cube/exports/react/usePersist.ts": "bc306f8cc50ef478b4db8e72fc7e22c2b28bec8822be1b2fe3b27f0bea8b2703"
+      },
+      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "outcome": "no-change",
+      "reason": "Re-export of the same symbol from cube/index; the skills import only from the package root \"palistor\", so no guidance names this entry.",
+      "evidence": [
+        "cube/exports/react/usePersist.ts",
+        "grep over skills/palistor*: every import is from \"palistor\""
+      ]
+    },
+    "source:cube/exports/react/useTranslator.ts": {
+      "fingerprint": "0672c72525eb1372704406eb16cf1888c64e8b4f8e6e914580a07eacdd431d6e",
+      "snapshot": {
+        "cube/exports/react/useTranslator.ts": "22103f8406ed9cae955ba1e9cd791a03841bffd8731bdde5cc3b72348bf5a98b"
+      },
+      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "outcome": "no-change",
+      "reason": "Re-export of the same symbol from cube/index; the skills import only from the package root \"palistor\", so no guidance names this entry.",
+      "evidence": [
+        "cube/exports/react/useTranslator.ts",
+        "grep over skills/palistor*: every import is from \"palistor\""
+      ]
+    },
+    "source:cube/exports/store/persist.ts": {
+      "fingerprint": "3eef29ff466c6bcc000a78c770174eeed3c29856c2874524d6f0541514c15c0a",
+      "snapshot": {
+        "cube/exports/store/persist.ts": "e09b6552b21a13425fbb2cc8dc3213f3e5d082e9ee4e59f0d4abae6c34d338ac"
+      },
+      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "outcome": "no-change",
+      "reason": "Drivers re-exported from cube/index, PersistManager as a type only. The skills take the drivers from the package root and never mention PersistManager.",
+      "evidence": [
+        "cube/exports/store/persist.ts",
+        "skills/palistor/references/integrations.md:16"
+      ]
+    },
+    "source:cube/exports/store/store.ts": {
+      "fingerprint": "b364211ba524b9b0973811352a0657e0ba0cf0f4ac693f7b65d3488308ef0c28",
+      "snapshot": {
+        "cube/exports/store/store.ts": "81ee1f43d370e097eecebb8b5974cd7efdfa0ca29638ea8ec298ba1ad43b10c9"
+      },
+      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "outcome": "no-change",
+      "reason": "Re-export of Palistor and the store's public types. The skills import only from the package root.",
+      "evidence": [
+        "cube/exports/store/store.ts",
+        "grep over skills/palistor*: every import is from \"palistor\""
+      ]
+    },
+    "source:index.store.ts": {
+      "fingerprint": "f0b4f8d136dcb833ec54fd80a7f1416b91a827a3de4cfee3fe90785e3c4530ab",
+      "snapshot": {
+        "index.store.ts": "fe895c2bec22416c118926b3c6f820f47a53f93022b7d8bdba0b6ca7fcabf1b6"
+      },
+      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "outcome": "out-of-scope",
+      "reason": "Entry of the old store implementation for the contract tests and the demo's store mode; not in package.json exports and not in tsconfig.build.json.",
+      "evidence": [
+        "package.json: exports",
+        "tsconfig.build.json: include"
+      ]
+    }
+  }
+}
