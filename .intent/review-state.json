@@ -219,6 +219,110 @@
       "evidence": [
         "git diff b97de98 HEAD -- cube/exports/react/useForm.ts (one comment line). Source: 6e831a5 (client sort), 06aa4ae (filter $apply), c239cd8 (server sort); HEAD 617edd1 adds app-demo only (review-ignored)."
       ]
+    },
+    "source:cube/core/memo.ts": {
+      "fingerprint": "cae391902b11fb181a198f01c40976866111d1e6591788087d5009ef6ae36d91",
+      "snapshot": {
+        "cube/core/memo.ts": "e82e9a2aa9d263177b777122b018b5dfea24b6363fd52accc38d82351730c872"
+      },
+      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "outcome": "no-change",
+      "reason": "Internal lazy memo. No skill describes it or contradicts it. Its one consumer-visible effect, the error 'computed cycle (a computed value reads itself)', is not covered by the skills; the message names the cause.",
+      "evidence": [
+        "cube/core/memo.ts: Memo.get",
+        "grep over skills/palistor*: no statement about memoization or computed cycles"
+      ]
+    },
+    "source:cube/core/track.ts": {
+      "fingerprint": "90afeab3800af8a64a306540171c2fee5b16b0ab4aaab7e2b51faa1a1d7ff65c",
+      "snapshot": {
+        "cube/core/track.ts": "9380cbf460177fb222eec40a99cf6a446cd968d7f7b295942e83bcfbf9a9e515"
+      },
+      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "outcome": "no-change",
+      "reason": "Internal dependency tracking. The skills only say that reads are tracked automatically, which is what Observer/track do.",
+      "evidence": [
+        "cube/core/track.ts: Observer, track, observe",
+        "skills/palistor-lists/references/list-api.md:34 (resolve.deps)"
+      ]
+    },
+    "source:cube/exports/react/useNotifier.ts": {
+      "fingerprint": "01f0a2bf96cf42ee0e3a0eebcb8032d9081e1738c58037815b61d1ebbac32f96",
+      "snapshot": {
+        "cube/exports/react/useNotifier.ts": "c7167e0861cd62428508d8940111c7fe20e20521d55904cbcf7413f6cfbdf1f6"
+      },
+      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "outcome": "no-change",
+      "reason": "Re-export of the same symbol from cube/index; the skills import only from the package root \"palistor\", so no guidance names this entry.",
+      "evidence": [
+        "cube/exports/react/useNotifier.ts",
+        "grep over skills/palistor*: every import is from \"palistor\""
+      ]
+    },
+    "source:cube/exports/react/usePersist.ts": {
+      "fingerprint": "11311e2c4af3c627de4174e3f61dfe79ce9c21fefc166f24c0db18bcd8d3c68e",
+      "snapshot": {
+        "cube/exports/react/usePersist.ts": "bc306f8cc50ef478b4db8e72fc7e22c2b28bec8822be1b2fe3b27f0bea8b2703"
+      },
+      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "outcome": "no-change",
+      "reason": "Re-export of the same symbol from cube/index; the skills import only from the package root \"palistor\", so no guidance names this entry.",
+      "evidence": [
+        "cube/exports/react/usePersist.ts",
+        "grep over skills/palistor*: every import is from \"palistor\""
+      ]
+    },
+    "source:cube/exports/react/useTranslator.ts": {
+      "fingerprint": "0672c72525eb1372704406eb16cf1888c64e8b4f8e6e914580a07eacdd431d6e",
+      "snapshot": {
+        "cube/exports/react/useTranslator.ts": "22103f8406ed9cae955ba1e9cd791a03841bffd8731bdde5cc3b72348bf5a98b"
+      },
+      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "outcome": "no-change",
+      "reason": "Re-export of the same symbol from cube/index; the skills import only from the package root \"palistor\", so no guidance names this entry.",
+      "evidence": [
+        "cube/exports/react/useTranslator.ts",
+        "grep over skills/palistor*: every import is from \"palistor\""
+      ]
+    },
+    "source:cube/exports/store/persist.ts": {
+      "fingerprint": "3eef29ff466c6bcc000a78c770174eeed3c29856c2874524d6f0541514c15c0a",
+      "snapshot": {
+        "cube/exports/store/persist.ts": "e09b6552b21a13425fbb2cc8dc3213f3e5d082e9ee4e59f0d4abae6c34d338ac"
+      },
+      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "outcome": "no-change",
+      "reason": "Drivers re-exported from cube/index, PersistManager as a type only. The skills take the drivers from the package root and never mention PersistManager.",
+      "evidence": [
+        "cube/exports/store/persist.ts",
+        "skills/palistor/references/integrations.md:16"
+      ]
+    },
+    "source:cube/exports/store/store.ts": {
+      "fingerprint": "b364211ba524b9b0973811352a0657e0ba0cf0f4ac693f7b65d3488308ef0c28",
+      "snapshot": {
+        "cube/exports/store/store.ts": "81ee1f43d370e097eecebb8b5974cd7efdfa0ca29638ea8ec298ba1ad43b10c9"
+      },
+      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "outcome": "no-change",
+      "reason": "Re-export of Palistor and the store's public types. The skills import only from the package root.",
+      "evidence": [
+        "cube/exports/store/store.ts",
+        "grep over skills/palistor*: every import is from \"palistor\""
+      ]
+    },
+    "source:index.store.ts": {
+      "fingerprint": "f0b4f8d136dcb833ec54fd80a7f1416b91a827a3de4cfee3fe90785e3c4530ab",
+      "snapshot": {
+        "index.store.ts": "fe895c2bec22416c118926b3c6f820f47a53f93022b7d8bdba0b6ca7fcabf1b6"
+      },
+      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "outcome": "out-of-scope",
+      "reason": "Entry of the old store implementation for the contract tests and the demo's store mode; not in package.json exports and not in tsconfig.build.json.",
+      "evidence": [
+        "package.json: exports",
+        "tsconfig.build.json: include"
+      ]
     }
   }
 }
