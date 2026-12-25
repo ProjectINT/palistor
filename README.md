@@ -9,6 +9,8 @@
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![react](https://img.shields.io/badge/react-%5E19-61dafb.svg)](https://react.dev)
 
+![Palistor Cube animation showing fields forming a user object with its own form actions](./docs/assets/palistor-cube-en.gif)
+
 > **This README describes Palistor 0.1**: the new Cube core, server rendering (`usePalistor`, `initialData`) and agent skills. While 0.1 is a prerelease it is published under the `cube` dist-tag: `npm install palistor@cube`. A plain `npm install palistor` still installs the 0.0.x line, which has none of these. Coming from 0.0.x: see [Migrating to 0.1](#migrating-to-01).
 
 **Palistor is a declarative MVVM-like framework for stateful, data-driven React interfaces.**

@@ -9,6 +9,8 @@
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![react](https://img.shields.io/badge/react-%5E19-61dafb.svg)](https://react.dev)
 
+![Как поля в Palistor Cube образуют объект user с действиями формы](./docs/assets/palistor-cube-ru.gif)
+
 > **Этот README описывает Palistor 0.1**: новое ядро Cube, серверный рендер (`usePalistor`, `initialData`) и скиллы для агентов. Пока 0.1 — пререлиз, он публикуется под dist-tag `cube`: `npm install palistor@cube`. Обычный `npm install palistor` пока ставит линию 0.0.x, в которой ничего из этого нет. Переход с 0.0.x — в разделе [Миграция на 0.1](#миграция-на-01).
 
 **Palistor — декларативный MVVM like фреймворк для stateful, data-driven интерфейсов на React.**
