@@ -27,8 +27,4 @@
  * ```
  */
 
-// On the cube-architecture branch the package runs on the Cube core
-// (experiments/CubePlan.md, Gate 2): the same export list, every type still
-// the store's. The store implementation stays reachable for the contract
-// tests through index.store.ts until the switch-over (Phase 4).
 export * from "./cube/index";

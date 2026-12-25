@@ -10,7 +10,7 @@
 
 import { describe, it, expect, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { Palistor, defineList, useForm } from "@impl";
+import { Palistor, defineList, useForm } from "../../index";
 function flushPromises() {
   return new Promise<void>((r) => setTimeout(r, 0));
 }

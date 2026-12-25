@@ -3,7 +3,7 @@ name: Test
 on:
   pull_request:
   push:
-    branches: [main, cube-architecture]
+    branches: [main]
 
 jobs:
   test:
@@ -31,15 +31,8 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=4096
 
-      # Contract tests are typed against the public types (cube/tsconfig.json).
-      - run: npm run typecheck:cube
-
-      # Parity of the Cube core with the store (experiments/CubePlan.md).
-      # Required since Gate 1 (2026-10-29): the contract slices A and B are
-      # green on both implementations.
-      - run: npm run test:cube
-        env:
-          NODE_OPTIONS: --max-old-space-size=4096
+      # The tests are typed against the public types (cube/tsconfig.json).
+      - run: npm run typecheck
 
       # Agent skills (skills/, shipped in the package). `intent validate`:
       # structure, links, examples compiled against the source — check-skills.yml
@@ -55,8 +48,7 @@ jobs:
       - run: npm run test:cli
 
   # The demo stand end to end (app-demo/e2e, Playwright): the library from
-  # source in a real Next.js app — on the package entry (Cube core), then on
-  # the store reference (PALISTOR_IMPL=store), same suite.
+  # source in a real Next.js app.
   e2e:
     runs-on: ubuntu-latest
     defaults:
@@ -83,8 +75,6 @@ jobs:
       - run: npx playwright install --with-deps chromium
 
       - run: npm run test:e2e
-
-      - run: npm run test:e2e:store
 
       - uses: actions/upload-artifact@v4
         if: failure()

@@ -1,40 +1,23 @@
 /**
- * Contract shim for slice G (pagination).
- *
- * The page cache is the feature itself, not mechanism: store keeps it on
- * `ListState.pagination`, cube on `ListCube.pager`, with the same field names
- * (`families`, `pages`, `status`, `loadedOrdinals`, `currentQueryKey`,
- * `config`, …). Tests that pin cache internals read them through `paging()`.
- * Two internal entry points are mapped too: a background revalidation of one
- * ordinal and an explicit fetch of one (store: `resolveManager.*`).
- *
- * The spread key lists are copied from store/constants.ts: the contract pins
- * them, so they must outlive store/.
+ * What the pagination tests read below the public surface: a list's page cache
+ * (`ListCube.pager` — families, pages, status, the current query key), the
+ * window's ids, and two internal entry points (a background revalidation of
+ * one ordinal, an explicit fetch of one).
  */
-import { CONFIG_NODE, LIST_STATE } from "../../../store/constants";
 import { cubeOf } from "../../core";
 
 export interface Paging {
-  /** The pagination sidecar (store `PaginationState`, cube `Pager`); undefined on a plain list. */
+  /** The page cache (`Pager`); undefined on a plain list. */
   p: any;
   /** The window's ids, without waking the lazy fetch. */
   itemIds(): string[];
-  /** Background revalidation of one ordinal (store `revalidatePaginated`). */
+  /** Background revalidation of one ordinal. */
   revalidate(ordinal: number): void;
-  /** An explicit fetch of one ordinal (store `triggerPagedFetch`). */
+  /** An explicit fetch of one ordinal. */
   fetch(ordinal: number): Promise<unknown>;
 }
 
-export function paging(store: any, list: any): Paging {
-  const ls = list[LIST_STATE];
-  if (ls) {
-    return {
-      p: ls.pagination,
-      itemIds: () => ls.itemIds,
-      revalidate: (o) => store.resolveManager.revalidatePaginated(ls, o),
-      fetch: (o) => store.resolveManager.triggerPagedFetch(ls, o),
-    };
-  }
+export function paging(list: any): Paging {
   const cube = cubeOf(list) as any;
   const pager = cube?.pager;
   return {
@@ -48,12 +31,9 @@ export function paging(store: any, list: any): Paging {
 /** The current family of a paginated list. */
 export const familyOf = (p: any) => p.families.get(p.currentQueryKey);
 
-/** store keys versions by its internal objects (a list's ListState), cube by the public node. */
-export const trackKey = (node: any): object => node[LIST_STATE] ?? node[CONFIG_NODE] ?? node;
+export const ownerOf = (store: any, id: string) => store.entityRegistry.ownerOf(id);
 
-export const ownerOf = (store: any, id: string) =>
-  store.entityRegistry.ownerOf?.(id) ?? store.entityRegistry.get(id)?.owner;
-
+/** The list's own (spread) keys, pinned by the tests. */
 export const LIST_SPREAD_KEYS = [
   "items", "length", "loading", "dirty", "error", "resolveStatus",
   "add", "remove", "getById", "setItems", "map", "getValues", "reload",

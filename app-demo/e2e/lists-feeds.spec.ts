@@ -13,9 +13,6 @@ import postTable from "../src/app/lists/feeds/posts.json";
 //             `suspense: true` read under a <Suspense> boundary.
 // Each block counts its backend calls (lists-feed-requests,
 // lists-journal-requests); every test checks what is on screen and the count.
-//
-// The route exists on the Cube implementation only (page.cube.tsx).
-test.skip(process.env.PALISTOR_IMPL === "store", "/lists is built on the Cube implementation only");
 
 // Mirrors src/app/lists/feeds/feedsConfig.ts (not imported: it pulls in the library).
 const FEED_PAGE = 9;

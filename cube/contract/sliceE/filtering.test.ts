@@ -1,7 +1,5 @@
 /**
- * List filtering (FilteringPlan.md, Phase 1). Ported from store/filtering.test.ts
- * (Phase 2.3): import from @impl. B2 (fieldMapping over filter fields) was
- * cut in 2.3 and came back with step 2.6.
+ * List filtering (FilteringPlan.md, Phase 1).
  *
  *  A. Shorthand & classification (literal expansion, $-keys, dev throws)
  *  B. State layer ($filters registration, derived fields, fieldMapping)
@@ -12,7 +10,7 @@
  *  G. Non-regression (a list without a filter block is byte-for-byte unchanged)
  */
 import { describe, it, expect, vi } from "vitest";
-import { defineList, Palistor } from "@impl";
+import { defineList, Palistor } from "../../index";
 
 function flushPromises() {
   return new Promise<void>((r) => setTimeout(r, 0));

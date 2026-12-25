@@ -36,10 +36,8 @@ sources:
   - 'ProjectINT/palistor:cube/core/cube.ts'
   - 'ProjectINT/palistor:cube/react/useForm.ts'
   - 'ProjectINT/palistor:cube/react/usePalistor.ts'
-  - 'ProjectINT/palistor:react/useForm.ts'
-  - 'ProjectINT/palistor:store/defineList.ts'
-  - 'ProjectINT/palistor:store/store/types.ts'
-  - 'ProjectINT/palistor:store/pagination/types.ts'
+  - 'ProjectINT/palistor:cube/types/react.ts'
+  - 'ProjectINT/palistor:cube/types/store.ts'
 requires:
   - palistor
 ---
@@ -425,7 +423,7 @@ store.proxy.items.add({ id: "a", name: "A" });
 
 Correct: `items: defineList<Item>({ template: { … } })`.
 
-Why: the runtime node is `[template, listConfig?]`, but TypeScript infers a plain array for the literal and types it as a group, so the list API is missing. `defineList` returns the branded node the types understand. Source: `store/store/types.ts` (`ConfigNodeToProxy`), `store/defineList.ts`.
+Why: the runtime node is `[template, listConfig?]`, but TypeScript infers a plain array for the literal and types it as a group, so the list API is missing. `defineList` returns the branded node the types understand. Source: `cube/types/store.ts` (`ConfigNodeToProxy`), `cube/defineList.ts`.
 
 ### MEDIUM — Index or row object as the React key
 

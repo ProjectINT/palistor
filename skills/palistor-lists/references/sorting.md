@@ -122,7 +122,7 @@ export const customerSort: SortBlock<Customer> = {
 - A dotted key such as `"address.city"` names a leaf in a template group. A typed `defineList<TEntity>` template cannot declare a group (TS2353), so there an object field is one leaf holding the object (`address: { value: { city: "" } }`), and a client value sort `"address.city": true` throws when the store is created: it is not a template leaf. Sort such a field with `{ by }`, as `customerSort` does.
 - Calling `toggle`, `set` or `onSortChange` with a key that does not sort throws `unknown sort key`; `dirOf` returns `null` for it.
 
-These throw when the store is created: an unknown `$` option, `$default` by a key that does not sort, a value sort (`true`) by a key that is not a template leaf (client class), `by` together with `compare`, an unknown field option, a field value other than `true` or an object, an invalid `$locale`, and an option of the other class (`by`, `compare` or `$locale` on a server list, `param` on a client list, `$server: true` without a resolver, `$server: false` on a paginated list). Source: `cube/core/sort.ts` (`parse`), `cube/core/sort.test.ts` ("config that can never apply throws when the store is created"), `cube/core/sortServer.test.ts` ("a server sort's block"), `store/store/types.ts` (`SortBlock`, `SortKey`).
+These throw when the store is created: an unknown `$` option, `$default` by a key that does not sort, a value sort (`true`) by a key that is not a template leaf (client class), `by` together with `compare`, an unknown field option, a field value other than `true` or an object, an invalid `$locale`, and an option of the other class (`by`, `compare` or `$locale` on a server list, `param` on a client list, `$server: true` without a resolver, `$server: false` on a paginated list). Source: `cube/core/sort.ts` (`parse`), `cube/core/sort.test.ts` ("config that can never apply throws when the store is created"), `cube/core/sortServer.test.ts` ("a server sort's block"), `cube/types/store.ts` (`SortBlock`, `SortKey`).
 
 ## How values compare
 
@@ -288,7 +288,7 @@ Source: `cube/core/sort.ts` (header, `serverKey`, `request`, `launch`, `markIssu
 - Inside `defineList<TEntity>` the `by` and `compare` rows are typed from `TEntity`, and the resolver's `ctx` has `sort` as always present; a resolver declared outside takes `ctx: ListResolveContext`.
 - `SortBlock<T>`, `SortKey<T>`, `SortDirection`, `SortRequest` and `SortProxyNode<K>` are exported from `"palistor"`.
 
-Source: `store/store/types.ts` (`SortProxyNode`, `SortKey`, `ListProxyNode.sort`, `ListResolveContextWithSort`), `cube/index.ts`, `cube/types.ts` (`UseForm`), `cube/react/sort.react.test.tsx` (type checks, "a raw list.sort from store.proxy is refused").
+Source: `cube/types/store.ts` (`SortProxyNode`, `SortKey`, `ListProxyNode.sort`, `ListResolveContext.sort`), `cube/index.ts`, `cube/types/react.ts` (`UseForm`), `cube/react/sort.react.test.tsx` (type checks, "a raw list.sort from store.proxy is refused").
 
 ## Limits
 
@@ -355,7 +355,7 @@ Wrong: `sort: SortProxyNode<keyof Customer & string>` where `Customer` has `addr
 
 Correct: `sort: SortProxyNode<SortKey<Customer>>`.
 
-Why: the sort keys of such an entity are `"address.city"`, not `"address"`, so `list.sort!` is not assignable (TS2322). Source: `store/store/types.ts` (`SortKey`).
+Why: the sort keys of such an entity are `"address.city"`, not `"address"`, so `list.sort!` is not assignable (TS2322). Source: `cube/types/store.ts` (`SortKey`).
 
 ### MEDIUM — A computed column named after no entity field
 
@@ -373,4 +373,4 @@ export const people = defineList<Person>({
 
 Correct: name the column after the entity field it stands for, `lastName: { by: (row: Person) => … }`, and use that key in `toggle`.
 
-Why: the block of `defineList<TEntity>` takes the sort keys of `TEntity` only, although the runtime accepts any name for a `{ by }` or `{ compare }` field. Source: `store/store/types.ts` (`SortBlock`), `cube/core/sort.ts` (`parse`).
+Why: the block of `defineList<TEntity>` takes the sort keys of `TEntity` only, although the runtime accepts any name for a `{ by }` or `{ compare }` field. Source: `cube/types/store.ts` (`SortBlock`), `cube/core/sort.ts` (`parse`).

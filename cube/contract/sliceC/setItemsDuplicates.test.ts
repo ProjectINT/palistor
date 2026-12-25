@@ -4,12 +4,10 @@
  * invariant (React keys by entity id collide, membership dirty-diff
  * double-counts, remove(id) drops only the first occurrence).
  *
- * The per-entity case went through buildListProxy over an EntityListState in
- * store/setItemsDuplicates.test.ts; here it is the `contacts` list of a user
- * in a root list.
+ * The per-entity case is the `contacts` list of a user in a root list.
  */
 import { describe, it, expect } from "vitest";
-import { Palistor, defineList } from "@impl";
+import { Palistor, defineList } from "../../index";
 
 const tpl = { id: { value: "" }, name: { value: "" } };
 const idsOf = (list: any): string[] => list.items.map((i: any) => i.id);

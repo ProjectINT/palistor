@@ -20,7 +20,7 @@
 // manual field, the current one otherwise. Typing in a manual field issues
 // nothing; `filter.apply()` moves the drafts into the applied values.
 //
-// Rules, messages and semantics follow store/filtering (FilteringPlan.md).
+// Rules, messages and semantics follow FilteringPlan.md.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { isDirtyValue, isEmpty, isPlainObject, type CubeConfig, type Values } from "./config";
@@ -57,7 +57,7 @@ interface FieldSpec {
   dflt: unknown;
 }
 
-// ── emptiness and keys (store/filtering/filterController.ts) ───────────────
+// ── emptiness and keys ───────────────
 
 /** Empty for a filter: isEmpty plus `[]` (empty multi-select) and `false` (a toggle that is off). */
 export function isFilterEmpty(v: unknown): boolean {
@@ -88,10 +88,8 @@ export function stableStringify(value: unknown): string {
 const isApplyMode = (v: unknown): v is ApplyMode => v === "auto" || v === "manual";
 
 /**
- * store/filtering/normalizeFilterBlock.ts: `$` keys are block options, every
- * other key is a field; a value that is not a `{ value }` object is a literal
- * default; dead config that looks live throws. `$apply` / `apply` are Cube
- * only (store rejects `$apply` as an unknown option).
+ * `$` keys are block options, every other key is a field; a value that is not a
+ * `{ value }` object is a literal default; dead config that looks live throws.
  */
 function normalize(block: Values, list: string): { fields: FieldSpec[]; all?: All; toParams?: ToParams } {
   const fields: FieldSpec[] = [];
@@ -523,7 +521,7 @@ export class FilterCube extends Cube {
 /**
  * `list.filter`: the fields (leaf nodes, bindable like `form.name`) and the
  * builtins, all own enumerable keys — store's spread. The apply-mode members
- * (`apply`, `revert`, `isDraft`, `applied`) are Cube only and off the spread,
+ * (`apply`, `revert`, `isDraft`, `applied`) are off the spread,
  * on every block: in automatic mode they answer as a block with nothing to
  * apply. No list data is reachable here: the list carries the rows, the
  * filter carries the controls.

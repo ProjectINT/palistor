@@ -54,7 +54,7 @@ skills:
       - ProjectINT/palistor:index.ts
       - ProjectINT/palistor:cube/index.ts
       - ProjectINT/palistor:cube/palistor.ts
-      - ProjectINT/palistor:cube/types.ts
+      - ProjectINT/palistor:cube/types/options.ts
       - ProjectINT/palistor:cube/core/cube.ts
       - ProjectINT/palistor:cube/core/config.ts
       - ProjectINT/palistor:cube/core/node.ts
@@ -62,11 +62,10 @@ skills:
       - ProjectINT/palistor:cube/core/persist.ts
       - ProjectINT/palistor:cube/core/hub.ts
       - ProjectINT/palistor:cube/react/*.ts
-      - ProjectINT/palistor:react/useForm.ts
-      - ProjectINT/palistor:store/store/types.ts
-      - ProjectINT/palistor:store/store/palistor.ts
-      - ProjectINT/palistor:store/resolvePipeline/types.ts
-      - ProjectINT/palistor:store/persist/types.ts
+      - ProjectINT/palistor:cube/types/react.ts
+      - ProjectINT/palistor:cube/types/store.ts
+      - ProjectINT/palistor:cube/types/resolve.ts
+      - ProjectINT/palistor:cube/types/persist.ts
     references:
       - references/async-resolve.md
       - references/config-options.md
@@ -115,10 +114,8 @@ skills:
       - ProjectINT/palistor:cube/core/cube.ts
       - ProjectINT/palistor:cube/react/useForm.ts
       - ProjectINT/palistor:cube/react/usePalistor.ts
-      - ProjectINT/palistor:react/useForm.ts
-      - ProjectINT/palistor:store/defineList.ts
-      - ProjectINT/palistor:store/store/types.ts
-      - ProjectINT/palistor:store/pagination/types.ts
+      - ProjectINT/palistor:cube/types/react.ts
+      - ProjectINT/palistor:cube/types/store.ts
     references:
       - references/entity-editing.md
       - references/filtering.md
@@ -152,7 +149,7 @@ skills:
       - ProjectINT/palistor:cube/defineFlow.ts
       - ProjectINT/palistor:cube/core/flow.ts
       - ProjectINT/palistor:cube/react/usePalistor.ts
-      - ProjectINT/palistor:store/flow/defineFlow.ts
+      - ProjectINT/palistor:cube/types/flow.ts
     references:
       - references/flow-api.md
     purpose: "Build step-by-step wizards with palistor flows: declare steps with
@@ -180,8 +177,8 @@ skills:
       - palistor
     sources:
       - ProjectINT/palistor:cube/core/mapping.ts
-      - ProjectINT/palistor:store/defineFieldMapping.ts
-      - ProjectINT/palistor:store/constants.ts
+      - ProjectINT/palistor:cube/defineFieldMapping.ts
+      - ProjectINT/palistor:cube/core/node.ts
     purpose: "Connect palistor fields to a UI component library: one adapter
       component per input kind fed by a field spread, and fieldMapping /
       defineFieldMapping to rename field props to the vocabulary of the UI kit,
@@ -207,7 +204,7 @@ skills:
       to palistor-lists.\n"
     sources:
       - ProjectINT/palistor:cube/palistor.ts
-      - ProjectINT/palistor:cube/types.ts
+      - ProjectINT/palistor:cube/types/options.ts
       - ProjectINT/palistor:cube/react/usePalistor.ts
       - ProjectINT/palistor:cube/react/provider.tsx
       - ProjectINT/palistor:cube/core/restore.ts

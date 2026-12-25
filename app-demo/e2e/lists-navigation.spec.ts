@@ -15,9 +15,6 @@ import {
 // The shell of the /lists routes (src/app/lists/shared/ListsShell.tsx): the
 // link from the Lists tab, the nav between the four routes, a direct load of
 // each one. The routes' own content has specs of its own (e2e/lists-*.spec.ts).
-//
-// The routes exist on the Cube implementation only (page.cube.tsx).
-test.skip(process.env.PALISTOR_IMPL === "store", "/lists is built on the Cube implementation only");
 
 /** The shell is on screen: the title, a subtitle, the four routes in the nav, one of them current. */
 async function shellIsUp(page: Page, title = "Lists") {

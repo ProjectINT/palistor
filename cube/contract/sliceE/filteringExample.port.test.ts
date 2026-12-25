@@ -1,6 +1,6 @@
 /**
- * Port of `store/filteringExample.md` to the filter API — the integration test
- * FilteringPlan.md names as the acceptance criterion for deleting that file.
+ * A consumer's hand-written filtering, ported to the filter API: the integration
+ * test FilteringPlan.md names as an acceptance criterion.
  *
  * The original consumer kept filter state outside the store and applied pure
  * functions (filterByOwnership / filterByAdvanced / filterBySearch +
@@ -12,8 +12,8 @@
  * decided once by the engine and exposed as `filter.isActive`.
  */
 import { describe, it, expect, vi } from "vitest";
-import { defineList, Palistor } from "@impl";
-import type { ListResolver } from "@impl";
+import { defineList, Palistor } from "../../index";
+import type { ListResolver } from "../../index";
 
 const flushPromises = () => new Promise<void>((r) => setTimeout(r, 0));
 

@@ -3,223 +3,222 @@
   "baseline": "d6fdee2545f2c090eac90793a7be44abded59eac",
   "items": {
     "skill:skills/palistor-field-mapping/SKILL.md": {
-      "fingerprint": "9a2f47eba3c948d3f77fa7da130c07b519891242ef2fa6900bb3f0552f2aa9e5",
+      "fingerprint": "7d327b78a314cc18f53ea65391b0ee0b257b3a70c9c25de8a2606f716cd3cd2e",
       "snapshot": {
-        "cube/core/mapping.ts": "2edbb168f58b193d0c1e8500416e5832cf8a4ccb3ab75823eedef7090f8f2816",
-        "skills/palistor-field-mapping/SKILL.md": "268a428c651e50397b397e39f71eba4aa2f6a217dbd7f0223021b054ab17ed54",
-        "store/constants.ts": "f890cabc82298b55061c8b7271afe8d52e6fe0941b72828f2091e2fc9b8d9f1b",
-        "store/defineFieldMapping.ts": "388c9c0a9e79cbb66894ee765cc8b81fd1c46013787e2fbc255eba6df4efc998"
+        "cube/core/mapping.ts": "0cb58a3d92779d4e48381d2b72f85d57cf2903c2d193bff0728041f4eb2766aa",
+        "cube/core/node.ts": "cabf473b90a634f0dbfabe0016fb0c9ce1eb33882493c6ff75eb3f93ac93426f",
+        "cube/defineFieldMapping.ts": "2dd39c8aea046d80308a87a2b13c6fce3c1fec4b5a0725759133e43c0fa1c7b7",
+        "skills/palistor-field-mapping/SKILL.md": "d0a61cf54af331a186921525ca998dec26e3ef7119f985073f0b559e1ece9d4c"
       },
-      "head": "edd62f9e66ee35407894285d05cc2a6731068ae5",
-      "outcome": "no-change",
-      "reason": "Release-only change for 0.1.1-cube.3: metadata.library_version on the five skills and the 'Targets palistor v' line in skills/palistor/SKILL.md; no guidance text changed. The guidance was reviewed against the sources of this version (6e831a5, 06aa4ae, c239cd8) in the review recorded with edd62f9; npm run typecheck:skills and npm run test:skills pass (58 checks, 17 expected failures).",
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "updated",
+      "reason": "The 0.0.x implementation (store/, react/) is removed and the public types moved to cube/types/**: `sources` and the Source citations now name the new files. No behavioral statement and no example changed, because the Cube runtime did not change; the other source edits are comments and types.",
       "evidence": [
-        "Changed: skills/palistor-field-mapping/SKILL.md at edd62f9e66ee35407894285d05cc2a6731068ae5"
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). Fresh consumer session: not run, no example or recommendation changed."
       ]
     },
     "skill:skills/palistor-flows/SKILL.md": {
-      "fingerprint": "dfc7da4b9143c6a36cf53f3a56c13eeead7822d37f6c1d45c094f0820bac5ea4",
+      "fingerprint": "0d256a80730087eb7423c88fc3c94b11da51ae4d26d097b274b62c619141efb2",
       "snapshot": {
         "cube/core/flow.ts": "c4b4b0fa8aa0f75cb39f7917493886e2c55105ac23361b00a10f387f475bab1c",
-        "cube/defineFlow.ts": "2268691db49dda8b28488d025448775dfd6c70288d33f4de156100e54d3b765b",
-        "cube/react/usePalistor.ts": "846a7cf818b815330b2a457e42bce781cf208e9a3daaeb7da081686749ed110e",
-        "skills/palistor-flows/SKILL.md": "c3f5b31a70db303b985bd36c64b5cc2e99d541d66314fa8fade6a6c2973e45c5",
-        "skills/palistor-flows/references/flow-api.md": "cb851933afdb9924fc92098cdbed18b67365f8372b83c1ab215b39a028ebb0c9",
-        "store/flow/defineFlow.ts": "bce9fd63ae7627282aeeb80fb6ecf5f37f7cc47968cecae5d19e6b5b3f4c4f81"
+        "cube/defineFlow.ts": "d4d414de5e5373cfe29eae4b6c43f47ab515ab01107dd38c205d83729f02e6c4",
+        "cube/react/usePalistor.ts": "6e871205c8c315094311159dd42b0e683fa3892002b4699731492b12590145b1",
+        "cube/types/flow.ts": "fe1b347d1783c9cb6f7c609767f29a7de6d9632214549e4f76ab823cc4ea5baa",
+        "skills/palistor-flows/SKILL.md": "c87806486b1c8265c652fc9fc6d4d9876b67eb265f02a4095a15183c753f61b5",
+        "skills/palistor-flows/references/flow-api.md": "cb851933afdb9924fc92098cdbed18b67365f8372b83c1ab215b39a028ebb0c9"
       },
-      "head": "edd62f9e66ee35407894285d05cc2a6731068ae5",
-      "outcome": "no-change",
-      "reason": "Release-only change for 0.1.1-cube.3: metadata.library_version on the five skills and the 'Targets palistor v' line in skills/palistor/SKILL.md; no guidance text changed. The guidance was reviewed against the sources of this version (6e831a5, 06aa4ae, c239cd8) in the review recorded with edd62f9; npm run typecheck:skills and npm run test:skills pass (58 checks, 17 expected failures).",
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "updated",
+      "reason": "The 0.0.x implementation (store/, react/) is removed and the public types moved to cube/types/**: `sources` and the Source citations now name the new files. No behavioral statement and no example changed, because the Cube runtime did not change; the other source edits are comments and types.",
       "evidence": [
-        "Changed: skills/palistor-flows/SKILL.md at edd62f9e66ee35407894285d05cc2a6731068ae5"
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). Fresh consumer session: not run, no example or recommendation changed."
       ]
     },
     "skill:skills/palistor-lists/SKILL.md": {
-      "fingerprint": "6e7ab54ee040226a25ebbfdbc6c334be3d21dd2e3c59419ed1b022a1e826df34",
+      "fingerprint": "77c0d98fbd14b310db6030ef84f5416423d7d1fd65d4361554d480c7ccb7bb8d",
       "snapshot": {
         "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
-        "cube/core/filter.ts": "7980c046fb034b6abc63762056712d41c6faf9f18fc2658cd36117d220effb14",
+        "cube/core/filter.ts": "e127351bb5e165743000d9307ea6f59e13dfe1776f94cd124f8dc88aa6fb7424",
         "cube/core/hub.ts": "186f0bb70456361d64ea47c6903a4c080b3fd0cd3c19c3fda0ef3b973bb009c2",
         "cube/core/listCube.ts": "613665819048fadd89494ea90d04f69e1d0b245668ab0806887ca912da76f3de",
-        "cube/core/node.ts": "6be1c0613f7751ee3f5a7dbdbfb22b578d1ad31c80597582710744d785ea2b0d",
-        "cube/core/pagination.ts": "32ceb8a63af6a1264cceb744af36ccae1862291a6bbd3b53d67dc00683cc71ee",
-        "cube/core/registry.ts": "778494e866e34b8ff680834131511840669f6f59bc60105b5f17685501e0595d",
+        "cube/core/node.ts": "cabf473b90a634f0dbfabe0016fb0c9ce1eb33882493c6ff75eb3f93ac93426f",
+        "cube/core/pagination.ts": "996f766463eccc4ad73a095e37d843d851494d63f3b42d267aab437c1cc3514a",
+        "cube/core/registry.ts": "7f559b573c14eefe05e64d7e53333779224b29c805bd5f7fa3a4e8765b1bdd42",
         "cube/core/resolve.ts": "3fb87a92acb0ea23e0eb032f4dccc446b5a616ec5814000f6877e5db013908dd",
-        "cube/core/sort.ts": "fb44b531a573ecd4f9b80df5ea55d281f6039ec86dc58c0f5638a47236695422",
-        "cube/defineList.ts": "ea53adaec3a89262ea3d40e8007485744e91ed4a73bb86d80f61de782cc61b87",
+        "cube/core/sort.ts": "e78c8b67e1515a55c9040271e5327524d925beb3eb45f92d09a40a78926cb315",
+        "cube/defineList.ts": "9cd49587564e82db65271a7928cb33335673021e8e6586c6d92bbcc20cb2a138",
         "cube/react/useForm.ts": "78c489fcd1635d45a6af39a7852227bc505f1602da6c60dccc24e5cbea85efa3",
-        "cube/react/usePalistor.ts": "846a7cf818b815330b2a457e42bce781cf208e9a3daaeb7da081686749ed110e",
-        "react/useForm.ts": "01f4afc6605ad34e9f26cbccc43f7488fc26c6db066256fd79624a084eaff94f",
-        "skills/palistor-lists/SKILL.md": "2ef77e4aaaec78cca01ade7189c97a855eb9ce3c0163fe262b4d5f90012d303d",
+        "cube/react/usePalistor.ts": "6e871205c8c315094311159dd42b0e683fa3892002b4699731492b12590145b1",
+        "cube/types/react.ts": "5b10079571b57ba958774a08048d40a80e2dd5cd88555ede1a7f07cd794a9f49",
+        "cube/types/store.ts": "608dea18ea97ef4bbba102ea79e427f26c1229dbbeec86e0aacfe2917a3d0056",
+        "skills/palistor-lists/SKILL.md": "29cb8181ceacd7386759ce477b0c48b343b96314ef680af9b45a0cb766165c41",
         "skills/palistor-lists/references/entity-editing.md": "e145b654f3d67b60af057c861c4e2213523fdd658c4284691faa3f0d51ee7fa6",
-        "skills/palistor-lists/references/filtering.md": "4698cf6168e483ef245c2942aa1dc50f6012c70aadc704fbcd4a945501444e6a",
+        "skills/palistor-lists/references/filtering.md": "9453424fa398bb996ac096335cfcbff04f6a8ca97d104ea076e08c714e1f303f",
         "skills/palistor-lists/references/list-api.md": "e508e01ac35a6f7650889764024ecb5e7d39d2936ca18493cd4bb8f2259edca4",
-        "skills/palistor-lists/references/pagination.md": "b9f330ca612b6253ee677284968ae563e1367f3dccea8e92ce7d8ab081737635",
-        "skills/palistor-lists/references/sorting.md": "9ef6e3ec63c0b4933890fe28ccd5fe07f40c0e39a9d00c81299fdd3cae332eb0",
-        "store/defineList.ts": "eae2bba663a061e24e0b0db54e19f6e38fc0085833bf53780bd6ecc7ae6e2dda",
-        "store/pagination/types.ts": "3e3ef8e8f7928b9ca1822746c40ed5fca13fe67a8c9e9cd240a14240b95e2118",
-        "store/store/types.ts": "d1cab747a9a44216a05c6de19cf9d57199dedea031afa31d99a77534050afef8"
+        "skills/palistor-lists/references/pagination.md": "9fad42455ed32b693b567c7b1c5fb496723068312f9c611544bb57fc5077aeb3",
+        "skills/palistor-lists/references/sorting.md": "8d3cb68837eab8a5dc373c2a8dce8ced38fbd84b3f197b1280f8f6c10e91f4cf"
       },
-      "head": "7572329899a34b8399a0ea5e33a59f9051cc1f01",
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
       "outcome": "updated",
-      "reason": "Release audit of 0.1.1-cube.3 (skill_spec.md, batch 7): eleven statements in sorting.md, filtering.md, pagination.md and SKILL.md corrected against cube/** (legacy-entry claims removed, dirOf, re-render with memo, dotted keys need { by } in a typed template, compare and staleTime caveats, manual-mode set/clear with an automatic field, $all/$toParams typing, initialData, keepPreviousData pager, persist restore and flush conditions); queryKey caveat added for server filter and sort.",
+      "reason": "The 0.0.x implementation (store/, react/) is removed and the public types moved to cube/types/**: `sources` and the Source citations now name the new files. No behavioral statement and no example changed, because the Cube runtime did not change; the other source edits are comments and types.",
       "evidence": [
-        "cube/core/filter.ts (setFields, issue, apply), cube/core/sort.ts (dirOf, parse, comparator), cube/core/pagination.ts (computeKey, retrigger, ensureFamily, hasNextPage, hasPrevPage, seed), cube/core/persist.ts (save, fetchingPage), cube/core/config.ts (isDirtyValue), cube/exports/store/store.ts, store/store/types.ts (FilterBlock, TemplateConfig), cube/react/sort.react.test.tsx (memo row); release-audit probes (queryKey: 0 requests for filter.set and sort.toggle); strict compile of 74 fences; intent validate."
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). Fresh consumer session: not run, no example or recommendation changed."
       ]
     },
     "skill:skills/palistor/SKILL.md": {
-      "fingerprint": "06f9fde14de116ea1a5f7da38524d9370cbc7faf38cc88cfc1af37d223f10a81",
+      "fingerprint": "ee5204094fdfe0bc0e04657d14ad22c0216e9c880996a57db3949ff66453db59",
       "snapshot": {
-        "cube/core/config.ts": "835df88b1f5e75ba07c3dbfef16886eb330f2d2de8985ca67011651e704c4703",
+        "cube/core/config.ts": "606a8821b0ef9527faf6a9eca5bbc17bb7fff5646a38af5d579901c75cca111c",
         "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
         "cube/core/hub.ts": "186f0bb70456361d64ea47c6903a4c080b3fd0cd3c19c3fda0ef3b973bb009c2",
-        "cube/core/node.ts": "6be1c0613f7751ee3f5a7dbdbfb22b578d1ad31c80597582710744d785ea2b0d",
-        "cube/core/persist.ts": "83b09d5ee7fb175b2472cbbdd0b1627d8fc0fed821dbd6f1ddbcbe44f1a3de6b",
+        "cube/core/node.ts": "cabf473b90a634f0dbfabe0016fb0c9ce1eb33882493c6ff75eb3f93ac93426f",
+        "cube/core/persist.ts": "bff226106f9830fa15e7c11fb37dc9047103366a8dcdbe03d5d7ac64447d2cdf",
         "cube/core/resolve.ts": "3fb87a92acb0ea23e0eb032f4dccc446b5a616ec5814000f6877e5db013908dd",
-        "cube/index.ts": "bb0a63a5d78eb2db3368eb3c769ac35fa032a15b796117ef9977cd6ff7bd1c0c",
+        "cube/index.ts": "2517145043963b5810b8b3b067083be1a412ec4101a53e8f3f8267d314eecbcc",
         "cube/palistor.ts": "dfd8b394828573ad0f0a95a9ad1445cdd673d44dd0ff2cdb92b4791ff7acc069",
         "cube/react/useForm.ts": "78c489fcd1635d45a6af39a7852227bc505f1602da6c60dccc24e5cbea85efa3",
-        "cube/react/useNotifier.ts": "17c19482fc27a1e5aeeb18452bd977b52dac34a9da5ea78d306452152a587fb9",
-        "cube/react/usePalistor.ts": "846a7cf818b815330b2a457e42bce781cf208e9a3daaeb7da081686749ed110e",
-        "cube/react/usePersist.ts": "5cd849e559b807ac085464b38da6b76f15289eae4dcb93916ad5744cefdd20c8",
-        "cube/react/useStoreContext.ts": "58f2a3e7be4dbccaa7bcde2061718cb2d50ea412918bd9ef46dc4705f432b52f",
-        "cube/react/useTranslator.ts": "97fbdebfb0adb7aee4720305ece698ffa47a69c949815e0af19a2a7c02312b5c",
-        "cube/types.ts": "5e14db630cb76b45576626f187ae6ef765684872f831d5d72ff89afbaf19cb65",
-        "index.ts": "e89f0234c4483f7829d788d27c56245ffca8f03cc50e9eec808cbf6f922add63",
-        "react/useForm.ts": "01f4afc6605ad34e9f26cbccc43f7488fc26c6db066256fd79624a084eaff94f",
-        "skills/palistor/SKILL.md": "e46ae04d57382989b62193376eb455bf22e23df36397490f71b1082dffcc5391",
-        "skills/palistor/references/async-resolve.md": "02dd1ce2b253b4a06c6125206bc9c265e54cf72cc4e2825d9866cee2049d600e",
+        "cube/react/useNotifier.ts": "337a5cc480ecf57972938788364b121511367b2ca48bb031711033348c1f2757",
+        "cube/react/usePalistor.ts": "6e871205c8c315094311159dd42b0e683fa3892002b4699731492b12590145b1",
+        "cube/react/usePersist.ts": "e2a2533217b95018801e0c32efc80089ad15e8b53dc42bc0d1e1f3ac25372089",
+        "cube/react/useStoreContext.ts": "090899c8d44d95e6fd8cfe933a956c50f21dfdba6f287ef93f487fd65b9b9d3b",
+        "cube/react/useTranslator.ts": "8b213e9d103dce52aa56b2cf8933a0898e5b72e1a7313fda5faf42cb1631ccc9",
+        "cube/types/options.ts": "caa089734640178b61abfe05e5f0a9a4546b5b852b2b39ff76e429100eb1c566",
+        "cube/types/persist.ts": "9ec3978cb43446b72e1ec1bdb063cb48c28a890bd5f26c2b44dc2b6d6b2ac437",
+        "cube/types/react.ts": "5b10079571b57ba958774a08048d40a80e2dd5cd88555ede1a7f07cd794a9f49",
+        "cube/types/resolve.ts": "6638febaa9256a84d78575d8e8b5f33822a892a6c2aab2cd22f0fa8c9937ca6d",
+        "cube/types/store.ts": "608dea18ea97ef4bbba102ea79e427f26c1229dbbeec86e0aacfe2917a3d0056",
+        "index.ts": "58231f3cd8efe0a1ce1e17a34d04a89c2c92a82ffce79b6be62c92b1883cfabe",
+        "skills/palistor/SKILL.md": "14a3d9da2090cf7fb91c913240983c1cdccb8333e8edacb89e8bb30150193c7d",
+        "skills/palistor/references/async-resolve.md": "1e5250fe3e57b396f5ac2c7d7bcade66c3a7b8c7d78ac5730badf2356dc94437",
         "skills/palistor/references/config-options.md": "b93f57bdda71385a371e683a70c3e9a4c06d1677b86ffe4796bf96716f1f34cf",
         "skills/palistor/references/integrations.md": "5531b9a2a7dfa4d66cd9a59784ef275bfd23d5e4878eb898de62ee733af075fe",
         "skills/palistor/references/proxy-api.md": "3465a8b2727464cd6dee28758e3ed1b21897faa6a38561b2167a906f4934b1ff",
-        "skills/palistor/references/typescript.md": "db1986233148f4b5d5de5770ab6b88ad08b3d885b1933f867f54e2a157aa80ef",
-        "store/persist/types.ts": "14da386af601f02137e586a31843480b696b0bbbe80f5bb355bccf45d20de4df",
-        "store/resolvePipeline/types.ts": "ded83d82da1298a254699b3b913de44da45e7bc489a00ce729b97d59fc1d57d5",
-        "store/store/palistor.ts": "e60967a11853dcae933f2b55b4961077de538bedfab3bb56eceeed9032d0e4bf",
-        "store/store/types.ts": "d1cab747a9a44216a05c6de19cf9d57199dedea031afa31d99a77534050afef8"
+        "skills/palistor/references/typescript.md": "db1986233148f4b5d5de5770ab6b88ad08b3d885b1933f867f54e2a157aa80ef"
       },
-      "head": "edd62f9e66ee35407894285d05cc2a6731068ae5",
-      "outcome": "no-change",
-      "reason": "Release-only change for 0.1.1-cube.3: metadata.library_version on the five skills and the 'Targets palistor v' line in skills/palistor/SKILL.md; no guidance text changed. The guidance was reviewed against the sources of this version (6e831a5, 06aa4ae, c239cd8) in the review recorded with edd62f9; npm run typecheck:skills and npm run test:skills pass (58 checks, 17 expected failures).",
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "updated",
+      "reason": "The 0.0.x implementation (store/, react/) is removed and the public types moved to cube/types/**: `sources` and the Source citations now name the new files. No behavioral statement and no example changed, because the Cube runtime did not change; the other source edits are comments and types.",
       "evidence": [
-        "Changed: skills/palistor/SKILL.md at edd62f9e66ee35407894285d05cc2a6731068ae5"
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). Fresh consumer session: not run, no example or recommendation changed."
       ]
     },
     "planning:skills/_artifacts": {
-      "fingerprint": "9861f1907164c81ce5bbe78f4de2ce184351c2ba0e0c7d5a01cbf67a431f04ae",
+      "fingerprint": "cc745d591c45bd3af4a13d81321ded6b8b5a37c1e89b8a8a56fe1fed57e6b3e2",
       "snapshot": {
-        "cube/core/config.ts": "835df88b1f5e75ba07c3dbfef16886eb330f2d2de8985ca67011651e704c4703",
+        "cube/core/config.ts": "606a8821b0ef9527faf6a9eca5bbc17bb7fff5646a38af5d579901c75cca111c",
         "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
-        "cube/core/filter.ts": "7980c046fb034b6abc63762056712d41c6faf9f18fc2658cd36117d220effb14",
+        "cube/core/filter.ts": "e127351bb5e165743000d9307ea6f59e13dfe1776f94cd124f8dc88aa6fb7424",
         "cube/core/flow.ts": "c4b4b0fa8aa0f75cb39f7917493886e2c55105ac23361b00a10f387f475bab1c",
         "cube/core/hub.ts": "186f0bb70456361d64ea47c6903a4c080b3fd0cd3c19c3fda0ef3b973bb009c2",
         "cube/core/listCube.ts": "613665819048fadd89494ea90d04f69e1d0b245668ab0806887ca912da76f3de",
-        "cube/core/mapping.ts": "2edbb168f58b193d0c1e8500416e5832cf8a4ccb3ab75823eedef7090f8f2816",
-        "cube/core/node.ts": "6be1c0613f7751ee3f5a7dbdbfb22b578d1ad31c80597582710744d785ea2b0d",
-        "cube/core/pagination.ts": "32ceb8a63af6a1264cceb744af36ccae1862291a6bbd3b53d67dc00683cc71ee",
-        "cube/core/persist.ts": "83b09d5ee7fb175b2472cbbdd0b1627d8fc0fed821dbd6f1ddbcbe44f1a3de6b",
-        "cube/core/registry.ts": "778494e866e34b8ff680834131511840669f6f59bc60105b5f17685501e0595d",
+        "cube/core/mapping.ts": "0cb58a3d92779d4e48381d2b72f85d57cf2903c2d193bff0728041f4eb2766aa",
+        "cube/core/node.ts": "cabf473b90a634f0dbfabe0016fb0c9ce1eb33882493c6ff75eb3f93ac93426f",
+        "cube/core/pagination.ts": "996f766463eccc4ad73a095e37d843d851494d63f3b42d267aab437c1cc3514a",
+        "cube/core/persist.ts": "bff226106f9830fa15e7c11fb37dc9047103366a8dcdbe03d5d7ac64447d2cdf",
+        "cube/core/registry.ts": "7f559b573c14eefe05e64d7e53333779224b29c805bd5f7fa3a4e8765b1bdd42",
         "cube/core/resolve.ts": "3fb87a92acb0ea23e0eb032f4dccc446b5a616ec5814000f6877e5db013908dd",
         "cube/core/restore.ts": "97cd7541c617d0aa7058d6204ef708260055d3626e39ba593f8a9735c4f3aafd",
-        "cube/core/sort.ts": "fb44b531a573ecd4f9b80df5ea55d281f6039ec86dc58c0f5638a47236695422",
-        "cube/defineFlow.ts": "2268691db49dda8b28488d025448775dfd6c70288d33f4de156100e54d3b765b",
-        "cube/defineList.ts": "ea53adaec3a89262ea3d40e8007485744e91ed4a73bb86d80f61de782cc61b87",
-        "cube/index.ts": "bb0a63a5d78eb2db3368eb3c769ac35fa032a15b796117ef9977cd6ff7bd1c0c",
+        "cube/core/sort.ts": "e78c8b67e1515a55c9040271e5327524d925beb3eb45f92d09a40a78926cb315",
+        "cube/defineFieldMapping.ts": "2dd39c8aea046d80308a87a2b13c6fce3c1fec4b5a0725759133e43c0fa1c7b7",
+        "cube/defineFlow.ts": "d4d414de5e5373cfe29eae4b6c43f47ab515ab01107dd38c205d83729f02e6c4",
+        "cube/defineList.ts": "9cd49587564e82db65271a7928cb33335673021e8e6586c6d92bbcc20cb2a138",
+        "cube/index.ts": "2517145043963b5810b8b3b067083be1a412ec4101a53e8f3f8267d314eecbcc",
         "cube/palistor.ts": "dfd8b394828573ad0f0a95a9ad1445cdd673d44dd0ff2cdb92b4791ff7acc069",
         "cube/react/provider.tsx": "53aeb679ea77ad335ecd25591a54f02babc0f08bcfbb23193243051d10c2e6d9",
         "cube/react/useForm.ts": "78c489fcd1635d45a6af39a7852227bc505f1602da6c60dccc24e5cbea85efa3",
-        "cube/react/useNotifier.ts": "17c19482fc27a1e5aeeb18452bd977b52dac34a9da5ea78d306452152a587fb9",
-        "cube/react/usePalistor.ts": "846a7cf818b815330b2a457e42bce781cf208e9a3daaeb7da081686749ed110e",
-        "cube/react/usePersist.ts": "5cd849e559b807ac085464b38da6b76f15289eae4dcb93916ad5744cefdd20c8",
-        "cube/react/useStoreContext.ts": "58f2a3e7be4dbccaa7bcde2061718cb2d50ea412918bd9ef46dc4705f432b52f",
-        "cube/react/useTranslator.ts": "97fbdebfb0adb7aee4720305ece698ffa47a69c949815e0af19a2a7c02312b5c",
-        "cube/types.ts": "5e14db630cb76b45576626f187ae6ef765684872f831d5d72ff89afbaf19cb65",
-        "index.ts": "e89f0234c4483f7829d788d27c56245ffca8f03cc50e9eec808cbf6f922add63",
-        "react/useForm.ts": "01f4afc6605ad34e9f26cbccc43f7488fc26c6db066256fd79624a084eaff94f",
-        "skills/_artifacts/domain_map.yaml": "76689b45c9f59af0555af04e46e5f32146763d5ef31a0f32856be166b68a702e",
-        "skills/_artifacts/skill_spec.md": "1adc1fa977d54bf083b73b79ba304c3eb4a8dbc56004e8b2deea8c748d2afbd0",
-        "skills/_artifacts/skill_tree.yaml": "6fc7d3d556c59b7caa3d851343d28bba5f750c8dfbbd0957215bc5a1b499535b",
-        "skills/palistor-field-mapping/SKILL.md": "268a428c651e50397b397e39f71eba4aa2f6a217dbd7f0223021b054ab17ed54",
-        "skills/palistor-flows/SKILL.md": "c3f5b31a70db303b985bd36c64b5cc2e99d541d66314fa8fade6a6c2973e45c5",
+        "cube/react/useNotifier.ts": "337a5cc480ecf57972938788364b121511367b2ca48bb031711033348c1f2757",
+        "cube/react/usePalistor.ts": "6e871205c8c315094311159dd42b0e683fa3892002b4699731492b12590145b1",
+        "cube/react/usePersist.ts": "e2a2533217b95018801e0c32efc80089ad15e8b53dc42bc0d1e1f3ac25372089",
+        "cube/react/useStoreContext.ts": "090899c8d44d95e6fd8cfe933a956c50f21dfdba6f287ef93f487fd65b9b9d3b",
+        "cube/react/useTranslator.ts": "8b213e9d103dce52aa56b2cf8933a0898e5b72e1a7313fda5faf42cb1631ccc9",
+        "cube/types/flow.ts": "fe1b347d1783c9cb6f7c609767f29a7de6d9632214549e4f76ab823cc4ea5baa",
+        "cube/types/options.ts": "caa089734640178b61abfe05e5f0a9a4546b5b852b2b39ff76e429100eb1c566",
+        "cube/types/persist.ts": "9ec3978cb43446b72e1ec1bdb063cb48c28a890bd5f26c2b44dc2b6d6b2ac437",
+        "cube/types/react.ts": "5b10079571b57ba958774a08048d40a80e2dd5cd88555ede1a7f07cd794a9f49",
+        "cube/types/resolve.ts": "6638febaa9256a84d78575d8e8b5f33822a892a6c2aab2cd22f0fa8c9937ca6d",
+        "cube/types/store.ts": "608dea18ea97ef4bbba102ea79e427f26c1229dbbeec86e0aacfe2917a3d0056",
+        "index.ts": "58231f3cd8efe0a1ce1e17a34d04a89c2c92a82ffce79b6be62c92b1883cfabe",
+        "skills/_artifacts/domain_map.yaml": "87be96e016068ae31056b67f0e757b575a53068f627b9b1d92aab4d43f94e6d6",
+        "skills/_artifacts/skill_spec.md": "c670b14cc57598e9a26ffcfbce2b3667c5206111aea8aef66fdd032d7094bf6f",
+        "skills/_artifacts/skill_tree.yaml": "7b12f190a9218d012b23acb87282564b409aa1e1c738afba8035642309994955",
+        "skills/palistor-field-mapping/SKILL.md": "d0a61cf54af331a186921525ca998dec26e3ef7119f985073f0b559e1ece9d4c",
+        "skills/palistor-flows/SKILL.md": "c87806486b1c8265c652fc9fc6d4d9876b67eb265f02a4095a15183c753f61b5",
         "skills/palistor-flows/references/flow-api.md": "cb851933afdb9924fc92098cdbed18b67365f8372b83c1ab215b39a028ebb0c9",
-        "skills/palistor-lists/SKILL.md": "2ef77e4aaaec78cca01ade7189c97a855eb9ce3c0163fe262b4d5f90012d303d",
+        "skills/palistor-lists/SKILL.md": "29cb8181ceacd7386759ce477b0c48b343b96314ef680af9b45a0cb766165c41",
         "skills/palistor-lists/references/entity-editing.md": "e145b654f3d67b60af057c861c4e2213523fdd658c4284691faa3f0d51ee7fa6",
-        "skills/palistor-lists/references/filtering.md": "4698cf6168e483ef245c2942aa1dc50f6012c70aadc704fbcd4a945501444e6a",
+        "skills/palistor-lists/references/filtering.md": "9453424fa398bb996ac096335cfcbff04f6a8ca97d104ea076e08c714e1f303f",
         "skills/palistor-lists/references/list-api.md": "e508e01ac35a6f7650889764024ecb5e7d39d2936ca18493cd4bb8f2259edca4",
-        "skills/palistor-lists/references/pagination.md": "b9f330ca612b6253ee677284968ae563e1367f3dccea8e92ce7d8ab081737635",
-        "skills/palistor-lists/references/sorting.md": "9ef6e3ec63c0b4933890fe28ccd5fe07f40c0e39a9d00c81299fdd3cae332eb0",
-        "skills/palistor-ssr/SKILL.md": "3ad871026400269d8ac183da1eefea03667afdb6b473979fc9561dc259b55fed",
-        "skills/palistor/SKILL.md": "e46ae04d57382989b62193376eb455bf22e23df36397490f71b1082dffcc5391",
-        "skills/palistor/references/async-resolve.md": "02dd1ce2b253b4a06c6125206bc9c265e54cf72cc4e2825d9866cee2049d600e",
+        "skills/palistor-lists/references/pagination.md": "9fad42455ed32b693b567c7b1c5fb496723068312f9c611544bb57fc5077aeb3",
+        "skills/palistor-lists/references/sorting.md": "8d3cb68837eab8a5dc373c2a8dce8ced38fbd84b3f197b1280f8f6c10e91f4cf",
+        "skills/palistor-ssr/SKILL.md": "10aabb0f3be89181c7a2bfb48aea34a29194746d093a956a4aff2ca469a59dd6",
+        "skills/palistor/SKILL.md": "14a3d9da2090cf7fb91c913240983c1cdccb8333e8edacb89e8bb30150193c7d",
+        "skills/palistor/references/async-resolve.md": "1e5250fe3e57b396f5ac2c7d7bcade66c3a7b8c7d78ac5730badf2356dc94437",
         "skills/palistor/references/config-options.md": "b93f57bdda71385a371e683a70c3e9a4c06d1677b86ffe4796bf96716f1f34cf",
         "skills/palistor/references/integrations.md": "5531b9a2a7dfa4d66cd9a59784ef275bfd23d5e4878eb898de62ee733af075fe",
         "skills/palistor/references/proxy-api.md": "3465a8b2727464cd6dee28758e3ed1b21897faa6a38561b2167a906f4934b1ff",
-        "skills/palistor/references/typescript.md": "db1986233148f4b5d5de5770ab6b88ad08b3d885b1933f867f54e2a157aa80ef",
-        "store/constants.ts": "f890cabc82298b55061c8b7271afe8d52e6fe0941b72828f2091e2fc9b8d9f1b",
-        "store/defineFieldMapping.ts": "388c9c0a9e79cbb66894ee765cc8b81fd1c46013787e2fbc255eba6df4efc998",
-        "store/defineList.ts": "eae2bba663a061e24e0b0db54e19f6e38fc0085833bf53780bd6ecc7ae6e2dda",
-        "store/flow/defineFlow.ts": "bce9fd63ae7627282aeeb80fb6ecf5f37f7cc47968cecae5d19e6b5b3f4c4f81",
-        "store/pagination/types.ts": "3e3ef8e8f7928b9ca1822746c40ed5fca13fe67a8c9e9cd240a14240b95e2118",
-        "store/persist/types.ts": "14da386af601f02137e586a31843480b696b0bbbe80f5bb355bccf45d20de4df",
-        "store/resolvePipeline/types.ts": "ded83d82da1298a254699b3b913de44da45e7bc489a00ce729b97d59fc1d57d5",
-        "store/store/palistor.ts": "e60967a11853dcae933f2b55b4961077de538bedfab3bb56eceeed9032d0e4bf",
-        "store/store/types.ts": "d1cab747a9a44216a05c6de19cf9d57199dedea031afa31d99a77534050afef8"
+        "skills/palistor/references/typescript.md": "db1986233148f4b5d5de5770ab6b88ad08b3d885b1933f867f54e2a157aa80ef"
       },
-      "head": "27113868e9af3a27bd2c1b2e8773e70d0889464d",
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
       "outcome": "updated",
-      "reason": "Distribution change only: the package ships `palistor init` (bin/palistor.mjs). skill_spec.md records the decision and supersedes the earlier 'no bin installers' one; skill_tree.yaml ignores bin/** because no skill describes the command. domain_map.yaml and the five skills are unchanged and stay accurate: no source under cube/** or store/** changed.",
+      "reason": "skill_tree.yaml: sources synchronized with the skills. domain_map.yaml and skill_spec.md: citations in the inventories remapped, the rows 'type files move when store/ is removed' and 'rules exist in the Cube runtime only' resolved, section 'Source layout change - 2026-12-25' added with the old-to-new path table. Domains, tasks, decisions and the other open questions are unchanged.",
       "evidence": [
-        "bin/palistor.mjs",
-        "tests/cli/init.test.ts: 21 tests pass (npm run test:cli)",
-        "git diff main -- cube store skills/palistor*: empty"
+        "grep for store/** and react/** paths in skills/: left only in the batch history of skill_spec.md and in the new path table",
+        "npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). Fresh consumer session: not run, no example or recommendation changed."
       ]
     },
     "skill:skills/palistor-ssr/SKILL.md": {
-      "fingerprint": "754f593729893a05c21ed9606e43d29138d2cc7736ef418b32057735c1ce27ae",
+      "fingerprint": "c68b6b9cbf5c395553d01ed2853e0599b96c833a1bddc77e07735533c96da2dd",
       "snapshot": {
         "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
         "cube/core/flow.ts": "c4b4b0fa8aa0f75cb39f7917493886e2c55105ac23361b00a10f387f475bab1c",
         "cube/core/hub.ts": "186f0bb70456361d64ea47c6903a4c080b3fd0cd3c19c3fda0ef3b973bb009c2",
         "cube/core/listCube.ts": "613665819048fadd89494ea90d04f69e1d0b245668ab0806887ca912da76f3de",
-        "cube/core/node.ts": "6be1c0613f7751ee3f5a7dbdbfb22b578d1ad31c80597582710744d785ea2b0d",
-        "cube/core/pagination.ts": "32ceb8a63af6a1264cceb744af36ccae1862291a6bbd3b53d67dc00683cc71ee",
+        "cube/core/node.ts": "cabf473b90a634f0dbfabe0016fb0c9ce1eb33882493c6ff75eb3f93ac93426f",
+        "cube/core/pagination.ts": "996f766463eccc4ad73a095e37d843d851494d63f3b42d267aab437c1cc3514a",
         "cube/core/resolve.ts": "3fb87a92acb0ea23e0eb032f4dccc446b5a616ec5814000f6877e5db013908dd",
         "cube/core/restore.ts": "97cd7541c617d0aa7058d6204ef708260055d3626e39ba593f8a9735c4f3aafd",
         "cube/palistor.ts": "dfd8b394828573ad0f0a95a9ad1445cdd673d44dd0ff2cdb92b4791ff7acc069",
         "cube/react/provider.tsx": "53aeb679ea77ad335ecd25591a54f02babc0f08bcfbb23193243051d10c2e6d9",
-        "cube/react/usePalistor.ts": "846a7cf818b815330b2a457e42bce781cf208e9a3daaeb7da081686749ed110e",
-        "cube/types.ts": "5e14db630cb76b45576626f187ae6ef765684872f831d5d72ff89afbaf19cb65",
-        "skills/palistor-ssr/SKILL.md": "3ad871026400269d8ac183da1eefea03667afdb6b473979fc9561dc259b55fed"
+        "cube/react/usePalistor.ts": "6e871205c8c315094311159dd42b0e683fa3892002b4699731492b12590145b1",
+        "cube/types/options.ts": "caa089734640178b61abfe05e5f0a9a4546b5b852b2b39ff76e429100eb1c566",
+        "skills/palistor-ssr/SKILL.md": "10aabb0f3be89181c7a2bfb48aea34a29194746d093a956a4aff2ca469a59dd6"
       },
-      "head": "edd62f9e66ee35407894285d05cc2a6731068ae5",
-      "outcome": "no-change",
-      "reason": "Release-only change for 0.1.1-cube.3: metadata.library_version on the five skills and the 'Targets palistor v' line in skills/palistor/SKILL.md; no guidance text changed. The guidance was reviewed against the sources of this version (6e831a5, 06aa4ae, c239cd8) in the review recorded with edd62f9; npm run typecheck:skills and npm run test:skills pass (58 checks, 17 expected failures).",
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "updated",
+      "reason": "The 0.0.x implementation (store/, react/) is removed and the public types moved to cube/types/**: `sources` and the Source citations now name the new files. No behavioral statement and no example changed, because the Cube runtime did not change; the other source edits are comments and types.",
       "evidence": [
-        "Changed: skills/palistor-ssr/SKILL.md at edd62f9e66ee35407894285d05cc2a6731068ae5"
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). Fresh consumer session: not run, no example or recommendation changed."
       ]
     },
     "source:cube/core/index.ts": {
-      "fingerprint": "5cccf8732c880d2001c0713ec20c446eb3c3acc99de881ab6174fa43672fdd4f",
+      "fingerprint": "e81fc8c59d175c96a27a52df076533bf78c854a69b7d868236a5b2a20a7cea2b",
       "snapshot": {
-        "cube/core/index.ts": "00c0c71982e7e0f36be8e011cb3679b6bce1a1faa460d8a7e5a56290a8f63871"
+        "cube/core/index.ts": "1e91e05601fab009237961103514a468c982876ac57ede1d1b6936ec38771b81"
       },
-      "head": "617edd100fa27e187038447e364434ba0887f659",
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
       "outcome": "no-change",
-      "reason": "Internal barrel only: it re-exports SORT_STATE_KEYS and SortCube for cube/react/useForm.ts. Not a public entry and no behavior of its own; the behavior is documented in palistor-lists (sorting reference), whose sources include cube/core/sort.ts and cube/core/node.ts.",
+      "reason": "Comments, import paths or type re-exports only: the file exports the same names with the same behavior, and no skill documents it as a source of its own.",
       "evidence": [
-        "git diff b97de98 HEAD -- cube/core/index.ts (two export lines). Source: 6e831a5 (client sort), 06aa4ae (filter $apply), c239cd8 (server sort); HEAD 617edd1 adds app-demo only (review-ignored)."
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "cube/contract/surface.test.tsx: the root exports the same names; the exports of the subpath entries were compared between the two builds, none added or lost"
       ]
     },
     "source:cube/exports/react/useForm.ts": {
-      "fingerprint": "4173174ecb84a132eda86fba34e302efcc19aa4f7c9a99607fb912e1934ee4a4",
+      "fingerprint": "7ce921c26d91829c7be04cbeafdeadc567ad12800592ef0d739ced6aef540708",
       "snapshot": {
-        "cube/exports/react/useForm.ts": "eec462a1e499b84233de48fc290c1646b7b2c0193f9e062ec96af2db410ca8e2"
+        "cube/exports/react/useForm.ts": "60f93b3b9f088a0ceb62927a9b6a801be1df193231857106ad4c865e38acd232"
       },
-      "head": "617edd100fa27e187038447e364434ba0887f659",
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
       "outcome": "no-change",
-      "reason": "Only the header comment changed (it now mentions the sort-node overload of cube/types.ts); the file still re-exports useForm from cube/index.ts. The subpath export palistor/react/useForm is outside the assessed scope (skill_spec.md, 'Assessed scope'), and no skill documents this file.",
+      "reason": "Comments, import paths or type re-exports only: the file exports the same names with the same behavior, and no skill documents it as a source of its own.",
       "evidence": [
-        "git diff b97de98 HEAD -- cube/exports/react/useForm.ts (one comment line). Source: 6e831a5 (client sort), 06aa4ae (filter $apply), c239cd8 (server sort); HEAD 617edd1 adds app-demo only (review-ignored)."
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "cube/contract/surface.test.tsx: the root exports the same names; the exports of the subpath entries were compared between the two builds, none added or lost"
       ]
     },
     "source:cube/core/memo.ts": {
@@ -236,94 +235,1693 @@
       ]
     },
     "source:cube/core/track.ts": {
-      "fingerprint": "90afeab3800af8a64a306540171c2fee5b16b0ab4aaab7e2b51faa1a1d7ff65c",
+      "fingerprint": "f0f028fb140ab6a427ca67a8fa93a778ea2e2d355fc86ecc37a28b5ee2955313",
       "snapshot": {
-        "cube/core/track.ts": "9380cbf460177fb222eec40a99cf6a446cd968d7f7b295942e83bcfbf9a9e515"
+        "cube/core/track.ts": "3752af4d7b4ee13a2907fa2b6d5c7f4d43cfbc3f77ce8bd3bff4c169e70ab413"
       },
-      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
       "outcome": "no-change",
-      "reason": "Internal dependency tracking. The skills only say that reads are tracked automatically, which is what Observer/track do.",
+      "reason": "Comments, import paths or type re-exports only: the file exports the same names with the same behavior, and no skill documents it as a source of its own.",
       "evidence": [
-        "cube/core/track.ts: Observer, track, observe",
-        "skills/palistor-lists/references/list-api.md:34 (resolve.deps)"
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "cube/contract/surface.test.tsx: the root exports the same names; the exports of the subpath entries were compared between the two builds, none added or lost"
       ]
     },
     "source:cube/exports/react/useNotifier.ts": {
-      "fingerprint": "01f0a2bf96cf42ee0e3a0eebcb8032d9081e1738c58037815b61d1ebbac32f96",
+      "fingerprint": "e7f98bf5c84c001d790b6a19e2ad4121e902666e9d9a29535bdb358933797c3e",
       "snapshot": {
-        "cube/exports/react/useNotifier.ts": "c7167e0861cd62428508d8940111c7fe20e20521d55904cbcf7413f6cfbdf1f6"
+        "cube/exports/react/useNotifier.ts": "46f194c36ff3d04e7d46bd8c1796e4ce5980ac9c14519bf378af825936035e19"
       },
-      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
       "outcome": "no-change",
-      "reason": "Re-export of the same symbol from cube/index; the skills import only from the package root \"palistor\", so no guidance names this entry.",
+      "reason": "Comments, import paths or type re-exports only: the file exports the same names with the same behavior, and no skill documents it as a source of its own.",
       "evidence": [
-        "cube/exports/react/useNotifier.ts",
-        "grep over skills/palistor*: every import is from \"palistor\""
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "cube/contract/surface.test.tsx: the root exports the same names; the exports of the subpath entries were compared between the two builds, none added or lost"
       ]
     },
     "source:cube/exports/react/usePersist.ts": {
-      "fingerprint": "11311e2c4af3c627de4174e3f61dfe79ce9c21fefc166f24c0db18bcd8d3c68e",
+      "fingerprint": "80b6c1bce42d8d0942f3808135364d5ad165ec85bd0b08c2daa6ec913ca62614",
       "snapshot": {
-        "cube/exports/react/usePersist.ts": "bc306f8cc50ef478b4db8e72fc7e22c2b28bec8822be1b2fe3b27f0bea8b2703"
+        "cube/exports/react/usePersist.ts": "7b67342aaea2d23d363013596ebb89f18d6e0279b23c8f51d95c57fd00b7be43"
       },
-      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
       "outcome": "no-change",
-      "reason": "Re-export of the same symbol from cube/index; the skills import only from the package root \"palistor\", so no guidance names this entry.",
+      "reason": "Comments, import paths or type re-exports only: the file exports the same names with the same behavior, and no skill documents it as a source of its own.",
       "evidence": [
-        "cube/exports/react/usePersist.ts",
-        "grep over skills/palistor*: every import is from \"palistor\""
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "cube/contract/surface.test.tsx: the root exports the same names; the exports of the subpath entries were compared between the two builds, none added or lost"
       ]
     },
     "source:cube/exports/react/useTranslator.ts": {
-      "fingerprint": "0672c72525eb1372704406eb16cf1888c64e8b4f8e6e914580a07eacdd431d6e",
+      "fingerprint": "6cb45cbdcb25f2fcd5f5463fdf1ee3e8bf0207a4b93ab6c0b84b4c0ad9272808",
       "snapshot": {
-        "cube/exports/react/useTranslator.ts": "22103f8406ed9cae955ba1e9cd791a03841bffd8731bdde5cc3b72348bf5a98b"
+        "cube/exports/react/useTranslator.ts": "a35d6615f02809090d4a0aa6f0e49dc99aed7ffc3b300bf034578bc47f3da548"
       },
-      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
       "outcome": "no-change",
-      "reason": "Re-export of the same symbol from cube/index; the skills import only from the package root \"palistor\", so no guidance names this entry.",
+      "reason": "Comments, import paths or type re-exports only: the file exports the same names with the same behavior, and no skill documents it as a source of its own.",
       "evidence": [
-        "cube/exports/react/useTranslator.ts",
-        "grep over skills/palistor*: every import is from \"palistor\""
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "cube/contract/surface.test.tsx: the root exports the same names; the exports of the subpath entries were compared between the two builds, none added or lost"
       ]
     },
     "source:cube/exports/store/persist.ts": {
-      "fingerprint": "3eef29ff466c6bcc000a78c770174eeed3c29856c2874524d6f0541514c15c0a",
+      "fingerprint": "e73cd2da187ae2a8c6f1ad08eb2815fdb7958d9602cf3d1dd42df4a0ffc52050",
       "snapshot": {
-        "cube/exports/store/persist.ts": "e09b6552b21a13425fbb2cc8dc3213f3e5d082e9ee4e59f0d4abae6c34d338ac"
+        "cube/exports/store/persist.ts": "b6991e8987ca58d9cf825726e56f88ff472d11b4cb23dab963bb7ece263ed666"
       },
-      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
       "outcome": "no-change",
-      "reason": "Drivers re-exported from cube/index, PersistManager as a type only. The skills take the drivers from the package root and never mention PersistManager.",
+      "reason": "Comments, import paths or type re-exports only: the file exports the same names with the same behavior, and no skill documents it as a source of its own.",
       "evidence": [
-        "cube/exports/store/persist.ts",
-        "skills/palistor/references/integrations.md:16"
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "cube/contract/surface.test.tsx: the root exports the same names; the exports of the subpath entries were compared between the two builds, none added or lost"
       ]
     },
     "source:cube/exports/store/store.ts": {
-      "fingerprint": "b364211ba524b9b0973811352a0657e0ba0cf0f4ac693f7b65d3488308ef0c28",
+      "fingerprint": "08aef7e6c9288ea9eb06fdda868cddfaf2738f409526c9e8dd42d83a37c2e349",
       "snapshot": {
-        "cube/exports/store/store.ts": "81ee1f43d370e097eecebb8b5974cd7efdfa0ca29638ea8ec298ba1ad43b10c9"
+        "cube/exports/store/store.ts": "daca9849b510dd5ed9c9e68a0f69fdcf9d43cd2f9b7acc9584d7105754792636"
       },
-      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
       "outcome": "no-change",
-      "reason": "Re-export of Palistor and the store's public types. The skills import only from the package root.",
+      "reason": "Comments, import paths or type re-exports only: the file exports the same names with the same behavior, and no skill documents it as a source of its own.",
       "evidence": [
-        "cube/exports/store/store.ts",
-        "grep over skills/palistor*: every import is from \"palistor\""
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "cube/contract/surface.test.tsx: the root exports the same names; the exports of the subpath entries were compared between the two builds, none added or lost"
       ]
     },
     "source:index.store.ts": {
-      "fingerprint": "f0b4f8d136dcb833ec54fd80a7f1416b91a827a3de4cfee3fe90785e3c4530ab",
+      "fingerprint": "affa04f723e332ba58d5003b7ceba8613cf9f221333a114695cba8c62eb33f8b",
       "snapshot": {
-        "index.store.ts": "fe895c2bec22416c118926b3c6f820f47a53f93022b7d8bdba0b6ca7fcabf1b6"
+        "index.store.ts": null
       },
-      "head": "b9f2cae49fb609f2efc9ade175f7f6912d5fc14f",
-      "outcome": "out-of-scope",
-      "reason": "Entry of the old store implementation for the contract tests and the demo's store mode; not in package.json exports and not in tsconfig.build.json.",
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
       "evidence": [
-        "package.json: exports",
-        "tsconfig.build.json: include"
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:cube/types.ts": {
+      "fingerprint": "a22f1cbbc3ff962a73ff0b0f4ac983cb735d56f611e45207ecc1addb90374875",
+      "snapshot": {
+        "cube/types.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted: its types moved to cube/types/options.ts and cube/types/react.ts, which the skills list in `sources`.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "cube/contract/surface.test.tsx: the root exports the same names; the exports of the subpath entries were compared between the two builds, none added or lost"
+      ]
+    },
+    "source:cube/types/index.ts": {
+      "fingerprint": "b512b2c2bdfbde9e872179063087d744a319185ee05f6e6f31ab1784423b1f14",
+      "snapshot": {
+        "cube/types/index.ts": "58c0a968d14401d165bd06991f4f04844193b8051034c5a1ae23b6464ba33be2"
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Comments, import paths or type re-exports only: the file exports the same names with the same behavior, and no skill documents it as a source of its own.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "cube/contract/surface.test.tsx: the root exports the same names; the exports of the subpath entries were compared between the two builds, none added or lost"
+      ]
+    },
+    "source:react/createTrackingProxy.ts": {
+      "fingerprint": "fd4d2c42a4e3e8826687afe2e1282ac641bc89d2705678857baaba04bca7dcc0",
+      "snapshot": {
+        "react/createTrackingProxy.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:react/useForm.ts": {
+      "fingerprint": "4176f25a8ad0efba33b9ef7ab7f6672dec655312c47d7c2ffecb5478ed83ef2f",
+      "snapshot": {
+        "react/useForm.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:react/useNotifier.ts": {
+      "fingerprint": "db8aec2b558a4be5755c892d6d3eadadbe73a4688787946a17c46418ce170bc5",
+      "snapshot": {
+        "react/useNotifier.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:react/usePersist.ts": {
+      "fingerprint": "5fc30264dfe6d6d8445cc0e7541664839bf508def9c51b7dca2dafda44bfd4f6",
+      "snapshot": {
+        "react/usePersist.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:react/useStoreContext.ts": {
+      "fingerprint": "dc30575acb4d82a13f0898616e3243361734b20d54609fa848f31b172094db70",
+      "snapshot": {
+        "react/useStoreContext.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:react/useTranslator.ts": {
+      "fingerprint": "a556fc90b0f3a769ac62e2335794f7fb9531390617dc367d9a1dd66508b58761",
+      "snapshot": {
+        "react/useTranslator.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/applyPatch/applyPatch.ts": {
+      "fingerprint": "c04aa78adc4b0325d372c05efa3c8d7d5347d9c9017a14aa2a5828375a9be6e0",
+      "snapshot": {
+        "store/applyPatch/applyPatch.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/buildProxy/buildEntityProjectionProxy.ts": {
+      "fingerprint": "254dc25f9c192f1c1ca5d40985225eed2240936556eb967327c6c0b0a3b1afb7",
+      "snapshot": {
+        "store/buildProxy/buildEntityProjectionProxy.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/buildProxy/buildFilterProxy.ts": {
+      "fingerprint": "758cc04be5e8bd545eab51a97fc5e7231f3de204f6c9fe46124889099250b56e",
+      "snapshot": {
+        "store/buildProxy/buildFilterProxy.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/buildProxy/buildListProxy.ts": {
+      "fingerprint": "56c52eed3de4d7f0284de911ca00d000637faca46836e47020c0727a80476902",
+      "snapshot": {
+        "store/buildProxy/buildListProxy.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/buildProxy/buildProxy.ts": {
+      "fingerprint": "3ac5edadbe7f1d1ffdd0a4bd016b8c8705111714555df803e69d7687fed780ba",
+      "snapshot": {
+        "store/buildProxy/buildProxy.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/buildProxy/computeProxyKeys.ts": {
+      "fingerprint": "19b343a6b7747e92ec98973a6b173ab4d7471a40c7f5c46c42f97db975fc232f",
+      "snapshot": {
+        "store/buildProxy/computeProxyKeys.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/buildProxy/handleLazyResolve.ts": {
+      "fingerprint": "8594f1ff2c29aa01a56c61d71a58efbb8cc8e0d152fb88ce2ce0e4ebd260ecc5",
+      "snapshot": {
+        "store/buildProxy/handleLazyResolve.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/buildProxy/initProxyCaches.ts": {
+      "fingerprint": "c3224f362094f1334c9b85856d38e843fecc1127bae34589ea05090368bdbf0e",
+      "snapshot": {
+        "store/buildProxy/initProxyCaches.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/compute/computeFieldState.ts": {
+      "fingerprint": "14e9011105129a93a46203f4c0c02098674e995524d920e8b8b63042cf82a5eb",
+      "snapshot": {
+        "store/compute/computeFieldState.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/compute/fieldStateChanged.ts": {
+      "fingerprint": "d1b19775e3e3a97dc0e3896529ce0543fad8ec5d3f25806a3915a945a2e23e74",
+      "snapshot": {
+        "store/compute/fieldStateChanged.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/compute/index.ts": {
+      "fingerprint": "706c8a04c48903ad6922dd4d5cffd76c2a284744ad5d276b3368da6573a82537",
+      "snapshot": {
+        "store/compute/index.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/compute/isEmpty.ts": {
+      "fingerprint": "c38d2d8bd2f5a8e1944c8044dcd5dc52dc447858439ac2ee1f20e5717f7fcb37",
+      "snapshot": {
+        "store/compute/isEmpty.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/compute/recompute/collectGroupComputeNodes.ts": {
+      "fingerprint": "4a7a4670aea4cbe9c4ad19c947260e12d7bc23b0bffbc961a324cc91c1cd8674",
+      "snapshot": {
+        "store/compute/recompute/collectGroupComputeNodes.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/compute/recompute/index.ts": {
+      "fingerprint": "9223dc73f6887a768004c5f511d61477ca3ece8e8f3ebad2a9fd2cd11b3480ff",
+      "snapshot": {
+        "store/compute/recompute/index.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/compute/recompute/recomputeAndNotify.ts": {
+      "fingerprint": "008e9b8ea83e73a3408632f0d8ae68339a878f8061bd2eb43d21cc21fe765009",
+      "snapshot": {
+        "store/compute/recompute/recomputeAndNotify.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/compute/recompute/recomputeLeaves.ts": {
+      "fingerprint": "d13a1784dfc878aef2d64208158f47eb6858da57ee3520f38bb547a801241d76",
+      "snapshot": {
+        "store/compute/recompute/recomputeLeaves.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/compute/recompute/recomputeTargeted.ts": {
+      "fingerprint": "9a0185882e592d77781e6892d4208562294fa0856c2008732a6c43ffad57b34e",
+      "snapshot": {
+        "store/compute/recompute/recomputeTargeted.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/compute/recompute/topologicalSortComputed.ts": {
+      "fingerprint": "231943a90be986f531b4e545ea68daa15e2a7249514a71e924afa7133f25d3d5",
+      "snapshot": {
+        "store/compute/recompute/topologicalSortComputed.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/compute/recompute/types.ts": {
+      "fingerprint": "edfc369536fd669c85c267bb57ff2640bd9186cff1f67c66feafa461d32dd106",
+      "snapshot": {
+        "store/compute/recompute/types.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/compute/resolveFlag.ts": {
+      "fingerprint": "1d1f2379c14eb6ae2da4d5575b3c52a73e15f01e30d6cfa6e4f7774f560823f5",
+      "snapshot": {
+        "store/compute/resolveFlag.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/compute/resolveString.ts": {
+      "fingerprint": "781e8519f021d0e0458c2099993bd0f18d210bced2fc0841c89a49b9622902aa",
+      "snapshot": {
+        "store/compute/resolveString.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/compute/types.ts": {
+      "fingerprint": "0c52235d14ee8520d91742a06e52bc9da708451a2a6952ee75060793d8b36043",
+      "snapshot": {
+        "store/compute/types.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/constants.ts": {
+      "fingerprint": "9746185a313d3b393674c1c71f90545aaa4181fad3ae146daa06565a1420ef7e",
+      "snapshot": {
+        "store/constants.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/defineFieldMapping.ts": {
+      "fingerprint": "0eeeb7ceb2845c5be90d0019cc23ebb75c8c287ffab57c4cc9cf1a1e097c099d",
+      "snapshot": {
+        "store/defineFieldMapping.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/defineList.ts": {
+      "fingerprint": "3de7f7c84c3c060c0a8bb46922162e153efc3648d808b47ed6083b2e468425a3",
+      "snapshot": {
+        "store/defineList.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/dirtyTracking/captureInitialValues.ts": {
+      "fingerprint": "4901ff81ddd94fe4484ef80dc1b6564e929c05aa8d129d6ea865fe028ef0bdee",
+      "snapshot": {
+        "store/dirtyTracking/captureInitialValues.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/dirtyTracking/collectInitialSnapshot.ts": {
+      "fingerprint": "29573c06069aab7ed795082bd84e6293f767fca7d5e7c9eff847fba0ea273ae5",
+      "snapshot": {
+        "store/dirtyTracking/collectInitialSnapshot.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/dirtyTracking/index.ts": {
+      "fingerprint": "ca99dd6504f8e66775e961c7ee46074eab52091914a45fbe4f46829f552e0e43",
+      "snapshot": {
+        "store/dirtyTracking/index.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/dirtyTracking/isDirtyValue.ts": {
+      "fingerprint": "503cb4a31457aee93e2bfdddecffd9ad5da5932feb09f6eb95ef27eafeb5f444",
+      "snapshot": {
+        "store/dirtyTracking/isDirtyValue.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/dirtyTracking/mergeInitialValues.ts": {
+      "fingerprint": "17163929506d310ad3bf3c0d8f657b3be699569f82736de555f193b2d40b096f",
+      "snapshot": {
+        "store/dirtyTracking/mergeInitialValues.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/dirtyTracking/recomputeDirtyTargeted.ts": {
+      "fingerprint": "d52897005f954e0d8fddb657d11c4e17b2c09a20c4bb846adeacbce9d79709a6",
+      "snapshot": {
+        "store/dirtyTracking/recomputeDirtyTargeted.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/dirtyTracking/setGroupRevalidate.ts": {
+      "fingerprint": "589412fe3b9a058d1548a7efd255d57973dc5b911be3cd48cc7d7b239e99857b",
+      "snapshot": {
+        "store/dirtyTracking/setGroupRevalidate.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/entityRegistry/entityRegistry.ts": {
+      "fingerprint": "043620055e6ccb83b9f542d82eefab0ae53cdbd70c0f71d6201d6e3d254c3a7f",
+      "snapshot": {
+        "store/entityRegistry/entityRegistry.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/entityRegistry/generateId.ts": {
+      "fingerprint": "bcf047b4d39a1365e0a4365b2326e30ebd8be4d4905156c999134378e80508f8",
+      "snapshot": {
+        "store/entityRegistry/generateId.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/entityRegistry/index.ts": {
+      "fingerprint": "dfde0e0c183bc3832b7b18e8d3f03f4933e6f64accf2cea4a68ec8dac680ad2c",
+      "snapshot": {
+        "store/entityRegistry/index.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/entityRegistry/types.ts": {
+      "fingerprint": "bb39461f7645ae1321c3baa40e8d0df83b11d7219bb93ce4f542c30a7bd51cff",
+      "snapshot": {
+        "store/entityRegistry/types.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/filtering/filterController.ts": {
+      "fingerprint": "8e336127c99c52d60396ddc55eb8ce53a1cd4fbd65afd7c7e7bc90265098af09",
+      "snapshot": {
+        "store/filtering/filterController.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/filtering/normalizeFilterBlock.ts": {
+      "fingerprint": "8109cab2ed2698cf5c52f718056ba214700ac2b836e955b9a0f41300614bc75c",
+      "snapshot": {
+        "store/filtering/normalizeFilterBlock.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/filtering/registerFilterNodes.ts": {
+      "fingerprint": "639082bd5569c3d2894046113cbac40151ab7c17040c750c19ac97f49f9a8e91",
+      "snapshot": {
+        "store/filtering/registerFilterNodes.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/filtering/types.ts": {
+      "fingerprint": "6b6a8ecf97917faf28a3e8a9e387dc86adaf6ed1204e7a73ced298535c9b6e7a",
+      "snapshot": {
+        "store/filtering/types.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/flow/buildFlowStepsProxy.ts": {
+      "fingerprint": "0ae8db8c2dfecabcfd432deaae85d8833c5d4c5f9e8b13d5a6dce6dba29d0ee8",
+      "snapshot": {
+        "store/flow/buildFlowStepsProxy.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/flow/defineFlow.ts": {
+      "fingerprint": "b3ed29ec40568fc555d23ddcc334400a0813a2dabb4fa95b8f87dfaa8b370967",
+      "snapshot": {
+        "store/flow/defineFlow.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/flow/flowApi.ts": {
+      "fingerprint": "edd1be0688b344f1a16bdd90725014c05d8e3bfb9503598243f89085eef314ac",
+      "snapshot": {
+        "store/flow/flowApi.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/flow/flowNavigation.ts": {
+      "fingerprint": "257596e0d1279e659650a1936a0604117ea07c5d076c7f9fbf0b65bf5d3ca2ff",
+      "snapshot": {
+        "store/flow/flowNavigation.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/flow/flowState.ts": {
+      "fingerprint": "943142b188b647353033814461b6723b1f047f451e9e01e0595ea8309e30ddc5",
+      "snapshot": {
+        "store/flow/flowState.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/flow/index.ts": {
+      "fingerprint": "bdfc64154d2eb181380c380a731d4bafdbb3ee9a0e8b641ba0268387d6239e2e",
+      "snapshot": {
+        "store/flow/index.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/groupDeps/createGroupDeps.ts": {
+      "fingerprint": "6cb81758fc0d59994d88c17df8b4db9d3403d30a3b374c48da3d43596995d7b7",
+      "snapshot": {
+        "store/groupDeps/createGroupDeps.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/groupDeps/createTrackingValues.ts": {
+      "fingerprint": "cc6e09a66d66448edd859d196187a1773744dc340c1e2ed169b4d5e8a2a83b53",
+      "snapshot": {
+        "store/groupDeps/createTrackingValues.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/groupDeps/getNodeGroupPath.ts": {
+      "fingerprint": "59a5659929c46e773f647a8ae39343667d7aaa9b28f630f6b163223fa1feb424",
+      "snapshot": {
+        "store/groupDeps/getNodeGroupPath.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/groupDeps/getRecipientGroups.ts": {
+      "fingerprint": "7e6f18246486909f3f09aa11ecf76cc1b1ccdfaf96e96a1fe27e294cf33f03c7",
+      "snapshot": {
+        "store/groupDeps/getRecipientGroups.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/groupDeps/groupDeps.ts": {
+      "fingerprint": "55b54ef701431adf9e7b5037163a2597eeaf6478ae9eb37b4614d0634fee6920",
+      "snapshot": {
+        "store/groupDeps/groupDeps.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/groupDeps/index.ts": {
+      "fingerprint": "2ae252ffccd4e516a2d636f9fdc0fc32cef2e78a2393b9fd357628adff373765",
+      "snapshot": {
+        "store/groupDeps/index.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/groupDeps/pairKey.ts": {
+      "fingerprint": "1bbd7dc10e9428beeabc7062abb96c11a12267993e0e905bc3ad1be62f4c1e47",
+      "snapshot": {
+        "store/groupDeps/pairKey.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/groupDeps/resolveGroupByPath.ts": {
+      "fingerprint": "ed1fff82f0a2c7a4b70c4ca7172dcf19bec981be4ac920a674e57cd50aba02f0",
+      "snapshot": {
+        "store/groupDeps/resolveGroupByPath.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/init/createNotificationHub.ts": {
+      "fingerprint": "4054aad284247512ad0426e2f936878e87d352cade63e17110dab3de4be5a2ac",
+      "snapshot": {
+        "store/init/createNotificationHub.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/init/createResolveManager.ts": {
+      "fingerprint": "be3951ad284a2117e5463e68790215bc45c7372b8e5ac6b9f43a2db72e548abb",
+      "snapshot": {
+        "store/init/createResolveManager.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/init/initGroupSubmitting.ts": {
+      "fingerprint": "bc925053288781ff45a46b470640fba17078e52cc27fd1a31c1984e0980f6716",
+      "snapshot": {
+        "store/init/initGroupSubmitting.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/normalizeConfig.ts": {
+      "fingerprint": "bf8dece4c1e25e0595825447de323842d6b68e75a0970a4a9476f3480e94e0bf",
+      "snapshot": {
+        "store/normalizeConfig.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/onChangePipeline/computeFieldKey.ts": {
+      "fingerprint": "68e13bb7b720e79b96ca53b51df457406e337e140fe678c0c388aafb221ff494",
+      "snapshot": {
+        "store/onChangePipeline/computeFieldKey.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/onChangePipeline/findOnChangeAncestors.ts": {
+      "fingerprint": "ff9193e406b388c4a962457e2bee51a5aedd6b3a9f20534553d5627a387a1269",
+      "snapshot": {
+        "store/onChangePipeline/findOnChangeAncestors.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/onChangePipeline/onChangePipeline.ts": {
+      "fingerprint": "8a3c3c94538f8b2425de3a7611678d6f32af57c2cce220ab453f2f78627e2e6a",
+      "snapshot": {
+        "store/onChangePipeline/onChangePipeline.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/pagination/paginationController.ts": {
+      "fingerprint": "b00189ca85e7c8587a986c760e66f8a2ccb64a4a5380cca276d0686566c8c315",
+      "snapshot": {
+        "store/pagination/paginationController.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/pagination/paginationPersist.ts": {
+      "fingerprint": "9f5b718fbd785e0e49051471043e920a77e7870b38d44b3ae8f86156935be41a",
+      "snapshot": {
+        "store/pagination/paginationPersist.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/pagination/types.ts": {
+      "fingerprint": "958c994814ee1b9396e829e5dcbc8ffb9851f8129c4c8a943ed7c93617566f33",
+      "snapshot": {
+        "store/pagination/types.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/persist/drivers.ts": {
+      "fingerprint": "4d1dee388c210373a5188a0a01f083f27641f113aa22f8250dd8cdfd5330c883",
+      "snapshot": {
+        "store/persist/drivers.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/persist/index.ts": {
+      "fingerprint": "7738485cb9e9697165185d8a10119947b97c0d7113ae11dab1815cfe8d88ccf6",
+      "snapshot": {
+        "store/persist/index.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/persist/persistManager.ts": {
+      "fingerprint": "96f0d28ba9cd2ef88861a0ef054dcd8d3fc5cb69991cb2e46f33c8e4f2485604",
+      "snapshot": {
+        "store/persist/persistManager.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/persist/types.ts": {
+      "fingerprint": "39ebe2256ff92798d41a8c398756ec3239bf9110e241baebb62c1b9afec1c9c5",
+      "snapshot": {
+        "store/persist/types.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resetPipeline/buildResetPatch.ts": {
+      "fingerprint": "67169673f4d55bd9864cd3d5319d01c4079f3199ecdebc8668ce49f79bbfc9c3",
+      "snapshot": {
+        "store/resetPipeline/buildResetPatch.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resetPipeline/collectDefaults.ts": {
+      "fingerprint": "bd836e438250fa93f68fdd7d290375a4ead0384907999d532554993678f18132",
+      "snapshot": {
+        "store/resetPipeline/collectDefaults.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resetPipeline/resetPipeline.ts": {
+      "fingerprint": "d30eaca955ca8710f485e93a2b75793c64d7322fbcb18bcab3aa5f09676071c9",
+      "snapshot": {
+        "store/resetPipeline/resetPipeline.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resolvePipeline/applyPendingWrites.ts": {
+      "fingerprint": "fb6fb4b14b8fe6f790f8a15f4acdb44f3f3fa3fd0af2f103fa051c5a5c94a656",
+      "snapshot": {
+        "store/resolvePipeline/applyPendingWrites.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resolvePipeline/createContextTrackingProxy.ts": {
+      "fingerprint": "656ea853295efd1efad419614c39c99737ba50fe2b24b07a5d39ba2594fa4ddb",
+      "snapshot": {
+        "store/resolvePipeline/createContextTrackingProxy.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resolvePipeline/createLiveValuesSnapshotProxy.ts": {
+      "fingerprint": "4dcd3430e82bb4df00f846c93c7684b45ffb4e6559289cacba7dae5f1e289924",
+      "snapshot": {
+        "store/resolvePipeline/createLiveValuesSnapshotProxy.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resolvePipeline/createValuesTrackingProxy.ts": {
+      "fingerprint": "05d606bcf51384c62e6022d22bade71b2f8012d45421d1ad01eb8c84959c8a65",
+      "snapshot": {
+        "store/resolvePipeline/createValuesTrackingProxy.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resolvePipeline/deepEqual.ts": {
+      "fingerprint": "be453d09231383d508acc0ec4c7626120fc2d4849b91dcb0161d3ccb8f33821a",
+      "snapshot": {
+        "store/resolvePipeline/deepEqual.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resolvePipeline/executeEntityFieldResolve.ts": {
+      "fingerprint": "522b83cfa80141d68123b1454e65310452f60832367c1a4a9fcc4dd84cc52344",
+      "snapshot": {
+        "store/resolvePipeline/executeEntityFieldResolve.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resolvePipeline/executeListResolve.ts": {
+      "fingerprint": "41eb2362b9a169e3c1dc0f9ca833eff9f519feb248e22155a360f43471498877",
+      "snapshot": {
+        "store/resolvePipeline/executeListResolve.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resolvePipeline/executePagedListResolve.ts": {
+      "fingerprint": "2c26cf4a0e3aea360bdb78c0ec6eb735d6fd815a6e2a605aaacc1be4b7996bf8",
+      "snapshot": {
+        "store/resolvePipeline/executePagedListResolve.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resolvePipeline/executeResolve.ts": {
+      "fingerprint": "d2d78c571d56b26f0b22dccfb640fc81a92fa5abb48f1b2737c6ca8acc1c50c7",
+      "snapshot": {
+        "store/resolvePipeline/executeResolve.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resolvePipeline/findResolvesToRetrigger.ts": {
+      "fingerprint": "f95ff43d48b4eee7506ec6f798576e9ff008de122e19563f5ad8853e03d27d48",
+      "snapshot": {
+        "store/resolvePipeline/findResolvesToRetrigger.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resolvePipeline/getByPath.ts": {
+      "fingerprint": "720f0f93fc8137ba5e21b6ef70a9d601a33bd737a0f9ad8c24b2b155546b8b39",
+      "snapshot": {
+        "store/resolvePipeline/getByPath.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resolvePipeline/index.ts": {
+      "fingerprint": "6ee723f8725cad1cd6e6ecd7c29072fc0b216e1a3cdd2eba23a4c571b9a14192",
+      "snapshot": {
+        "store/resolvePipeline/index.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resolvePipeline/initResolveStates.ts": {
+      "fingerprint": "4369735cc982785fcdbc7d5bfe0537ea593ba6a0782fa8b383607546c7d84bb3",
+      "snapshot": {
+        "store/resolvePipeline/initResolveStates.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resolvePipeline/resetResolveState.ts": {
+      "fingerprint": "f57b59f69b145809e59b5b1f42ce99b1caea22db15d02c58f6756688ba750eb3",
+      "snapshot": {
+        "store/resolvePipeline/resetResolveState.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/resolvePipeline/types.ts": {
+      "fingerprint": "bd513806f6c9c59a5cf8d01a4301a4418e22fe6b35a9ded7ce7f86dad0b32a56",
+      "snapshot": {
+        "store/resolvePipeline/types.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/store/NodeRegistry/index.ts": {
+      "fingerprint": "870e2b781596badc2f6632a7cfca5e2b492168fba859b8b2565a7a2e1c08e6bf",
+      "snapshot": {
+        "store/store/NodeRegistry/index.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/store/NodeRegistry/nodeRegistry.ts": {
+      "fingerprint": "3176f96a34586c2dd38b33b5cd33558f6db6f25cf0db13ad4c0694cabc368942",
+      "snapshot": {
+        "store/store/NodeRegistry/nodeRegistry.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/store/NodeRegistry/nodeUtils.ts": {
+      "fingerprint": "c94af44c41749b5f9f2ca444ea0423a4adcee8ffe17db17278c9370a2a33a6be",
+      "snapshot": {
+        "store/store/NodeRegistry/nodeUtils.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/store/NodeRegistry/nodeView.ts": {
+      "fingerprint": "7e447ce143651ff833bc2413296d279459e8df7609b3b042cf6e17937e7b37ee",
+      "snapshot": {
+        "store/store/NodeRegistry/nodeView.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/store/dirtyTracker.ts": {
+      "fingerprint": "9844fbd6d201cd233764484e9a66ce49ccc63156c8c5c4523e42f7757aaf238f",
+      "snapshot": {
+        "store/store/dirtyTracker.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/store/groupDepsMap.ts": {
+      "fingerprint": "436482fee0edf136c44ec96cbe8ea52d2ad730d0fe20053796d94f8ef0a214e0",
+      "snapshot": {
+        "store/store/groupDepsMap.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/store/hasComputedProps.ts": {
+      "fingerprint": "598c44ffbf890a65c027ad89578341c63f0e0e7f48fb4f89526958a41c03930f",
+      "snapshot": {
+        "store/store/hasComputedProps.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/store/index.ts": {
+      "fingerprint": "1756fc5ca93656050c533c3d3a71c67b4e0c0445cb6de561c6ecc2bd925608c9",
+      "snapshot": {
+        "store/store/index.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/store/nodeMap.ts": {
+      "fingerprint": "8934035b615e1c705dfda3218734de62eb6aa02235d861ded2e51d5d828b04ac",
+      "snapshot": {
+        "store/store/nodeMap.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/store/palistor.ts": {
+      "fingerprint": "d5c06491a9a3c5d7f8206cec5a899970066aae6533b99fdae34260b380af714d",
+      "snapshot": {
+        "store/store/palistor.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/store/registerNodes.ts": {
+      "fingerprint": "809b25986cb31ef12cb074c34425be75fe78de6c9c69ac6943794677c4cb90b7",
+      "snapshot": {
+        "store/store/registerNodes.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/store/serviceRegistry.ts": {
+      "fingerprint": "f3557483904096bcdc467182f1db5c26769fc18ad24669b5f313008835ba9b47",
+      "snapshot": {
+        "store/store/serviceRegistry.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/store/types.ts": {
+      "fingerprint": "a6f9c5600f9c6cce363d5f0af0e6e388f839e72277f3620523847b69bfda89a4",
+      "snapshot": {
+        "store/store/types.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/submitPipeline/applyLeafBeforeSubmit.ts": {
+      "fingerprint": "b7e91b2f6c267aaa375585287cab176d00aea1f31eccdca79fd5c320532deb6d",
+      "snapshot": {
+        "store/submitPipeline/applyLeafBeforeSubmit.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/submitPipeline/collectLeafStates.ts": {
+      "fingerprint": "4f4c82c8b7dd547ec6ad37d0c15792a0994ff51b2d58428b066ee41c2394f87e",
+      "snapshot": {
+        "store/submitPipeline/collectLeafStates.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/submitPipeline/submitPipeline.ts": {
+      "fingerprint": "e9698675f2aae380ed6dcb6a137b3dcf88be7217d6ab7beecd51d931a266fef4",
+      "snapshot": {
+        "store/submitPipeline/submitPipeline.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/submitPipeline/types.ts": {
+      "fingerprint": "faf0d08152aef82fd6b463e40c045dc4035effa77a7b1b1e6de19eaf2c165f7e",
+      "snapshot": {
+        "store/submitPipeline/types.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/traversal/index.ts": {
+      "fingerprint": "b69fde4972c547883b4e9693a204649244ad3a1faa431b375856b777e94ae855",
+      "snapshot": {
+        "store/traversal/index.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/traversal/nodeClassifier.ts": {
+      "fingerprint": "62a9fd0ce7a3ce2c4eb58edb894d54d1147f017cfc3f3c69fc0e2efc89a96a13",
+      "snapshot": {
+        "store/traversal/nodeClassifier.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/traversal/walkFull.ts": {
+      "fingerprint": "f19c71b659d1b36db5e6a9bf9ecf6737d2caa8988107fa0e2606f8677a875357",
+      "snapshot": {
+        "store/traversal/walkFull.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/valuesCache/valuesCache.ts": {
+      "fingerprint": "d3d8fa4fd7e1b43df8d9eb39506c5e5715455c1437ef8c49b0924936b9fa4ce1",
+      "snapshot": {
+        "store/valuesCache/valuesCache.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/writePipeline/formatPatch.ts": {
+      "fingerprint": "60bb862da13ab0d309b3da0f6dde77fd60efca797bfa83ed36efd712cab124a5",
+      "snapshot": {
+        "store/writePipeline/formatPatch.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/writePipeline/formatValue.ts": {
+      "fingerprint": "b4ed3a7744b92097761dc23e0f2b78be40ffa3f81eeb63bd1971b63996e7a59e",
+      "snapshot": {
+        "store/writePipeline/formatValue.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/writePipeline/index.ts": {
+      "fingerprint": "2e4a2bc1986360e4fe0c7041c7c7668502ef38aa2b5e60b2132e48fd0c0eef3c",
+      "snapshot": {
+        "store/writePipeline/index.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/writePipeline/mergeChanged.ts": {
+      "fingerprint": "a0dbcbaad7bf827cfe7933434c06273bdac950472beca0e899e5b156c7781310",
+      "snapshot": {
+        "store/writePipeline/mergeChanged.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/writePipeline/runSetter.ts": {
+      "fingerprint": "dfb0d5c1d57d6e793afdafcf5ab0e4dd48fe3e99a9c4743a064fe4ffd063c66c",
+      "snapshot": {
+        "store/writePipeline/runSetter.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/writePipeline/storeValue.ts": {
+      "fingerprint": "0963ab719eab4cd4f1b04b61ffc2f60ed993050f351c904ae5d62b87c5e6b240",
+      "snapshot": {
+        "store/writePipeline/storeValue.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/writePipeline/types.ts": {
+      "fingerprint": "9128d357fd017dacffbb3fdc24637e729acfd523596e4c1fa46eaa7cc46c5a78",
+      "snapshot": {
+        "store/writePipeline/types.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
+      ]
+    },
+    "source:store/writePipeline/writePipeline.ts": {
+      "fingerprint": "dbc0d2c7b8cf000e275609f6f496f0f7ddf6843c138f5d8f6c064ed99724a006",
+      "snapshot": {
+        "store/writePipeline/writePipeline.ts": null
+      },
+      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "outcome": "no-change",
+      "reason": "Deleted with the 0.0.x implementation. The package entry and every subpath ran on cube/** already, the skills describe that runtime, and none of them names this file any more.",
+      "evidence": [
+        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
+        "npm pack --dry-run: 193 files, none under dist/store or dist/react"
       ]
     }
   }

@@ -1,6 +1,6 @@
 /**
  * usePalistor, PalistorProvider, usePalistorContext (experiments/SsrPlan.md,
- * Stages 2 and 5а), Cube only. The hook keeps one store per committed
+ * Stages 2 and 5а). The hook keeps one store per committed
  * component instance and builds it in the render that first reaches it, from
  * its options and the nearest provider, so the translator, the notifier and
  * the context are in the constructor: that render needs no effect. The store
@@ -1061,7 +1061,7 @@ describe("usePalistor: one store handed down through a React context", () => {
 });
 
 // ─── Types ────────────────────────────────────────────────────────────────────
-// Checked by `npm run typecheck:cube`; never called (the hooks inside need no renderer).
+// Checked by `npm run typecheck`; never called (the hooks inside need no renderer).
 
 interface Tag { id: string; label: string }
 interface Customer { id: string; name: string; visits: number; tags: Tag[]; aliases: string[] }

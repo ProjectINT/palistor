@@ -1,5 +1,5 @@
 /**
- * Hydration (experiments/SsrPlan.md, Stage 1), Cube only. The server renders
+ * Hydration (experiments/SsrPlan.md, Stage 1). The server renders
  * the HTML from a store in server mode; the browser hydrates it with a second
  * store built from the same config and options. The client's first render
  * must be the server's: a resolve that will start reads `loading: true` on

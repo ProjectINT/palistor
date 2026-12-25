@@ -10,9 +10,6 @@ import { TabNavigation } from "./TabNavigation";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import type { Tab } from "./tabs";
 
-// The /ssr route is built on the Cube implementation only (next.config.ts).
-const HAS_SSR_DEMO = process.env.NEXT_PUBLIC_PALISTOR_SSR_DEMO === "1";
-
 interface DemoHeaderProps {
   activeTab: Tab;
   onTabChange: (tab: Tab) => void;
@@ -30,14 +27,12 @@ export function DemoHeader({ activeTab, onTabChange }: DemoHeaderProps) {
           <p className="text-zinc-600 dark:text-zinc-400 mt-1">{t("subtitle")}</p>
         </div>
         <div className="flex items-center gap-2">
-          {HAS_SSR_DEMO && (
-            <Link
-              href="/ssr"
-              className="mr-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 hover:underline"
-            >
-              {t("ssrLink")}
-            </Link>
-          )}
+          <Link
+            href="/ssr"
+            className="mr-2 text-sm text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 hover:underline"
+          >
+            {t("ssrLink")}
+          </Link>
           <ThemeSwitcher />
           <LocaleSwitcher locale={locale} onLocaleChange={switchLocale} />
         </div>

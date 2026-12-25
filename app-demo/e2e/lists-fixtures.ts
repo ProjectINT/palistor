@@ -1,10 +1,8 @@
 import { expect, type Page } from "./fixtures";
 
-// Helpers for the specs of the /lists routes (src/app/lists/, Cube only).
-// Every lists spec starts with
-//   test.skip(process.env.PALISTOR_IMPL === "store", "/lists is built on the Cube implementation only");
-// and opens its route with openLists() (a direct load) or goLists() (a click
-// in the nav, a client navigation).
+// Helpers for the specs of the /lists routes (src/app/lists/). A spec opens its
+// route with openLists() (a direct load) or goLists() (a click in the nav, a
+// client navigation).
 
 /** The /lists routes, keyed as in ListsShell (LISTS_ROUTES) and the `lists.<key>` messages. */
 export type ListsRoute = "products" | "orders" | "customers" | "feeds";

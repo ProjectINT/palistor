@@ -1,8 +1,5 @@
 /**
- * fieldMapping surface beyond store's fieldMapping tests. New in the contract
- * (Phase 2.6); every case is what store's proxies do by design (each GET/SET
- * went through `externalToInternal`, each ownKeys through `fieldMapping`) and
- * is green on store:
+ * fieldMapping surface beyond fieldMapping.test.tsx:
  *
  *  - list items (entity nodes) and the leaves reached through them answer and
  *    spread the external names; so does the useForm(entity, template) view;
@@ -21,7 +18,7 @@
  */
 import { describe, it, expect, vi } from "vitest";
 import { act, render, renderHook, screen } from "@testing-library/react";
-import { Palistor, defineFieldMapping, defineList, useForm } from "@impl";
+import { Palistor, defineFieldMapping, defineList, useForm } from "../../index";
 
 const flushPromises = () => new Promise<void>((r) => setTimeout(r, 0));
 

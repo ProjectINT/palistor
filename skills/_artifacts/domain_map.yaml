@@ -11,7 +11,9 @@
 #       updated 2026-11-24 (batch 6: list sorting, client and server class, and the filter's Apply
 #       mode; verified at c239cd8, package.json 0.1.1-cube.2),
 #       updated 2026-11-24 (batch 7: release audit of the batch 6 guidance against cube/**; verified
-#       at 7572329, package.json 0.1.1-cube.3)
+#       at 7572329, package.json 0.1.1-cube.3),
+#       updated 2026-12-25 (the 0.0.x implementation removed: sources remapped to cube/types/**;
+#       working tree on 890d6b4, package.json 0.1.1-cube.3)
 # Status: draft (the seven batches were authored by an agent; not yet reviewed by the maintainer)
 #
 # failure_modes list the mistake, its priority and evidence. The wrong and correct
@@ -93,7 +95,7 @@ skills:
       - mistake: "Passing store.proxy (or a part of it) to useForm"
         priority: HIGH
         status: active
-        source: "store/store/types.ts (RawStoreProxyMarker), cube/react/useForm.ts"
+        source: "cube/types/store.ts (RawStoreProxyMarker), cube/react/useForm.ts"
         documented_in: skills/palistor/SKILL.md
       - mistake: "Reading state in render without useForm"
         priority: HIGH
@@ -133,7 +135,7 @@ skills:
       - mistake: "Omitting onError"
         priority: HIGH
         status: active
-        source: "store/resolvePipeline/types.ts"
+        source: "cube/types/resolve.ts"
         documented_in: skills/palistor/references/async-resolve.md
       - mistake: "Loading in useEffect and writing with setValues"
         priority: HIGH
@@ -228,7 +230,7 @@ skills:
       - mistake: "Declaring a list as a raw array"
         priority: MEDIUM
         status: active
-        source: "store/store/types.ts (ConfigNodeToProxy), store/defineList.ts"
+        source: "cube/types/store.ts (ConfigNodeToProxy), cube/defineList.ts"
         documented_in: skills/palistor-lists/SKILL.md
       - mistake: "Index or row object as the React key"
         priority: MEDIUM
@@ -333,7 +335,7 @@ skills:
       - mistake: "Calling an optional pagination method directly"
         priority: MEDIUM
         status: active
-        source: "store/store/types.ts (ListProxyNode)"
+        source: "cube/types/store.ts (ListProxyNode)"
         documented_in: skills/palistor-lists/references/pagination.md
       - mistake: "Jumping to a page that does not exist"
         priority: MEDIUM
@@ -388,12 +390,12 @@ skills:
       - mistake: "A header prop typed with keyof on an entity with groups"
         priority: MEDIUM
         status: active
-        source: "store/store/types.ts (SortKey); authoring type check"
+        source: "cube/types/store.ts (SortKey); authoring type check"
         documented_in: skills/palistor-lists/references/sorting.md
       - mistake: "A computed column named after no entity field"
         priority: MEDIUM
         status: active
-        source: "store/store/types.ts (SortBlock), cube/core/sort.ts (parse)"
+        source: "cube/types/store.ts (SortBlock), cube/core/sort.ts (parse)"
         documented_in: skills/palistor-lists/references/sorting.md
   - name: palistor-flows
     slug: palistor-flows
@@ -427,7 +429,7 @@ skills:
       - mistake: "Inline step defaults without as"
         priority: HIGH
         status: active
-        source: "store/flow/defineFlow.ts (defineStep<const K, const C>)"
+        source: "cube/defineFlow.ts (defineStep<const K, const C>)"
         documented_in: skills/palistor-flows/SKILL.md
       - mistake: "A field-level condition that reads another step"
         priority: HIGH
@@ -452,7 +454,7 @@ skills:
       - mistake: "Typing a step prop as FlowStepProxy<StepValues>"
         priority: MEDIUM
         status: active
-        source: "store/store/types.ts (FlowStepProxy)"
+        source: "cube/types/store.ts (FlowStepProxy)"
         documented_in: skills/palistor-flows/SKILL.md
       - mistake: "Steps that throw when the module loads"
         priority: MEDIUM
@@ -462,7 +464,7 @@ skills:
       - mistake: "Reading the flow through store.proxy in a component"
         priority: MEDIUM
         status: active
-        source: "react/useForm.ts (ForbidRawStoreProxy), cube/contract/sliceI/flowSurface.test.tsx"
+        source: "cube/types/react.ts (ForbidRawStoreProxy), cube/contract/sliceI/flowSurface.test.tsx"
         documented_in: skills/palistor-flows/SKILL.md
       - mistake: "Looking for navigation methods on the step"
         priority: MEDIUM
@@ -516,7 +518,7 @@ skills:
       - mistake: "Wiring props by hand for every field"
         priority: HIGH
         status: active
-        source: "store/constants.ts (SPREADABLE_FIELD_STATE_PROPS)"
+        source: "cube/core/node.ts (leafNode)"
         documented_in: skills/palistor-field-mapping/SKILL.md
       - mistake: "Two palistor props mapped to one name"
         priority: HIGH
@@ -531,17 +533,17 @@ skills:
       - mistake: "A map that loses its literal types"
         priority: HIGH
         status: active
-        source: "store/defineFieldMapping.ts"
+        source: "cube/defineFieldMapping.ts"
         documented_in: skills/palistor-field-mapping/SKILL.md
       - mistake: "new Palistor<typeof config>(…) with a map"
         priority: HIGH
         status: active
-        source: "store/store/types.ts (ProxyStoreOptions), cube/contract/sliceH/fieldMapping.test.tsx (\"static typing\")"
+        source: "cube/types/store.ts (ProxyStoreOptions), cube/contract/sliceH/fieldMapping.test.tsx (\"static typing\")"
         documented_in: skills/palistor-field-mapping/SKILL.md
       - mistake: "useForm(subtree) in a mapped store"
         priority: MEDIUM
         status: active
-        source: "react/useForm.ts (overloads), cube/types.ts (UseForm), cube/react/nodeProps.test.tsx (type checks)"
+        source: "cube/types/react.ts (UseForm), cube/react/nodeProps.test.tsx (type checks)"
         documented_in: skills/palistor-field-mapping/SKILL.md
       - mistake: "Expecting the map to convert values"
         priority: MEDIUM
@@ -735,11 +737,11 @@ gaps:
     status: open
   - skill: palistor
     question: "Type files move when store/ is removed (Cube plan, Phase 4)."
-    context: "The `sources` of all four skills point at store/** for public types and must be remapped then."
-    status: open
+    context: "Done on 2026-12-25: store/ and react/ are deleted, the public types live in cube/types/**, and the `sources` of the five skills point there."
+    status: resolved
   - skill: palistor-lists
     question: "The JSDoc of ConfigNode.resolve says a template field resolver starts after the list resolver; the contract test shows it starts lazily only."
-    context: "The skill follows the contract test. The JSDoc in store/store/types.ts was out of scope for this batch."
+    context: "The skill follows the contract test. The JSDoc (ConfigNode.resolve, now in cube/types/store.ts) was out of scope for that batch."
     status: open
   - skill: palistor-lists
     question: "A paginated list logs \"pagination invariant: window ordinal 1 … has no cached page\" on every query-key change."
@@ -779,15 +781,15 @@ gaps:
     status: open
   - skill: palistor
     question: "The `loading` and server-mode rules exist in the Cube runtime only."
-    context: "store/ keeps the previous behavior (cube/contract/impl.ts, LOADING_ON_FIRST_READ). The skills describe the package entry, which runs on Cube."
-    status: open
+    context: "Moot since 2026-12-25: the 0.0.x implementation is removed and Cube is the only runtime."
+    status: resolved
   - skill: palistor
     question: "Batch 3 describes behavior that the tagged v0.1.0-cube.1 does not have, while metadata.library_version and the \"Targets palistor v…\" line still say 0.1.0-cube.1."
     context: "Stage 5а lives in the working tree after fe38200: v0.1.0-cube.1 starts a usePalistor store in its constructor and lacks the other changes. The release that ships Stage 5а must run `intent validate --set-version <version>` and update the \"Targets\" line (AGENTS.md, Releasing, step 4). The version fields of the planning records were left as they are, as at the previous release."
     status: open
   - skill: palistor
     question: "The exported ResolveErrorContext type has no `t`."
-    context: "It is still the store implementation's `{ notify }`; `t` is passed at runtime (cube/core/hub.ts, errorContext) and joins the type in 0.1 (CubePlan, Phase 4). palistor, palistor-lists and palistor-ssr teach two strict-TypeScript forms: the full annotation in a plain config object, the cast inside defineList and Resolve<T>. Remove both when the type gains `t`."
+    context: "It is still `{ notify }`, as in 0.0.x (cube/types/resolve.ts); `t` is passed at runtime (cube/core/hub.ts, errorContext) and joins the type in 0.1 (CubePlan, Phase 4). palistor, palistor-lists and palistor-ssr teach two strict-TypeScript forms: the full annotation in a plain config object, the cast inside defineList and Resolve<T>. Remove both when the type gains `t`."
     status: open
   - skill: palistor
     question: "A group has no reload(), resolveStatus or error."
@@ -804,7 +806,7 @@ gaps:
     status: open
   - skill: palistor-lists
     question: "A sort field with { by } or { compare } must be named after an entity leaf in the types; the runtime accepts any name."
-    context: "SortBlockFields<TEntity> maps SortKey<TEntity> only (store/store/types.ts); parse() needs a leaf only for a value sort (cube/core/sort.ts). The sorting reference teaches naming the column after the field it stands for (TS2353 otherwise). A wider key type for computed columns would remove the workaround."
+    context: "SortBlockFields<TEntity> maps SortKey<TEntity> only (cube/types/store.ts); parse() needs a leaf only for a value sort (cube/core/sort.ts). The sorting reference teaches naming the column after the field it stands for (TS2353 otherwise). A wider key type for computed columns would remove the workaround."
     status: open
   - skill: palistor-lists
     question: "Two pagination behaviors that guidance now warns about could be library changes instead."
@@ -824,7 +826,7 @@ gaps:
     status: open
   - skill: palistor-lists
     question: "A typed defineList<TEntity> template cannot declare a group, so a dotted sort key works only with { by }."
-    context: "TemplateConfig<TEntity> maps every key to a leaf ConfigNode (store/store/types.ts), so `address: { city: { value: \"\" } }` fails with TS2353; the object-valued leaf `address: { value: { city: \"\" } }` compiles, but then a client value sort \"address.city\": true throws at construction (not a template leaf, cube/core/sort.ts parse), while SortKey<TEntity> offers \"address.city\" and rejects \"address\". sorting.md teaches \"address.city\": { by: (row) => row.address.city } (type check and release-audit probe). Decide whether typed templates should accept groups."
+    context: "TemplateConfig<TEntity> maps every key to a leaf ConfigNode (cube/types/store.ts), so `address: { city: { value: \"\" } }` fails with TS2353; the object-valued leaf `address: { value: { city: \"\" } }` compiles, but then a client value sort \"address.city\": true throws at construction (not a template leaf, cube/core/sort.ts parse), while SortKey<TEntity> offers \"address.city\" and rejects \"address\". sorting.md teaches \"address.city\": { by: (row) => row.address.city } (type check and release-audit probe). Decide whether typed templates should accept groups."
     status: open
   - skill: palistor-lists
     question: "In a manual filter block with a non-empty automatic server field, a \"Clear all\" (clear() then apply()) is two requests."

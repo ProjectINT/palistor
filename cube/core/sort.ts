@@ -40,7 +40,7 @@ export interface SortEntry {
   readonly dir: SortDir;
 }
 
-/** The resolver's `ctx.sort` (store/store/types.ts, SortRequest). */
+/** The resolver's `ctx.sort` (cube/types/store.ts, SortRequest). */
 export interface SortRequest {
   by: Array<{ key: string; param: string; dir: SortDir }>;
   key: string;

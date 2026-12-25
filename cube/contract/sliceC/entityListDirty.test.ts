@@ -9,8 +9,7 @@
  */
 
 import { describe, it, expect, vi } from "vitest";
-import { Palistor, defineList } from "@impl";
-import { onCube } from "../impl";
+import { Palistor, defineList } from "../../index";
 function flush() {
   return new Promise<void>((r) => setTimeout(r, 0));
 }
@@ -106,9 +105,9 @@ describe("per-entity list dirty (C3)", () => {
   });
 });
 
-// An edit inside a nested list. Both implementations: the nested list and the row that owns it
-// are dirty. store stops there. Cube (Stage 5а, on purpose) carries it up: the list the owner is
-// a row of and the form are dirty too, so "unsaved changes" on the form covers nested lists.
+// An edit inside a nested list makes the nested list, the row that owns it, the list that row is
+// in and the form dirty, so "unsaved changes" on the form covers nested lists. (0.0.x stopped at
+// the row.)
 describe("per-entity list dirty reaches the parent list and the form", () => {
   it("a root list loaded by its resolver: nested add and remove, then back to the loaded rows", async () => {
     const store = new Palistor({
@@ -137,14 +136,14 @@ describe("per-entity list dirty reaches the parent list and the form", () => {
 
     contacts.add({ id: "c2", phone: "+2" });
     expect([contacts.dirty, form.users.items[0].dirty]).toEqual([true, true]);
-    expect([form.users.dirty, form.dirty]).toEqual([onCube, onCube]);
+    expect([form.users.dirty, form.dirty]).toEqual([true, true]);
     expect(form.users.items[1].dirty).toBe(false); // the other row is not touched
 
     contacts.remove("c2");
     expect([contacts.dirty, form.users.items[0].dirty, form.users.dirty, form.dirty]).toEqual([false, false, false, false]);
 
     contacts.remove("c1");
-    expect([form.users.dirty, form.dirty]).toEqual([onCube, onCube]);
+    expect([form.users.dirty, form.dirty]).toEqual([true, true]);
   });
 
   it("store.reset() clears it along the whole chain", async () => {
@@ -200,7 +199,7 @@ describe("per-entity list dirty reaches the parent list and the form", () => {
     await flush();
     plain.form.users.items[0].contacts.add({ id: "c1", phone: "+1" });
     expect((await plain.store.submit()).success).toBe(true);
-    expect(chain(plain.form)).toEqual([true, true, onCube, onCube]); // a submit moves no baseline, as before
+    expect(chain(plain.form)).toEqual([true, true, true, true]); // a submit moves no baseline, as before
 
     const resetting = makeForm((_result, { reset }) => reset());
     void resetting.form.users.items;

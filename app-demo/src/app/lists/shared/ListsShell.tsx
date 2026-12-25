@@ -8,8 +8,8 @@ import { switchLocale } from "@/i18n/locale";
 import { LocaleSwitcher } from "@/modules/header";
 
 /**
- * The routes of the lists demo, in nav order. Each one is a `page.cube.tsx`
- * (Cube only) with its client view; `key` names its nav label
+ * The routes of the lists demo, in nav order. Each one is a `page.tsx` with
+ * its client view; `key` names its nav label
  * (`lists.nav.<key>`) and its message block (`lists.<key>`).
  */
 export const LISTS_ROUTES = [

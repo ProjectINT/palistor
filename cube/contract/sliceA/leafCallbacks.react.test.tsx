@@ -22,8 +22,8 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, act, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Palistor } from "@impl";
-import { useForm } from "@impl";
+import { Palistor } from "../../index";
+import { useForm } from "../../index";
 
 // ─── Helper: flush async ──────────────────────────────────────────────────────
 

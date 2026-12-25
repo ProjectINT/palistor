@@ -1,6 +1,6 @@
 /**
  * The filter's apply mode through useForm (SortPlan.md decision 14, Stage 3),
- * Cube only. The core rules are in cube/core/filterApply.test.ts; here:
+ * The core rules are in cube/core/filterApply.test.ts; here:
  *
  * - the plan's usage example ("Режим «Применить»"), typed as written: the
  *   block with `$apply`, a panel on `useForm(props.filter)` with Apply and

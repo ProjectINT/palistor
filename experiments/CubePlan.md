@@ -178,6 +178,8 @@ Cube переписывает механизм Palistor (один рекурси
 
 ## Фаза 4. Переключение (1 неделя)
 
+> **Статус на 2026-12-25** (ветка `feat/palistor-init`). Пункт 1 сделан: `store/`, `react/` и `index.store.ts` удалены (последний коммит с ними — `890d6b4`), публичные типы переехали в `cube/types/`, `cube/contract/` — основная тестовая выборка, реализация в тестах, демо и CI одна. Имён в публичной поверхности столько же, 80. Пункт 2 сделан: `architecture.md` переписан под Cube, оба README ставят `palistor` без тега. Осталось: релиз без пререлизного суффикса (п. 3; версия не ниже `0.1.1`, потому что `0.1.1-cube.3` старше `0.1.0`), потребители (п. 4), API группы с `resolve` (п. 5) и `t` в типе контекста `onError` (п. 6). Результат Фазы 3 нигде не записан.
+
 1. PR `cube-architecture` → `main`: удалить `store/` и `react/createTrackingProxy.ts` с их механизменными тестами; `cube/contract/` становится основной тестовой выборкой; vitest возвращается к одному проекту; `exports` в package.json указывают на новые файлы, старые subpath-пути сохранены как реэкспорты.
 2. Документация: `architecture.md` переписывается с нуля (все 1 300 строк описывают старый kernel: NodeView, recompute, groupDeps, buildProxy); в README раздел «Concepts → How tracking works» и строка «Proxy API» в таблице фич (Proxy остаётся только на границе `useForm`); `.github/skills/palistor/SKILL.md` раздел «Architecture Overview»; `README.ru.md` синхронно.
 3. Релиз `0.1.0` с обычного GitHub release → dist-tag `latest`. Тег `cube` переводится на `0.1.0` (`npm dist-tag add palistor@0.1.0 cube`) или удаляется.

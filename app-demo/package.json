@@ -7,9 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:e2e": "playwright test",
-    "dev:store": "PALISTOR_IMPL=store next dev --port 3002",
-    "test:e2e:store": "PALISTOR_IMPL=store playwright test"
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@heroui/react": "^2.8.8",

@@ -21,7 +21,7 @@ sources:
   - 'ProjectINT/palistor:cube/defineFlow.ts'
   - 'ProjectINT/palistor:cube/core/flow.ts'
   - 'ProjectINT/palistor:cube/react/usePalistor.ts'
-  - 'ProjectINT/palistor:store/flow/defineFlow.ts'
+  - 'ProjectINT/palistor:cube/types/flow.ts'
 requires:
   - palistor
 ---
@@ -314,7 +314,7 @@ const store = new Palistor({
 store.proxy.wizard.steps.account.fullName.value = "Ada";
 ```
 
-Correct: `fullName: { value: "" as string }` (also `0 as number`, `false as boolean`), or declare the step config as a constant before passing it to `defineStep`. Source: `store/flow/defineFlow.ts` (`defineStep<const K, const C>`).
+Correct: `fullName: { value: "" as string }` (also `0 as number`, `false as boolean`), or declare the step config as a constant before passing it to `defineStep`. Source: `cube/defineFlow.ts` (`defineStep<const K, const C>`).
 
 ### HIGH — A field-level condition that reads another step
 
@@ -359,7 +359,7 @@ Wrong: `onSubmit: async (values) => api.save(values)` in a branching flow. A ste
 
 ### MEDIUM — Typing a step prop as `FlowStepProxy<StepValues>`
 
-`FlowStepProxy<C>` takes the step's config type. With a values interface every field becomes `never` and the real step is not assignable to the prop. Use `FlowStepProxy<typeof stepConfig>` or `PalistorProxy<{ fullName: string }>`; for the whole flow use `ConfigProxy<typeof config>["flowKey"]`. Source: `store/store/types.ts` (`FlowStepProxy`).
+`FlowStepProxy<C>` takes the step's config type. With a values interface every field becomes `never` and the real step is not assignable to the prop. Use `FlowStepProxy<typeof stepConfig>` or `PalistorProxy<{ fullName: string }>`; for the whole flow use `ConfigProxy<typeof config>["flowKey"]`. Source: `cube/types/store.ts` (`FlowStepProxy`).
 
 ### MEDIUM — Steps that throw when the module loads
 
@@ -386,7 +386,7 @@ export function Wizard() {
 }
 ```
 
-Correct: `const flow = useForm(store).wizard;`. `store.proxy.wizard.nextStep()` is fine in event handlers and outside React. Source: `react/useForm.ts` (`ForbidRawStoreProxy`), `cube/contract/sliceI/flowSurface.test.tsx`.
+Correct: `const flow = useForm(store).wizard;`. `store.proxy.wizard.nextStep()` is fine in event handlers and outside React. Source: `cube/types/react.ts` (`ForbidRawStoreProxy`), `cube/contract/sliceI/flowSurface.test.tsx`.
 
 ### MEDIUM — Looking for navigation methods on the step
 

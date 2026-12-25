@@ -60,10 +60,10 @@
     "skills/palistor-ssr"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "test": "vitest run --project store",
-    "test:cube": "vitest run --project cube",
-    "typecheck:cube": "tsc -p cube/tsconfig.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "test": "vitest run --project cube",
+    "typecheck": "tsc -p cube/tsconfig.json",
     "test:skills": "vitest run --project skills",
     "test:cli": "vitest run --project cli",
     "typecheck:skills": "tsc -p tests/skills/tsconfig.json",

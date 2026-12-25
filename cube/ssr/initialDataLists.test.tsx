@@ -1,5 +1,5 @@
 /**
- * `initialData` for lists (experiments/SsrPlan.md, Stage 3), Cube only.
+ * `initialData` for lists (experiments/SsrPlan.md, Stage 3).
  *
  *  A. Nested lists: a row carries the rows of its per-entity lists. They get
  *     their membership and baseline, and start resolved; a row that carried

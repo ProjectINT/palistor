@@ -10,9 +10,6 @@ import { test, expect, type Page } from "./fixtures";
 // The counters (shared/events.ts) live in the browser tab and survive a client
 // navigation: a second visit builds a new store, which requests again, so the
 // counts are per visit times the number of visits.
-//
-// The routes exist on the Cube implementation only (page.cube.tsx).
-test.skip(process.env.PALISTOR_IMPL === "store", "/ssr is built on the Cube implementation only");
 
 type Route = "lists" | "form" | "catalog" | "flow" | "runtime";
 

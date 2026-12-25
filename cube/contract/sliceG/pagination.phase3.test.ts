@@ -1,9 +1,7 @@
 /**
  * List pagination — Phase 3 (PaginationPlan.md): per-entity lists & completeness.
- * Ported from store/pagination/pagination.phase3.test.ts (Phase 2.5): import
- * from @impl; cache internals, a nested instance's window and the background
- * revalidation of one ordinal through the slice shim (paging.ts); the owner
- * through `ownerOf`, as in slice C.
+ * Cache internals, a nested instance's window and the background revalidation of
+ * one ordinal are read through paging.ts.
  *
  *  K. Nested (per-entity) paginated lists through the shared paged executor
  *     (independent per-owner windows, mutation inversion + owner refs, owner
@@ -15,7 +13,7 @@
  *  O. `options.suspense` for lists
  */
 import { describe, it, expect, vi } from "vitest";
-import { defineList, Palistor, type PageMode, type PageRequest } from "@impl";
+import { defineList, Palistor, type PageMode, type PageRequest } from "../../index";
 import { familyOf, ownerOf, PAGINATION_SPREAD_KEYS, paging } from "./paging";
 
 function flushPromises() {
@@ -91,7 +89,7 @@ function makeRoot(opts: RootOpts = {}) {
   });
   const list = () => (store.proxy as any).users;
   /** The cache internals (shim: store ListState.pagination, cube ListCube.pager). */
-  const pages = () => paging(store, list());
+  const pages = () => paging(list());
   const pg = () => pages().p;
   const ids = () => list().items.map((i: any) => i.id);
   const fam = () => familyOf(pg());
@@ -187,7 +185,7 @@ function makeNested(opts: NestedOpts = {}) {
   const orders = (id: string) => owner(id).orders;
   const ids = (id: string) => orders(id).items.map((i: any) => i.id);
   /** One owner's instance of the nested list, through the shim. */
-  const els = (id: string) => paging(store, orders(id));
+  const els = (id: string) => paging(orders(id));
   const fam = (id: string) => familyOf(els(id).p);
   return { store, owners, owner, orders, ids, els, fam, resolver, calls, data };
 }

@@ -1,6 +1,6 @@
 // The "backend" of /ssr/runtime. Two sides use it:
 //
-// - the Server Component (page.cube.tsx) reads teammates.json, as it would
+// - the Server Component (page.tsx) reads teammates.json, as it would
 //   query a database;
 // - the browser calls the fake endpoints below from the stores' resolvers.
 //   They answer from memory after a delay and count their calls under

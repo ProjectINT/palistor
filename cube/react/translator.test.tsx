@@ -1,6 +1,5 @@
 /**
- * Translator switch, cube-only behavior (store differs, see CubeExperiment.md
- * «Фаза 2.2»): everything computed with `t` is recomputed on a switch, and
+ * Translator switch (store differed, see CubeExperiment.md «Фаза 2.2»): everything computed with `t` is recomputed on a switch, and
  * only nodes whose output depends on the translator re-render. The shared
  * behavior is in cube/contract/sliceD/useTranslator.react.test.tsx.
  */
@@ -25,7 +24,7 @@ const makeStore = () =>
     } as any,
   });
 
-describe("translator switch (cube-only)", () => {
+describe("translator switch", () => {
   it("validate messages and t-dependent flags are recomputed (store kept the old ones until the next write)", async () => {
     const store = makeStore();
     const host = renderHook(({ t }) => useTranslator(store as any, t), { initialProps: { t: tA } });

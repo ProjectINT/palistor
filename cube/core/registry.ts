@@ -4,7 +4,7 @@ import type { Source } from "./track";
 
 let tmpSeq = 0;
 
-/** store/entityRegistry/generateId.ts: `_tmp_<time36>_<8 random>_<seq>`. */
+/** An id for a row added without one: `_tmp_<time36>_<8 random>_<seq>`. */
 export function generateTmpId(): string {
   return `_tmp_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10).padEnd(8, "0")}_${++tmpSeq}`;
 }

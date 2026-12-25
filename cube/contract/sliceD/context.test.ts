@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { Palistor } from "@impl";
+import { Palistor } from "../../index";
 
 const makeConfig = () => ({
   email: { value: "" },

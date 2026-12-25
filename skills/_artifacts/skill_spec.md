@@ -36,7 +36,7 @@ and the mechanism are written once, in the file named in the last column.
 | --- | --- | --- | --- | --- |
 | 1 | Form logic in useState / useEffect instead of the config | CRITICAL | README "Idea", cube/core/cube.ts (write, rawError) | `SKILL.md` |
 | 2 | A hidden field still blocks submit | CRITICAL | cube/core/cube.ts (collectErrors) | `SKILL.md` |
-| 3 | Passing store.proxy (or a part of it) to useForm | HIGH | store/store/types.ts (RawStoreProxyMarker), cube/react/useForm.ts | `SKILL.md` |
+| 3 | Passing store.proxy (or a part of it) to useForm | HIGH | cube/types/store.ts (RawStoreProxyMarker), cube/react/useForm.ts | `SKILL.md` |
 | 4 | Reading state in render without useForm | HIGH | cube/react/useForm.ts | `SKILL.md` |
 | 5 | Expecting the whole form in a nested field's values | HIGH | cube/core/cube.ts (scopeValues) | `SKILL.md` |
 | 6 | A number field fed by a text input | HIGH | cube/core/cube.ts (write) | `SKILL.md` |
@@ -44,7 +44,7 @@ and the mechanism are written once, in the file named in the last column.
 | 8 | useForm(store, selector) | MEDIUM | cube/react/useForm.ts (resolveEntity) | `SKILL.md` |
 | 9 | Root submit where a group submit was meant | MEDIUM | cube/core/cube.ts (submit) | `SKILL.md` |
 | 10 | Changing the config object after the store exists | MEDIUM | cube/core/cube.ts (constructor) | `SKILL.md` |
-| 11 | Omitting onError | HIGH | store/resolvePipeline/types.ts | `references/async-resolve.md` |
+| 11 | Omitting onError | HIGH | cube/types/resolve.ts | `references/async-resolve.md` |
 | 12 | Loading in useEffect and writing with setValues | HIGH | cube/core/resolve.ts | `references/async-resolve.md` |
 | 13 | Expecting the group's own values in resolver | MEDIUM | cube/core/resolve.ts (execute) | `references/async-resolve.md` |
 | 14 | Waiting for a resolve that never starts (until batch 2: "…that nothing reads") | MEDIUM | cube/core/node.ts (groupNode), cube/core/resolve.ts (touch, start), cube/ssr/serverMode.test.tsx ("store.start()", "server: false in Node behaves like the client"), cube/ssr/usePalistor.test.tsx ("the render starts nothing and reads what a server render reads; the effect starts everything once", "server: true is the manual mode: the hook starts nothing, store.start() does") | `references/async-resolve.md` |
@@ -60,7 +60,7 @@ and the mechanism are written once, in the file named in the last column.
 | 5 | Confusing list.remove(id) with store.delete(id) | HIGH | cube/contract/sliceC/deleteListConsistency.test.ts, cube/core/hub.ts (deleteEntity) | `SKILL.md` |
 | 6 | Expecting a re-read or re-mount to refetch | HIGH | cube/contract/sliceC/listResolveError.test.ts | `SKILL.md` |
 | 7 | Template or rows without id | MEDIUM | cube/core/registry.ts (idOf) | `SKILL.md` |
-| 8 | Declaring a list as a raw array | MEDIUM | store/store/types.ts (ConfigNodeToProxy), store/defineList.ts | `SKILL.md` |
+| 8 | Declaring a list as a raw array | MEDIUM | cube/types/store.ts (ConfigNodeToProxy), cube/defineList.ts | `SKILL.md` |
 | 9 | Index or row object as the React key | MEDIUM | cube/core/node.ts (listNode) | `SKILL.md` |
 | 10 | Looking up the row you just added | MEDIUM | cube/contract/sliceC/listAddReturn.test.ts | `SKILL.md` |
 | 11 | Reaching into store internals for list state | MEDIUM | cube/contract/sliceC/listResolveError.react.test.tsx | `SKILL.md` |
@@ -81,7 +81,7 @@ and the mechanism are written once, in the file named in the last column.
 | 26 | Ignoring ctx.page | HIGH | cube/contract/sliceG/pagination.test.ts (A1, B1) | `references/pagination.md` |
 | 27 | Replacing the rows with a spinner on list.loading | HIGH | cube/contract/sliceG/pagination.test.ts (A3), cube/core/listCube.ts (loading) | `references/pagination.md` |
 | 28 | "Page N of M" from a new query while the previous rows are shown | MEDIUM | cube/core/pagination.ts (`ensureFamily`, `pageCount`, `total`); authoring probe | `references/pagination.md` |
-| 29 | Calling an optional pagination method directly | MEDIUM | store/store/types.ts (ListProxyNode) | `references/pagination.md` |
+| 29 | Calling an optional pagination method directly | MEDIUM | cube/types/store.ts (ListProxyNode) | `references/pagination.md` |
 | 30 | Jumping to a page that does not exist | MEDIUM | cube/core/pagination.ts (setPage, pastEnd), cube/core/pagination.test.ts ("cursor: the page that came with nextCursor: null has no next one; nextPage, setPage and prefetch request nothing") | `references/pagination.md` |
 | 31 | Using total to decide whether more rows exist | MEDIUM | cube/contract/sliceG/pagination.test.ts (A2, D7), cube/core/pagination.ts (hasNextPage), cube/core/pagination.test.ts ("infinite: null wins over a total and a hasMore that say there is more") | `references/pagination.md` |
 | 32 | Reading the list's own rows inside its resolver | MEDIUM | cube/contract/sliceG/pagination.test.ts (F7) | `references/pagination.md` |
@@ -92,22 +92,22 @@ and the mechanism are written once, in the file named in the last column.
 | 37 | Expecting an edited or added row to move into place | HIGH | cube/core/sort.test.ts ("the order is a snapshot"), cube/react/sort.react.test.tsx | `references/sorting.md` |
 | 38 | No $locale on a client-sorted list rendered on the server | MEDIUM | cube/ssr/sortLocale.test.tsx | `references/sorting.md` |
 | 39 | Date objects in a sorted column | MEDIUM | cube/core/sort.test.ts (comment on "dates by time…"); authoring probe | `references/sorting.md` |
-| 40 | A header prop typed with keyof on an entity with groups | MEDIUM | store/store/types.ts (`SortKey`); authoring type check | `references/sorting.md` |
-| 41 | A computed column named after no entity field | MEDIUM | store/store/types.ts (`SortBlock`), cube/core/sort.ts (`parse`) | `references/sorting.md` |
+| 40 | A header prop typed with keyof on an entity with groups | MEDIUM | cube/types/store.ts (`SortKey`); authoring type check | `references/sorting.md` |
+| 41 | A computed column named after no entity field | MEDIUM | cube/types/store.ts (`SortBlock`), cube/core/sort.ts (`parse`) | `references/sorting.md` |
 
 ### palistor-flows (13 failure modes)
 
 | # | Mistake | Priority | Source | Documented in |
 | --- | --- | --- | --- | --- |
 | 1 | Calling flow.nextStep() from the Next button | HIGH | cube/core/flow.ts (nextStep), cube/contract/sliceI/flowNavigation.test.ts | `SKILL.md` |
-| 2 | Inline step defaults without as | HIGH | store/flow/defineFlow.ts (defineStep<const K, const C>) | `SKILL.md` |
+| 2 | Inline step defaults without as | HIGH | cube/defineFlow.ts (defineStep<const K, const C>) | `SKILL.md` |
 | 3 | A field-level condition that reads another step | HIGH | cube/core/cube.ts (scopeValues), cube/contract/sliceI/flowNavigation.test.ts ("branching via isVisible") | `SKILL.md` |
 | 4 | A hidden required field inside a visible step | HIGH | cube/contract/sliceI/flowSurface.test.tsx ("a hidden step is exempt, a hidden leaf in a visible step is not") | `SKILL.md` |
 | 5 | Sending the untaken branch to the server | HIGH | cube/contract/sliceI/flowNavigation.test.ts ("hidden steps keep their values and stay in flow.values") | `SKILL.md` |
 | 6 | Rendering flow.errors after a failed step.submit() | MEDIUM | cube/core/flow.ts (validate, submit) | `SKILL.md` |
-| 7 | Typing a step prop as FlowStepProxy<StepValues> | MEDIUM | store/store/types.ts (FlowStepProxy) | `SKILL.md` |
+| 7 | Typing a step prop as FlowStepProxy<StepValues> | MEDIUM | cube/types/store.ts (FlowStepProxy) | `SKILL.md` |
 | 8 | Steps that throw when the module loads | MEDIUM | cube/defineFlow.ts, cube/contract/sliceI/defineFlow.test.ts | `SKILL.md` |
-| 9 | Reading the flow through store.proxy in a component | MEDIUM | react/useForm.ts (ForbidRawStoreProxy), cube/contract/sliceI/flowSurface.test.tsx | `SKILL.md` |
+| 9 | Reading the flow through store.proxy in a component | MEDIUM | cube/types/react.ts (ForbidRawStoreProxy), cube/contract/sliceI/flowSurface.test.tsx | `SKILL.md` |
 | 10 | Looking for navigation methods on the step | MEDIUM | cube/contract/sliceI/flowNavigation.test.ts ("a step's onSubmit receives the flow proxy") | `SKILL.md` |
 | 11 | A Back button that ignores canGoBack | MEDIUM | cube/contract/sliceI/flowNavigation.test.ts ("back on an empty stack") | `SKILL.md` |
 | 12 | Expecting the current step in the values | MEDIUM | cube/contract/sliceI/defineFlow.test.ts ("status never enters values") | `SKILL.md` |
@@ -119,12 +119,12 @@ and the mechanism are written once, in the file named in the last column.
 | --- | --- | --- | --- | --- |
 | 1 | Config written in palistor's names while a map is active | HIGH | cube/core/mapping.ts (normalize), cube/contract/sliceH/skillExample.test.ts | `SKILL.md` |
 | 2 | Spreading a field where palistor-only props are not consumed | HIGH | cube/contract/sliceH/fieldMapping.test.tsx ("only external names are visible in a spread") | `SKILL.md` |
-| 3 | Wiring props by hand for every field | HIGH | store/constants.ts (SPREADABLE_FIELD_STATE_PROPS) | `SKILL.md` |
+| 3 | Wiring props by hand for every field | HIGH | cube/core/node.ts (leafNode) | `SKILL.md` |
 | 4 | Two palistor props mapped to one name | HIGH | cube/core/mapping.ts (FieldMap constructor) | `SKILL.md` |
 | 5 | A field named like a mapped name | HIGH | cube/core/mapping.ts (normalize) | `SKILL.md` |
-| 6 | A map that loses its literal types | HIGH | store/defineFieldMapping.ts | `SKILL.md` |
-| 7 | new Palistor<typeof config>(…) with a map | HIGH | store/store/types.ts (ProxyStoreOptions), cube/contract/sliceH/fieldMapping.test.tsx ("static typing") | `SKILL.md` |
-| 8 | useForm(subtree) in a mapped store | MEDIUM | react/useForm.ts (overloads) | `SKILL.md` |
+| 6 | A map that loses its literal types | HIGH | cube/defineFieldMapping.ts | `SKILL.md` |
+| 7 | new Palistor<typeof config>(…) with a map | HIGH | cube/types/store.ts (ProxyStoreOptions), cube/contract/sliceH/fieldMapping.test.tsx ("static typing") | `SKILL.md` |
+| 8 | useForm(subtree) in a mapped store | MEDIUM | cube/types/react.ts (UseForm) | `SKILL.md` |
 | 9 | Expecting the map to convert values | MEDIUM | cube/core/mapping.ts (project) | `SKILL.md` |
 | 10 | A new adapter for every field | MEDIUM | cube/contract/sliceH/fieldMapping.test.tsx ("componentProps keys are preserved") | `SKILL.md` |
 | 11 | Renaming a prop to a name lists own | MEDIUM | cube/core/mapping.ts (RESERVED_LIST_KEYS) | `SKILL.md` |
@@ -191,7 +191,7 @@ Decisions that belong to the maintainer. None blocks the skills; each states wha
 | `palistor` | Which release first ships the skills? `metadata.library_version` is the current `package.json` version; run `intent validate --set-version <version>` before that release | open |
 | `palistor` | `setValues` and formatters: README and JSDoc say formatters are skipped, the runtime runs them | open |
 | `palistor` | `ProxyStore.setContext` JSDoc says "replaces wholesale"; the runtime (and the README) merge | open |
-| all | Public types live in `store/**`; when `store/` is removed (Cube plan, Phase 4) the `sources` of all four skills must be remapped | open |
+| all | Public types live in `store/**`; when `store/` is removed (Cube plan, Phase 4) the `sources` of all four skills must be remapped | resolved 2026-12-25: the types live in `cube/types/**`, the `sources` of the five skills point there |
 | all | The package is also published to GitHub Packages as `@projectint/palistor`; every example imports from `"palistor"` | open |
 | `palistor-lists` | The JSDoc of `ConfigNode.resolve` says a template field resolver starts after the list resolver; the contract test shows it is lazy only. The skill follows the test | open |
 | `palistor-lists` | A paginated list logs `pagination invariant: window ordinal 1 … has no cached page` on every query-key change (looks like a runtime defect; the skill does not mention it) | resolved in Cube, 2026-11-24 (batch 3): the warning is no longer logged for a query-key change (a server filter, `deps`), from any page, nor after a failed first page; it stays for a window the pager holds for loaded. Evidence: `cube/core/pagination.ts` (`project`), `cube/core/pagination.test.ts` ("a window page that is not cached yet is not an invariant violation"); `cube/ssr/initialDataDeps.test.ts` and `cube/ssr/initialDataLists.test.tsx` assert that nothing is warned. The skills never mentioned the warning, so no guidance changed |
@@ -210,10 +210,10 @@ Decisions that belong to the maintainer. None blocks the skills; each states wha
 | `palistor-ssr`, `palistor` | Plain Node cannot import the package entry: `dist/index.js` re-exports `./cube/index` without a file extension, so `node -e 'import("palistor")'` fails with `ERR_MODULE_NOT_FOUND` (observed on the `0.1.1-cube.1` tarball by the consumer session of batch 4 and reproduced). A bundler or Vite resolves it, so Next.js and a Vitest `node` environment work. "Run a store without a browser" (`palistor-ssr`) and the no-`window` rule (`palistor`) name "a Node script" next to a test: decide whether the build gets extensions (or a bundle) or the skills say "a script run through a bundler or a TypeScript runner". The skills are unchanged | open |
 | `palistor-ssr` | Should the library ship the app-wide store's plumbing (a typed `createStoreContext`-like helper, or `<StoreProvider store>`)? `experiments/SsrPlan.md` ("Что не делаем") left it out: a typed context in the app is a few lines, and a library provider would add an untyped lookup. The skill and the README teach the app's own context (batch 4). Revisit if the rollout on the consumers shows the same lines repeated | open |
 | `palistor-ssr` | The `/ssr` routes of `app-demo` (the code the README's "SSR & Next.js" section links to) hand the whole `store` to their child blocks, which call `useForm(store).x`; the README and the skills teach a node as a prop since batch 5. The demo was out of scope of that batch: decide whether to align it | open |
-| `palistor`, `palistor-lists`, `palistor-ssr` | The exported `ResolveErrorContext` type is still the store implementation's `{ notify }`; `t` is passed at runtime and joins the type in 0.1 (CubePlan, Phase 4). The skills teach two strict-TypeScript forms: the full annotation in a plain config object, the cast inside `defineList` and `Resolve<T>`. Remove both when the type gains `t` | open |
+| `palistor`, `palistor-lists`, `palistor-ssr` | The exported `ResolveErrorContext` type is still `{ notify }`, as in 0.0.x (`cube/types/resolve.ts`); `t` is passed at runtime and joins the type in 0.1 (CubePlan, Phase 4). The skills teach two strict-TypeScript forms: the full annotation in a plain config object, the cast inside `defineList` and `Resolve<T>`. Remove both when the type gains `t` | open |
 | `palistor`, `palistor-ssr` | A group has no `reload()`, `resolveStatus` or `error`; a group API is planned for 0.1. The skills state the absence and promise nothing | open |
 | `palistor-lists`, `palistor-ssr` | Statements of batch 3 that had no named test when the batch was written (authoring probes only): a list's resolver does not fill the nested lists of its rows; a draft restored by `usePersist` fills nested lists; a nested list's `reload()` clears `dirty` along the chain | resolved 2026-11-24, same batch: `cube/contract/sliceC/entityListResolve.test.ts` ("a root list's resolver and the lists nested in its rows", both implementations), `cube/contract/sliceF/entityListPersist.test.ts` ("round-trip: a reload restores the root and per-entity lists"), `cube/core/listDirty.test.tsx` ("the nested list's reload() makes its rows the baseline: the chain is clean again"); cited in `references/list-api.md` |
-| `palistor` | The `loading` and server-mode rules exist in the Cube runtime only; `store/` keeps the previous behavior (`cube/contract/impl.ts`). The skills describe the package entry, which runs on Cube | open |
+| `palistor` | The `loading` and server-mode rules exist in the Cube runtime only; `store/` keeps the previous behavior (`cube/contract/impl.ts`). The skills describe the package entry, which runs on Cube | resolved 2026-12-25: `store/` is removed, Cube is the only runtime |
 | all | Typing gaps documented as workarounds instead of being fixed (library sources were out of scope): un-annotated config callbacks (TS7006), `FormConfig` cannot describe nested groups, `defineStep` narrows inline defaults to literals, `useForm(subtree)` rejected in a mapped store (a group when the map renames a group prop; a field with any rename, also after batch 5 typed `useForm(field)`), pagination and filter members optional, raw-array lists untyped, a typed template rejects `onSubmit` / template `resolve`, `store.set` rejects interface-typed objects, `PalistorRef` has no `id`, two-argument `useForm` returns `any` | open |
 
 ## Recommended Skill File Structure
@@ -912,3 +912,29 @@ Checks: `npm run test:cli` (21 tests, one from the packed tarball); live runs wi
 monorepo. Not run: Windows, Yarn and Bun with the real package managers.
 
 Remaining work: UI-library adapters as an option of `init` (the maintainer's plan; not designed yet).
+
+### Source layout change — 2026-12-25: the 0.0.x implementation is removed
+
+`store/`, `react/` and `index.store.ts` are deleted (their last commit is `890d6b4`), Cube is the only
+implementation. The runtime behind the package entry does not change; the public types moved from
+`store/**` to `cube/types/**`. Source revision: working tree on `890d6b4`, `package.json`
+`0.1.1-cube.3`. No behavioral statement and no example of a skill changed.
+
+| Old path in `sources` and citations | New path |
+| --- | --- |
+| `store/store/types.ts`, `store/pagination/types.ts` | `cube/types/store.ts` |
+| `cube/types.ts`, `store/store/palistor.ts` | `cube/types/options.ts` |
+| `cube/types.ts` (`UseForm`), `react/useForm.ts` | `cube/types/react.ts` |
+| `store/resolvePipeline/types.ts`, `store/persist/types.ts` | `cube/types/resolve.ts`, `cube/types/persist.ts` |
+| `store/flow/defineFlow.ts` | `cube/defineFlow.ts` (functions), `cube/types/flow.ts` (types) |
+| `store/defineList.ts`, `store/defineFieldMapping.ts` | `cube/defineList.ts`, `cube/defineFieldMapping.ts` |
+| `store/constants.ts` | `cube/core/mapping.ts` (mappable names), `cube/core/node.ts` (spread keys) |
+
+The inventories above use the new paths. The batch sections keep the paths that were valid when each
+batch was written.
+
+What changed in the public types: the instance type `Palistor` no longer lists members of the 0.0.x
+class (`nodes`, `services`, …), and `PersistManager` is an interface. No skill names either. The list
+of exports is the same, 80 names at the root (`cube/contract/surface.test.tsx`).
+
+Remaining work: the release that ships this sets the version (`AGENTS.md`, "Releasing").

@@ -201,7 +201,7 @@ store.proxy.orders.setPage(2);
 
 Correct: `store.proxy.orders.setPage?.(2)`, or pass the method as a handler: `onClick={list.nextPage}`.
 
-Why: the pagination members are declared optional on the list type, because one type describes paginated and plain lists. Source: `store/store/types.ts` (`ListProxyNode`).
+Why: the pagination members are declared optional on the list type, because one type describes paginated and plain lists. Source: `cube/types/store.ts` (`ListProxyNode`).
 
 ### MEDIUM — Jumping to a page that does not exist
 

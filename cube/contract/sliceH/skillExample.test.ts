@@ -1,11 +1,9 @@
 /**
  * The skill's fieldMapping example (Phase 2.6): with a mapping active the
- * config is authored in the external names. Ported from the store suite's
- * temporary skill-verification test, which was removed once this copy ran on
- * both implementations: import from @impl, nothing else changed.
+ * config is authored in the external names.
  */
 import { describe, expect, it } from "vitest";
-import { Palistor } from "@impl";
+import { Palistor } from "../../index";
 
 describe("SKILL.md fieldMapping example, config authored as the skill teaches elsewhere", () => {
   it("throws on construction when orderConfig uses internal names (isRequired, description)", () => {

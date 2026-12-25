@@ -1,16 +1,14 @@
 /**
  * Baseline: a 500-field form with 50 computed flags.
  *
- * Each write is followed by reading all 50 flags, the way a render would:
- * Cube computes lazily on read, the store eagerly on write, so timing only the
- * write would compare different amounts of work.
+ * Each write is followed by reading all 50 flags, the way a render would: the
+ * core computes lazily on read, so timing only the write would miss the work.
  *
- *   npx vitest bench --run --project store cube/bench
- *   npx vitest bench --run --project cube cube/bench
+ *   npm run bench
  */
 
 import { bench, describe } from "vitest";
-import { Palistor } from "@impl";
+import { Palistor } from "../index";
 
 const FIELDS = 500;
 const FLAGS = 50;

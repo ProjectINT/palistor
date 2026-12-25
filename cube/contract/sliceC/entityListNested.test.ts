@@ -16,22 +16,9 @@
  */
 
 import { describe, it, expect, vi } from "vitest";
-import { Palistor, defineList } from "@impl";
-import { CONFIG_NODE, LIST_STATE } from "../../../store/constants";
+import { Palistor, defineList } from "../../index";
 
-/**
- * Contract shim: store keys subscriptions and versions by its internal objects
- * (the ListState of a list, the entity leaf node of a field), cube by the
- * public node itself. Both implementations answer the same key through this.
- */
-const trackKey = (node: any): object => node[LIST_STATE] ?? node[CONFIG_NODE] ?? node;
-
-/**
- * Contract helper: store keeps the owner link on its entity node
- * (`entityRegistry.get(id).owner`), cube answers `entityRegistry.ownerOf(id)`.
- */
-const ownerOf = (store: any, id: string) =>
-  store.entityRegistry.ownerOf?.(id) ?? store.entityRegistry.get(id)?.owner;
+const ownerOf = (store: any, id: string) => store.entityRegistry.ownerOf(id);
 
 function flush() {
   return new Promise<void>((r) => setTimeout(r, 0));
@@ -170,13 +157,13 @@ describe("nested-of-nested entity lists (C4)", () => {
     const emailsC1 = contacts.items[0].emails;
     const emailsC2 = contacts.items[1].emails;
 
-    const vC1before = store.getNodeVersion(trackKey(emailsC1));
-    const vC2before = store.getNodeVersion(trackKey(emailsC2));
+    const vC1before = store.getNodeVersion(emailsC1);
+    const vC2before = store.getNodeVersion(emailsC2);
 
     contacts.items[0].emails.add({ id: "e1", addr: "a@x.io" });
 
-    expect(store.getNodeVersion(trackKey(emailsC1))).toBeGreaterThan(vC1before);
-    expect(store.getNodeVersion(trackKey(emailsC2))).toBe(vC2before);
+    expect(store.getNodeVersion(emailsC1)).toBeGreaterThan(vC1before);
+    expect(store.getNodeVersion(emailsC2)).toBe(vC2before);
   });
 
   it("a child-list resolver also works at level 2 (contacts get resolved)", async () => {

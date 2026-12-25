@@ -1,9 +1,7 @@
 /**
  * Tests for per-entity nested list resolve.
  *
- * Ported from store/entityListResolve.test.ts, which called
- * `resolveManager.triggerEntityListResolve` directly; here the lazy trigger
- * is a read of `items` on the per-entity list (`users.items[i].contacts`).
+ * The lazy trigger is a read of `items` on the per-entity list (`users.items[i].contacts`).
  *
  *   - the resolver is called per owner with the owner's correct flat snapshot;
  *   - lists/owner do NOT leak into parentValues;
@@ -16,19 +14,9 @@
  */
 
 import { describe, it, expect, vi } from "vitest";
-import { Palistor, defineList } from "@impl";
-import { CONFIG_NODE, LIST_STATE } from "../../../store/constants";
-import { onCube } from "../impl";
+import { Palistor, defineList } from "../../index";
 
-/**
- * Contract shim: store keys subscriptions and versions by its internal objects
- * (the ListState of a list, the entity leaf node of a field), cube by the
- * public node itself. Both implementations answer the same key through this.
- */
-const trackKey = (node: any): object => node[LIST_STATE] ?? node[CONFIG_NODE] ?? node;
-
-const ownerOf = (store: any, id: string) =>
-  store.entityRegistry.ownerOf?.(id) ?? store.entityRegistry.get(id)?.owner;
+const ownerOf = (store: any, id: string) => store.entityRegistry.ownerOf(id);
 
 const idsOf = (list: any): string[] => list.items.map((i: any) => i.id);
 
@@ -148,14 +136,14 @@ describe("per-entity list resolve (C1)", () => {
 
     const listA = contactsOf("u1");
     const listB = contactsOf("u2");
-    const vA_before = store.getNodeVersion(trackKey(listA));
-    const vB_before = store.getNodeVersion(trackKey(listB));
+    const vA_before = store.getNodeVersion(listA);
+    const vB_before = store.getNodeVersion(listB);
 
     void listA.items;
     await flush();
 
-    expect(store.getNodeVersion(trackKey(listA))).toBeGreaterThan(vA_before);
-    expect(store.getNodeVersion(trackKey(listB))).toBe(vB_before);
+    expect(store.getNodeVersion(listA)).toBeGreaterThan(vA_before);
+    expect(store.getNodeVersion(listB)).toBe(vB_before);
   });
 
   it.todo(
@@ -163,14 +151,13 @@ describe("per-entity list resolve (C1)", () => {
   );
 });
 
-// A full reset and a nested list that has loaded. Both implementations put the membership back to
-// what the resolver loaded and request nothing by themselves. They differ on the next read:
-// store clears the list's resolve state, so the read fetches the rows again; Cube (Stage 5а, on
-// purpose) keeps a result it has, as both already do for a root list.
+// A full reset and a nested list that has loaded: the membership goes back to what the resolver
+// loaded, and neither the reset nor the next read requests anything, as for a root list. (0.0.x
+// fetched the rows again on the next read.)
 describe("per-entity list resolve and store.reset()", () => {
   const rows = () => [{ id: "c1", phone: "+1" }, { id: "c2", phone: "+2" }];
 
-  it("a loaded list returns to the loaded rows; the next read fetches again on store, keeps the result on Cube", async () => {
+  it("a loaded list returns to the loaded rows; the next read keeps the result", async () => {
     const resolver = vi.fn(async () => rows());
     const { store, contactsOf } = makeStore(resolver);
     store.set({ id: "u1", name: "Alice" });
@@ -189,13 +176,13 @@ describe("per-entity list resolve and store.reset()", () => {
     expect(idsOf(contactsOf("u1"))).toEqual(["c1", "c2"]); // a read
     expect(contactsOf("u1").dirty).toBe(false);
     await flush();
-    expect(resolver).toHaveBeenCalledTimes(onCube ? 1 : 2);
+    expect(resolver).toHaveBeenCalledTimes(1);
     expect(contactsOf("u1").resolveStatus).toBe("resolved");
     expect(contactsOf("u1").loading).toBe(false);
     expect(idsOf(contactsOf("u1"))).toEqual(["c1", "c2"]);
   });
 
-  it("a list whose run is in flight starts over after the reset, on both", async () => {
+  it("a list whose run is in flight starts over after the reset", async () => {
     let release!: (rows: unknown[]) => void;
     const resolver = vi.fn(() => new Promise<unknown[]>((r) => { release = r; }));
     const { store, contactsOf } = makeStore(resolver);
@@ -239,8 +226,8 @@ describe("per-entity list resolve and store.reset()", () => {
 });
 
 // What fills a nested list. Not the list above it: a nested array inside a row the root resolver
-// returns is not the nested list's membership (both implementations). The nested list gets its
-// rows from its own resolver, from add / setItems — and, on Cube, from `initialData`
+// returns is not the nested list's membership. The nested list gets its rows from its own
+// resolver, from add / setItems and from `initialData`
 // (cube/ssr/initialDataLists.test.tsx).
 describe("a root list's resolver and the lists nested in its rows", () => {
   it("rows returned with a nested array leave the nested list empty until its own resolver or add() fills it", async () => {

@@ -1,10 +1,7 @@
 /**
  * Tests for per-entity nested list mutations + ownership.
  *
- * Ported from store/entityListMutations.test.ts, which drove the storage layer
- * directly (buildListProxy over an EntityListState, triggerEntityListResolve).
- * Here the same rules go through the public surface: a root `users` list whose
- * template carries the per-entity `contacts` list, reached as
+ * Through the public surface: a root `users` list whose template carries the per-entity `contacts` list, reached as
  * `users.items[0].contacts`.
  *
  *   - add(values) creates a child with an owner reference and adds it to the membership;
@@ -19,22 +16,9 @@
  */
 
 import { describe, it, expect, vi } from "vitest";
-import { Palistor, defineList } from "@impl";
-import { CONFIG_NODE, LIST_STATE } from "../../../store/constants";
+import { Palistor, defineList } from "../../index";
 
-/**
- * Contract shim: store keys subscriptions and versions by its internal objects
- * (the ListState of a list, the entity leaf node of a field), cube by the
- * public node itself. Both implementations answer the same key through this.
- */
-const trackKey = (node: any): object => node[LIST_STATE] ?? node[CONFIG_NODE] ?? node;
-
-/**
- * Contract helper: store keeps the owner link on its entity node
- * (`entityRegistry.get(id).owner`), cube answers `entityRegistry.ownerOf(id)`.
- */
-const ownerOf = (store: any, id: string) =>
-  store.entityRegistry.ownerOf?.(id) ?? store.entityRegistry.get(id)?.owner;
+const ownerOf = (store: any, id: string) => store.entityRegistry.ownerOf(id);
 
 const idsOf = (list: any): string[] => list.items.map((i: any) => i.id);
 
@@ -238,12 +222,12 @@ describe("per-entity list mutations (C2)", () => {
 
     const listA = contactsOf("u1");
     const listB = contactsOf("u2");
-    const vA = store.getNodeVersion(trackKey(listA));
-    const vB = store.getNodeVersion(trackKey(listB));
+    const vA = store.getNodeVersion(listA);
+    const vB = store.getNodeVersion(listB);
 
     listA.add("x");
 
-    expect(store.getNodeVersion(trackKey(listA))).toBeGreaterThan(vA);
-    expect(store.getNodeVersion(trackKey(listB))).toBe(vB);
+    expect(store.getNodeVersion(listA)).toBeGreaterThan(vA);
+    expect(store.getNodeVersion(listB)).toBe(vB);
   });
 });

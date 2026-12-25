@@ -18,7 +18,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { useState } from "react";
 import { renderHook, act, render, screen } from "@testing-library/react";
-import { Palistor, useForm } from "@impl";
+import { Palistor, useForm } from "../../index";
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 function flushPromises() {

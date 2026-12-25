@@ -13,11 +13,10 @@ interface Toast {
 
 /**
  * Shared values for every `usePalistor` store of a /lists route, rendered by
- * each route's page (`page.cube.tsx`). The same idea as the /ssr routes'
+ * each route's page (`page.tsx`). The same idea as the /ssr routes'
  * SsrProviders, without its `{ workspace }` context (the lists need none) and
  * with toasts of their own (`lists-toast`). In an app it would sit in a
- * layout; here the root layout is shared with the store implementation, which
- * has no provider.
+ * layout.
  *
  * - `translator` — next-intl's `t` (this sits below the root layout's
  *   IntlProvider): the stores get it in their constructor, so the server's

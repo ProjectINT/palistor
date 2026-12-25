@@ -16,7 +16,7 @@
  * and swallowed genuine bugs.
  */
 import { describe, it, expect, vi } from "vitest";
-import { Palistor } from "@impl";
+import { Palistor } from "../../index";
 
 describe("computed leaf at registration", () => {
   it("does not crash without initialValues (documented same-group pattern)", () => {

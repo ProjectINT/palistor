@@ -11,9 +11,6 @@ import ORDERS from "../src/app/lists/orders/orders.json";
 //
 // Every test checks what is on screen AND the counter of calls to the fake
 // endpoint (`lists-orders-requests`). The endpoint answers after 700 ms.
-//
-// The route exists on the Cube implementation only (page.cube.tsx).
-test.skip(process.env.PALISTOR_IMPL === "store", "/lists is built on the Cube implementation only");
 
 type Order = (typeof ORDERS)[number];
 

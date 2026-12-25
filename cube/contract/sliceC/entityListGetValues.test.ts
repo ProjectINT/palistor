@@ -10,7 +10,7 @@
  */
 
 import { describe, it, expect, vi } from "vitest";
-import { Palistor, defineList } from "@impl";
+import { Palistor, defineList } from "../../index";
 function flush() {
   return new Promise<void>((r) => setTimeout(r, 0));
 }

@@ -1,17 +1,13 @@
 /**
- * Contract (slice I, Phase 2.7): flow behavior store implemented but never
- * tested — the useForm boundary on navigation, flow.steps as a collection,
+ * Flow behavior beyond flowNavigation.test.ts — the useForm boundary on navigation, flow.steps as a collection,
  * the step entry lifecycle around resolves, hidden steps on submit, reset
  * scope, navigation in the persist snapshot, fieldMapping on flow and step
  * nodes.
- *
- * Runs in both vitest projects: `store` proves the test itself is right,
- * `cube` shows parity. Imports only from "@impl".
  */
 
 import { describe, it, expect, vi } from "vitest";
 import { act, render } from "@testing-library/react";
-import { Palistor, defineFlow, defineList, defineStep, useForm } from "@impl";
+import { Palistor, defineFlow, defineList, defineStep, useForm } from "../../index";
 
 const flush = () => new Promise<void>((r) => setTimeout(r, 0));
 

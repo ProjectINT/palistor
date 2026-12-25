@@ -6,9 +6,6 @@ import { LISTS_PATH, badConsoleLines, collectConsole, openLists } from "./lists-
 // client fields only (where, $all, a derived field), inline price edit and a
 // local add. Every test ends with the products request counter at 1: nothing
 // here calls the resolver again.
-//
-// The route exists on the Cube implementation only (page.cube.tsx).
-test.skip(process.env.PALISTOR_IMPL === "store", "/lists is built on the Cube implementation only");
 
 /** products.json in the server's order: it follows no column. */
 const SERVER_ORDER = [

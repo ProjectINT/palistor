@@ -5,11 +5,10 @@
 **English** | [Русский](./README.ru.md)
 
 [![npm version](https://img.shields.io/npm/v/palistor.svg)](https://www.npmjs.com/package/palistor)
-[![npm cube](https://img.shields.io/npm/v/palistor/cube.svg?label=palistor%40cube)](https://www.npmjs.com/package/palistor?activeTab=versions)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![react](https://img.shields.io/badge/react-%5E19-61dafb.svg)](https://react.dev)
 
-> **This README describes Palistor 0.1**: the new Cube core, server rendering (`usePalistor`, `initialData`) and agent skills. While 0.1 is a prerelease it is published under the `cube` dist-tag: `npm install palistor@cube`. A plain `npm install palistor` still installs the 0.0.x line, which has none of these. Coming from 0.0.x: see [Migrating to 0.1](#migrating-to-01).
+> **Palistor 0.1** runs on the new Cube core and adds server rendering (`usePalistor`, `initialData`) and agent skills. Coming from 0.0.x: see [Migrating to 0.1](#migrating-to-01).
 
 **Palistor is a declarative MVVM-like framework for stateful, data-driven React interfaces.**
 
@@ -187,14 +186,14 @@ Palistor's philosophy is to provide a complete toolkit for generating any fronte
 
 ## Installation
 
-The package is published to the **public npm registry** as `palistor`. Until 0.1 becomes `latest`, install it with the `cube` dist-tag:
+The package is published to the **public npm registry** as `palistor`:
 
 ```bash
-npm install palistor@cube
+npm install palistor
 # or
-yarn add palistor@cube
+yarn add palistor
 # or
-pnpm add palistor@cube
+pnpm add palistor
 ```
 
 **Peer dependency:** `react ^19`
@@ -236,12 +235,12 @@ The subpath entries of 0.0.x keep working: `palistor/react/useForm`, `palistor/r
 
 ## Agent Skills
 
-Palistor ships its own instructions for AI coding agents: five [Agent Skills](https://agentskills.io) inside the npm package (`node_modules/palistor/skills/`), versioned together with the code they describe. An agent that loads them writes configs by the rules of the version you have installed instead of guessing. The skills ship from 0.1 on (`palistor@cube`); the 0.0.x packages have none.
+Palistor ships its own instructions for AI coding agents: five [Agent Skills](https://agentskills.io) inside the npm package (`node_modules/palistor/skills/`), versioned together with the code they describe. An agent that loads them writes configs by the rules of the version you have installed instead of guessing. The skills ship from 0.1 on; the 0.0.x packages have none.
 
 Run one command in your project:
 
 ```bash
-npx palistor@cube init
+npx palistor init
 ```
 
 It installs `palistor` if the project does not have it yet, then:
@@ -258,7 +257,7 @@ The links point into `node_modules`, so `npm update palistor` also updates the i
 **Alternative — [TanStack Intent](https://tanstack.com/intent/latest)**, if you already use it for other packages, or if you use Yarn Plug'n'Play:
 
 ```bash
-npm i palistor@cube
+npm i palistor
 npm i -D @tanstack/intent
 npx @tanstack/intent@latest install   # interactive: choose palistor
 ```
@@ -1873,7 +1872,7 @@ A resolver re-runs when a context key it read through its `store` argument chang
 
 ## SSR & Next.js
 
-> 🔗 **Source:** [app/ssr/](./app-demo/src/app/ssr) — five routes, each a Server Component (`page.cube.tsx`) that reads its data and hands it to a client view with `usePalistor`; the provider and the page frame are in [`shared/`](./app-demo/src/app/ssr/shared). e2e: [e2e/ssr*.spec.ts](./app-demo/e2e) · **Live result:** the `/ssr` routes of the playground (they reach the live demo with 0.1 — see [Demo](#demo); locally under `/palistor/ssr/`)
+> 🔗 **Source:** [app/ssr/](./app-demo/src/app/ssr) — five routes, each a Server Component (`page.tsx`) that reads its data and hands it to a client view with `usePalistor`; the provider and the page frame are in [`shared/`](./app-demo/src/app/ssr/shared). e2e: [e2e/ssr*.spec.ts](./app-demo/e2e) · **Live result:** the `/ssr` routes of the playground (they reach the live demo with 0.1 — see [Demo](#demo); locally under `/palistor/ssr/`)
 >
 > | Route | What it shows |
 > |---|---|
@@ -2295,7 +2294,7 @@ type UsersList  = PalistorList<User>;             // typed list node
 
 ## Migrating to 0.1
 
-0.1 replaces the engine and keeps the language: the same config, the same exports, the same type names, the same subpath imports. Code written for 0.0.x is expected to compile and run unchanged, except for the points below. Until 0.1 is released as `latest`, install it with `npm install palistor@cube`; a `^0.0.x` range never picks a prerelease up by itself.
+0.1 replaces the engine and keeps the language: the same config, the same exports, the same type names, the same subpath imports. Code written for 0.0.x is expected to compile and run unchanged, except for the points below. Update with `npm install palistor@latest`: a `^0.0.x` range never picks 0.1 up by itself.
 
 **May need a change**
 
@@ -2308,7 +2307,7 @@ type UsersList  = PalistorList<User>;             // typed list node
 | **List `dirty` includes nested lists.** An `add` / `remove` / `setItems` inside a list nested in a row makes the row's list and the form dirty. | Code that shows "unsaved changes" from `form.dirty` now sees these edits too. |
 | **A full `store.reset()` keeps row data.** Nested lists and row fields whose resolve had completed return to the loaded data and are not requested again. | Call the nested list's `reload()` to fetch it again. |
 | **`PersistManager` is a type only.** `palistor/store/persist` exported it as a class in 0.0.x; `new PersistManager(…)` and `instanceof PersistManager` no longer compile. | Use `store.persist`: the same methods. |
-| **The store's internals are gone.** The TypeScript instance type still lists members of the 0.0.x class (`nodes`, `services`, `groupDepsMap`, `recompute()`, …); none of them exists on a 0.1 store. | Use only the API documented above. |
+| **The store's internals are gone.** The members of the 0.0.x class (`nodes`, `services`, `groupDepsMap`, `recompute()`, …) exist neither on a 0.1 store nor in its TypeScript type, so code that reads them no longer compiles. | Use only the API documented above. |
 | **Four more reserved filter field names.** A filter field named `apply`, `revert`, `isDraft` or `applied` throws when the store is created: they are members of `list.filter` now. (0.0.x and the 0.1 prereleases up to `0.1.1-cube.2` accepted them.) | Rename the field. |
 | **`ctx.sort` in the list resolver context.** Every list resolver gets `ctx.sort` — `{ by: [], key: "" }` without a server sort — and the package's `ListResolveContext` declares it required. A resolver does not change; code that builds the context by hand, such as a test that calls a resolver directly, no longer compiles without it. | Add `sort: { by: [], key: "" }` to the hand-built context. |
 

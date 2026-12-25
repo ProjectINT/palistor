@@ -1,15 +1,18 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Persist, PersistOptions } from "../core";
+import type { PersistOptions, ProxyStore } from "../types";
 
 /**
- * Wires persistence from a component (store's usePersist): on mount
+ * Wires persistence from a component: on mount
  * `store.persist.enable(options)` (hydrate, then autosave); on unmount a final
  * flush, then disable. Reconnects when the store, the key or the driver
  * changes; other options are read from the latest render.
  */
-export function usePersist(store: { persist: Persist }, options: PersistOptions): void {
+export function usePersist<TConfig extends Record<string, any>>(
+  store: ProxyStore<TConfig>,
+  options: PersistOptions,
+): void {
   const optionsRef = useRef(options);
   optionsRef.current = options;
 

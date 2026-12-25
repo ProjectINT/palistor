@@ -208,7 +208,7 @@ function CustomerItem({ customer }: { customer: PalistorRef<Customer> }) {
 - `useForm(props.filter)` type-checks: a filter panel gets `list.filter!` as a `FilterProxyNode` prop, like a field. Its fields come through an index signature typed `any`, so `f.role.value` is not checked: give a child input a typed prop (`FieldProxyNode<string>`, as `TextField` above).
 - A block built in a separate variable needs `as const`: otherwise `$apply` widens to `string` and `defineList` rejects the block (TS2322).
 
-Source: `cube/core/filter.ts` (`effective`, `apply`, `revert`, `isDraft`, `check`), `cube/core/filterApply.test.ts`, `cube/react/filterApply.react.test.tsx` ("the plan's filter panel", "apply mode + useForm precision"), `cube/types.ts` (`UseForm`), `store/store/types.ts` (`FilterBlock.$apply`, `FilterFieldConfig.apply`, `FilterProxyNode`), `cube/core/config.ts` (`isDirtyValue`); `as const`: authoring type check; `clear()` + `apply()` next to a non-empty automatic field (two resolver runs) and the `initialData` cases: release-audit probe.
+Source: `cube/core/filter.ts` (`effective`, `apply`, `revert`, `isDraft`, `check`), `cube/core/filterApply.test.ts`, `cube/react/filterApply.react.test.tsx` ("the plan's filter panel", "apply mode + useForm precision"), `cube/types/react.ts` (`UseForm`), `cube/types/store.ts` (`FilterBlock.$apply`, `FilterFieldConfig.apply`, `FilterProxyNode`), `cube/core/config.ts` (`isDirtyValue`); `as const`: authoring type check; `clear()` + `apply()` next to a non-empty automatic field (two resolver runs) and the `initialData` cases: release-audit probe.
 
 ## Constraints
 

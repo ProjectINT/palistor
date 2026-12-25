@@ -14,9 +14,8 @@
  * 10. Typing — compiles without errors
  */
 import { describe, it, expect, vi } from "vitest";
-import { defineList, Palistor } from "@impl";
-import type { TypedListNode, TemplateConfig, ListResolver } from "@impl";
-import { LOADING_ON_FIRST_READ } from "../impl";
+import { defineList, Palistor } from "../../index";
+import type { TypedListNode, TemplateConfig, ListResolver } from "../../index";
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function flushPromises() {
@@ -231,7 +230,7 @@ describe("defineList — resolver deduplication", () => {
 // ─── 4. The loading flag ──────────────────────────────────────────────────────
 
 describe("defineList — loading flag", () => {
-  it("loading before the first run: false on store, true on Cube (the read makes the run due)", () => {
+  it("loading reads true before the first run: the read makes the run due", () => {
     const store = new Palistor({
       config: {
         users: defineList({
@@ -241,7 +240,7 @@ describe("defineList — loading flag", () => {
       } as any,
     });
 
-    expect((store.proxy as any).users.loading).toBe(LOADING_ON_FIRST_READ);
+    expect((store.proxy as any).users.loading).toBe(true);
   });
 
   it("loading = true while the resolver runs", async () => {
