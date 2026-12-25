@@ -14,9 +14,6 @@ import { test, expect, type Page } from "./fixtures";
 //                          per region change.
 // Every resolver counts its calls (shared/events.ts); the counters read 0 in
 // the server's HTML and in the hydrating render.
-//
-// The route exists on the Cube implementation only (page.cube.tsx).
-test.skip(process.env.PALISTOR_IMPL === "store", "/ssr is built on the Cube implementation only");
 
 type ConsoleLine = { type: string; text: string };
 

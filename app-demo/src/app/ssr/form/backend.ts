@@ -1,6 +1,6 @@
 // The "backend" of /ssr/form. Two sides use it:
 //
-// - the Server Component (page.cube.tsx) reads users.json and announcement.json
+// - the Server Component (page.tsx) reads users.json and announcement.json
 //   through shared/db.ts and shapes them with the queries below, as it would
 //   query a database;
 // - the browser calls the fake endpoints from the stores' resolvers. They

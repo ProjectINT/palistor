@@ -1,22 +1,18 @@
 /**
  * Field state of an entity leaf (a row field reached through a list item, or
- * through the useForm(entity, template) view). New in the contract (Phase
- * 2.6): the fieldMapping surface tests showed that Cube, since 2.1, gave an
- * entity leaf the form-leaf validity rules. Store's entity-leaf proxy:
+ * through the useForm(entity, template) view). It differs from a form leaf:
  *
  *  - `isInvalid` / `errorMessage` run the field's own `validate` live: no
  *    revalidate gate (no submit needed), `isRequired` takes no part, false /
  *    undefined without a rule — the same rules entity submit checks;
- *  - the flags are booleans with store's defaults (isRequired, isReadOnly,
+ *  - the flags are booleans with defaults (isRequired, isReadOnly,
  *    isDisabled false; isVisible true), function flags get the row's values;
  *  - the spread order: the leaf keys, dirty, loading, submitting, submit,
  *    onValueChange last.
- *
- * Green on store.
  */
 import { describe, it, expect } from "vitest";
 import { act, render, renderHook, screen } from "@testing-library/react";
-import { Palistor, defineList, useForm } from "@impl";
+import { Palistor, defineList, useForm } from "../../index";
 
 function makeStore() {
   const store = new Palistor({

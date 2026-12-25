@@ -3,7 +3,7 @@
  * own example — a table whose headers get `list.sort` as a prop and call
  * `useForm(sort)` — and who re-renders when. A header follows the sort
  * state, the table follows the order, a row follows its own values only.
- * The type-level block at the end is checked by `npm run typecheck:cube`.
+ * The type-level block at the end is checked by `npm run typecheck`.
  */
 import { memo, type ReactNode } from "react";
 import { describe, it, expect } from "vitest";
@@ -188,7 +188,7 @@ describe("a sortable table: who re-renders", () => {
 });
 
 // ─── Types ────────────────────────────────────────────────────────────────────
-// Checked by `npm run typecheck:cube`; never called.
+// Checked by `npm run typecheck`; never called.
 
 declare const api: { products(): Promise<Product[]> };
 type Order = { id: string; title: string; amount: number; createdAt: string; lastName: string; firstName: string; priority: "low" | "high" };

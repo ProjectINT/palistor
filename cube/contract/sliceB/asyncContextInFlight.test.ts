@@ -16,7 +16,7 @@
  * via the re-run.
  */
 import { describe, it, expect, vi } from "vitest";
-import { Palistor } from "@impl";
+import { Palistor } from "../../index";
 
 function flush() {
   return new Promise<void>((r) => setTimeout(r, 0));

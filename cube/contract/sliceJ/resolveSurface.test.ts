@@ -1,15 +1,11 @@
 /**
- * Contract (slice J, Phase 2.8): resolve behavior store implemented but never
- * tested — retry timing and state, a list resolve ignoring `retry` and
+ * Contract (slice J, Phase 2.8): resolve behavior — retry timing and state, a list resolve ignoring `retry` and
  * `optimisticResolver` (its types do not have them), a chain of resolves,
  * and the restart cap stopping a cycle between two resolvers.
- *
- * Runs in both vitest projects: `store` proves the test itself is right,
- * `cube` shows parity. Imports only from "@impl".
  */
 
 import { describe, it, expect, vi } from "vitest";
-import { Palistor, defineList } from "@impl";
+import { Palistor, defineList } from "../../index";
 
 const flush = () => new Promise<void>((r) => setTimeout(r, 0));
 const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));

@@ -19,11 +19,11 @@ metadata:
     with correct typing of the renamed props.'
   type: sub-skill
   library: palistor
-  library_version: '0.1.1-cube.3'
+  library_version: '0.2.0'
 sources:
   - 'ProjectINT/palistor:cube/core/mapping.ts'
-  - 'ProjectINT/palistor:store/defineFieldMapping.ts'
-  - 'ProjectINT/palistor:store/constants.ts'
+  - 'ProjectINT/palistor:cube/defineFieldMapping.ts'
+  - 'ProjectINT/palistor:cube/core/node.ts'
 requires:
   - palistor
 ---
@@ -293,7 +293,7 @@ Wrong:
   required={form.email.required} error={form.email.error} helperText={form.email.helperText} />
 ```
 
-Correct: `<TextInput {...form.email} />`. The spread already carries the value, the setter and every flag; hand-wired call sites drift apart and silently drop `isVisible` or `disabled`. Bind by hand only for a one-off control with no adapter. Source: `store/constants.ts` (`SPREADABLE_FIELD_STATE_PROPS`).
+Correct: `<TextInput {...form.email} />`. The spread already carries the value, the setter and every flag; hand-wired call sites drift apart and silently drop `isVisible` or `disabled`. Bind by hand only for a one-off control with no adapter. Source: `cube/core/node.ts` (`leafNode`).
 
 ### HIGH — Two palistor props mapped to one name
 
@@ -316,7 +316,7 @@ const fieldMapping: FieldMapping = { isRequired: "required" };
 export const store = new Palistor({ config: { email: { value: "", required: true } }, fieldMapping });
 ```
 
-`{...} satisfies FieldMapping` is worse: it compiles, but the renamed props collapse into a string index, so `form.email.requierd` and any other typo type-check. Correct: `defineFieldMapping({...})`, `as const` or an inline literal. Source: `store/defineFieldMapping.ts`.
+`{...} satisfies FieldMapping` is worse: it compiles, but the renamed props collapse into a string index, so `form.email.requierd` and any other typo type-check. Correct: `defineFieldMapping({...})`, `as const` or an inline literal. Source: `cube/defineFieldMapping.ts`.
 
 ### HIGH — `new Palistor<typeof config>(…)` with a map
 
@@ -332,7 +332,7 @@ const store = new Palistor<typeof config>({ config, fieldMapping });
 export const required = store.proxy.email.required;
 ```
 
-Correct: `new Palistor({ config, fieldMapping })`, or both arguments. Source: `store/store/types.ts` (`ProxyStoreOptions`), `cube/contract/sliceH/fieldMapping.test.tsx` ("static typing").
+Correct: `new Palistor({ config, fieldMapping })`, or both arguments. Source: `cube/types/store.ts` (`ProxyStoreOptions`), `cube/contract/sliceH/fieldMapping.test.tsx` ("static typing").
 
 ### MEDIUM — `useForm(subtree)` in a mapped store
 
@@ -350,7 +350,7 @@ export function AddressSection() {
 }
 ```
 
-Correct: call `useForm(store)` in the child and drill down (`useForm(store).address`). Each `useForm(store)` call subscribes only to what that component reads, so the child still re-renders independently. Source: `react/useForm.ts` (overloads), `cube/types.ts` (`UseForm`), `cube/react/nodeProps.test.tsx` (type checks: "a leaf of a mapped store").
+Correct: call `useForm(store)` in the child and drill down (`useForm(store).address`). Each `useForm(store)` call subscribes only to what that component reads, so the child still re-renders independently. Source: `cube/types/react.ts` (`UseForm`), `cube/react/nodeProps.test.tsx` (type checks: "a leaf of a mapped store").
 
 ### MEDIUM — Expecting the map to convert values
 

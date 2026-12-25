@@ -1,5 +1,5 @@
 /**
- * List sorting, Stage 1 of experiments/SortPlan.md (Cube only): the client
+ * List sorting, Stage 1 of experiments/SortPlan.md: the client
  * sort of a list that holds all its rows. The block and its construction
  * errors, the default comparison, the order as a snapshot, the projection
  * over the client filter, `list.sort` and `ctx.sort`.

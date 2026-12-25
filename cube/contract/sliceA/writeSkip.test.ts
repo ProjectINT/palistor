@@ -1,12 +1,9 @@
 /**
- * Contract replacement for store/writePipeline/writePipeline.test.ts, which
- * drives `store.writePipeline.execute()` and reads `store.nodes.nodeState`
- * (mechanism). The same rules through the public surface: a write whose
- * formatted value equals the current one (Object.is) is skipped — no
+ * Writes through the public surface: a write whose formatted value equals the current one (Object.is) is skipped — no
  * notification — and a real write notifies once and patches setter targets.
  */
 import { describe, it, expect, vi } from "vitest";
-import { Palistor } from "@impl";
+import { Palistor } from "../../index";
 
 describe("write pipeline (public surface)", () => {
   it("format → store: the formatted value lands in the field", () => {

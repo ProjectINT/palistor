@@ -21,12 +21,12 @@ metadata:
     conventions (fieldMapping — Ant/MUI/Chakra), debugging form state."
   type: core
   library: palistor
-  library_version: '0.1.1-cube.3'
+  library_version: '0.2.0'
 sources:
   - 'ProjectINT/palistor:index.ts'
   - 'ProjectINT/palistor:cube/index.ts'
   - 'ProjectINT/palistor:cube/palistor.ts'
-  - 'ProjectINT/palistor:cube/types.ts'
+  - 'ProjectINT/palistor:cube/types/options.ts'
   - 'ProjectINT/palistor:cube/core/cube.ts'
   - 'ProjectINT/palistor:cube/core/config.ts'
   - 'ProjectINT/palistor:cube/core/node.ts'
@@ -34,11 +34,10 @@ sources:
   - 'ProjectINT/palistor:cube/core/persist.ts'
   - 'ProjectINT/palistor:cube/core/hub.ts'
   - 'ProjectINT/palistor:cube/react/*.ts'
-  - 'ProjectINT/palistor:react/useForm.ts'
-  - 'ProjectINT/palistor:store/store/types.ts'
-  - 'ProjectINT/palistor:store/store/palistor.ts'
-  - 'ProjectINT/palistor:store/resolvePipeline/types.ts'
-  - 'ProjectINT/palistor:store/persist/types.ts'
+  - 'ProjectINT/palistor:cube/types/react.ts'
+  - 'ProjectINT/palistor:cube/types/store.ts'
+  - 'ProjectINT/palistor:cube/types/resolve.ts'
+  - 'ProjectINT/palistor:cube/types/persist.ts'
 ---
 
 # Palistor: config-driven forms
@@ -335,7 +334,7 @@ function Field({ field }: { field: FieldProxyNode<string> }) {
   `c.isVisible` above subscribes `CompanySection` to the whole state of `company`, its `dirty` included.
 
 Source: `cube/react/nodeProps.test.tsx`, `cube/contract/sliceA/useForm.test.tsx` ("useForm(subtree)
-— child components with independent subscriptions"), `cube/types.ts` (`UseForm`).
+— child components with independent subscriptions"), `cube/types/react.ts` (`UseForm`).
 
 Outside render (event handlers, effects, non-React code) use the store itself:
 `profileStore.getValues()` for a detached snapshot, `profileStore.setValues(patch)` or
@@ -411,7 +410,7 @@ export function Profile() {
 
 Correct: `const profile = useForm(store).profile;` — or receive the subtree as a prop from a parent
 that called `useForm`. Why: `store.proxy` is the raw, untracked tree; it is branded so the call fails
-to compile and throws at runtime. Source: `store/store/types.ts` (`RawStoreProxyMarker`),
+to compile and throws at runtime. Source: `cube/types/store.ts` (`RawStoreProxyMarker`),
 `cube/react/useForm.ts`.
 
 ### HIGH — Reading state in render without `useForm`
@@ -491,7 +490,7 @@ here, the installed version differs: see Version below.
 
 ## Version
 
-Targets palistor v0.1.1-cube.3. If the project has another version installed, read the skill shipped
+Targets palistor v0.2.0. If the project has another version installed, read the skill shipped
 with that version instead: it is in `node_modules/palistor/skills/`, or run
 `npm exec --no -- intent load palistor#palistor` (and `palistor#palistor-lists`,
 `palistor#palistor-flows`, `palistor#palistor-field-mapping`, `palistor#palistor-ssr` for the other

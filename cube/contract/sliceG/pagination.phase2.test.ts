@@ -1,8 +1,7 @@
 /**
  * List pagination — Phase 2 (PaginationPlan.md): richer modes & cache lifecycle.
- * Ported from store/pagination/pagination.phase2.test.ts (Phase 2.5): import
- * from @impl; cache internals, the background revalidation of one ordinal
- * and the explicit fetch of one through the slice shim (paging.ts).
+ * Cache internals, the background revalidation of one ordinal and the explicit
+ * fetch of one are read through paging.ts.
  *
  *  G. infinite mode (loadMore, window membership, per-page dirty, continuation)
  *  H. cursor mode (chain threading, free prevPage, truncating invalidation)
@@ -12,7 +11,7 @@
  *     quota retry, revalidateOnHydrate, hydrated-cursor fallback, scroll anchor)
  */
 import { describe, it, expect, vi } from "vitest";
-import { defineList, Palistor, type PageMode, type PageRequest } from "@impl";
+import { defineList, Palistor, type PageMode, type PageRequest } from "../../index";
 import { familyOf, INFINITE_SPREAD_KEYS, paging } from "./paging";
 
 function flushPromises() {
@@ -122,7 +121,7 @@ function makeStore(opts: StoreOpts = {}) {
   });
   const list = () => (store.proxy as any).users;
   /** The cache internals and two internal entry points (shim: store ListState.pagination, cube ListCube.pager). */
-  const pages = () => paging(store, list());
+  const pages = () => paging(list());
   const pg = () => pages().p;
   const ids = () => list().items.map((i: any) => i.id);
   const fam = () => familyOf(pg());

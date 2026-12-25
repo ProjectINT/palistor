@@ -66,7 +66,7 @@ export interface CubeConfig {
 
 export type ListConfig = [CubeConfig, { resolve?: ResolveConfig; filter?: unknown; sort?: unknown }?];
 
-/** Service keys of a config node (store/constants.ts CONFIG_PROPS); never children. */
+/** Service keys of a config node; never children. */
 export const CONFIG_PROPS = new Set<string>([
   "value", "label", "placeholder", "description",
   "isRequired", "isReadOnly", "isDisabled", "isVisible", "isInvalid", "errorMessage", "dirty", "loading",
@@ -119,14 +119,14 @@ export function hasLists(template: CubeConfig): boolean {
 export type SubmitError = { path: string; message: string };
 export type SubmitResult = { success: true; result?: unknown } | { success: false; errors: SubmitError[] };
 
-/** Empty for isRequired: null/undefined, a blank string, NaN (store/compute/isEmpty.ts). */
+/** Empty for isRequired: null/undefined, a blank string, NaN. */
 export function isEmpty(v: unknown): boolean {
   if (v == null) return true;
   if (typeof v === "string") return v.trim() === "";
   return typeof v === "number" && Number.isNaN(v);
 }
 
-/** store/dirtyTracking/isDirtyValue.ts: objects compare by JSON. */
+/** A value differs from its baseline: objects compare by JSON. */
 export function isDirtyValue(current: unknown, initial: unknown): boolean {
   if (current === initial) return false;
   if (current == null && initial == null) return false;

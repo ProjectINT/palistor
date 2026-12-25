@@ -18,7 +18,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { Suspense } from "react";
 import { act, render, screen } from "@testing-library/react";
-import { defineList, Palistor, useForm } from "@impl";
+import { defineList, Palistor, useForm } from "../../index";
 
 function flush() {
   return new Promise<void>((r) => setTimeout(r, 0));

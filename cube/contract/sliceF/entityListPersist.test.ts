@@ -8,23 +8,13 @@
  *   - an old snapshot without nested lists loads without errors (graceful);
  *   - 3-level nesting survives the round-trip;
  *   - a list inside a nested group of the template survives the round-trip.
- *
- * Ported from store/entityListPersist.test.ts (Phase 2.4): import from @impl,
- * `entityRegistry.get(id).owner` → the `ownerOf` helper (as in slice C). The
- * last test is the persist round-trip cut from store/entityListNested.test.ts
- * in step 2.1.
  */
 
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { Palistor, defineList } from "@impl";
-import type { PersistDriver } from "@impl";
+import { Palistor, defineList } from "../../index";
+import type { PersistDriver } from "../../index";
 
-/**
- * Contract helper: store keeps the owner link on its entity node
- * (`entityRegistry.get(id).owner`), cube answers `entityRegistry.ownerOf(id)`.
- */
-const ownerOf = (store: any, id: string) =>
-  store.entityRegistry.ownerOf?.(id) ?? store.entityRegistry.get(id)?.owner;
+const ownerOf = (store: any, id: string) => store.entityRegistry.ownerOf(id);
 
 function createMemoryDriver(): PersistDriver & { storage: Map<string, string> } {
   const storage = new Map<string, string>();

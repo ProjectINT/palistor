@@ -149,7 +149,7 @@ export const FLOW_STATE_KEYS: ReadonlySet<string> = new Set([
 /**
  * store: LIST_SPREAD_KEYS, plus FILTER_SPREAD_KEYS (`filter`, `values` — the
  * visible items, `fullLength`) on a list with a filter block, plus `sort`
- * (Cube only) on a list with a sort block, plus the
+ * on a list with a sort block, plus the
  * pagination surface on a list with `resolve.pagination` (PAGINATION_SPREAD_KEYS,
  * then INFINITE_SPREAD_KEYS for an infinite list, CHAIN_SPREAD_KEYS for
  * cursor / infinite). `length` is own but not enumerable, second in key

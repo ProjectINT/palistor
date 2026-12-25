@@ -1,5 +1,5 @@
 /**
- * fieldMapping behavior that differs from store on purpose (cube project only).
+ * fieldMapping behavior that differs from 0.0.x on purpose.
  * Shared behavior is in cube/contract/sliceH.
  */
 import { describe, it, expect } from "vitest";

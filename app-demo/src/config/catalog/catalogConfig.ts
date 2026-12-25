@@ -95,8 +95,7 @@ const catalogConfig = {
     phone: { value: "", label: "Phone" },
     // The template resolve: once per row, when the form mounts. Its result is merged into the row.
     resolve: {
-      // The id names the row to merge into (the store implementation merges by id).
-      resolver: async (user: PalistorEntityProxy<User>) => ({ id: user.id, ...(await fetchUserDetails(user.id)) }),
+      resolver: (user: PalistorEntityProxy<User>) => fetchUserDetails(user.id),
       onError: (_error: unknown, { notify }: ResolveErrorContext) => notify("Failed to load user details"),
     },
     // A row's onSubmit gets the entity proxy, not plain values.

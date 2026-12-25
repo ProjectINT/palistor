@@ -1,12 +1,10 @@
 /**
- * fieldMapping (Phase 2.6). Ported from store/fieldMapping.test.tsx: import
- * from @impl, nothing else changed. `store.fieldMapping` and
- * `store.externalToInternal` are read as the test always did (both
- * implementations keep the two maps on the store).
+ * fieldMapping: the renamed names on every node, the config authored in them,
+ * the static typing.
  */
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, act, renderHook } from "@testing-library/react";
-import { Palistor, defineFieldMapping, useForm } from "@impl";
+import { Palistor, defineFieldMapping, useForm } from "../../index";
 
 // ─── Test configs ────────────────────────────────────────────────────────────
 

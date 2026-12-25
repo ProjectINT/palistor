@@ -7,9 +7,6 @@ import { test, expect, type Page } from "./fixtures";
 //   (b) projects  — a list without server data (skeleton, then a client load);
 //   (c) summary   — a `suspense: true` group without server data (fallback).
 // Each block shows how many times its resolver's fake endpoint was called.
-//
-// The route exists on the Cube implementation only (page.cube.tsx).
-test.skip(process.env.PALISTOR_IMPL === "store", "/ssr is built on the Cube implementation only");
 
 const ENGINEERS = [
   "Margaret Hamilton",

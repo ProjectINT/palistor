@@ -1,5 +1,5 @@
 // The store config of the /ssr page. No "use client": the Server Component
-// (page.cube.tsx) imports this module too, so `defineList` from the package
+// (page.tsx) imports this module too, so `defineList` from the package
 // root is evaluated on the server as well as in the browser.
 
 import { defineList } from "@palistor";

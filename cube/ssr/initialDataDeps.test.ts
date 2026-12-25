@@ -1,6 +1,6 @@
 /**
  * What restarts a resolve whose result came as `initialData`
- * (experiments/SsrPlan.md, Stage 3), Cube only. No run has read anything, so
+ * (experiments/SsrPlan.md, Stage 3). No run has read anything, so
  * auto-tracking knows nothing yet: until the first real run such a resolve
  * follows only what the config declares — `resolve.deps`, the
  * `resolve.contextDeps` keys — and `reload()`. The first real run records

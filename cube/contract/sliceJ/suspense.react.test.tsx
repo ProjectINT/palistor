@@ -1,23 +1,18 @@
 /**
  * Contract (slice J, Phase 2.8): a group resolve with `options.suspense`
- * under React <Suspense>, through the useForm boundary. store never tested
- * it in React (README: "With Suspense — automatic").
+ * under React <Suspense>, through the useForm boundary.
  *
- * What both implementations do: a component suspends when it renders while
+ * A component suspends when it renders while
  * the run is pending — mounted during the run, or re-rendered by something
  * it reads (the group's `loading`). A component that reads only the group's
  * children is not re-rendered by the run starting, so it keeps its content
  * until the result lands.
- *
- * Runs in both vitest projects: `store` proves the test itself is right,
- * `cube` shows parity. Imports only from "@impl".
  */
 
 import { describe, it, expect, vi } from "vitest";
 import React, { Suspense } from "react";
 import { act, render, screen } from "@testing-library/react";
-import { Palistor, useForm } from "@impl";
-import { LOADING_ON_FIRST_READ } from "../impl";
+import { Palistor, useForm } from "../../index";
 
 const flush = () => new Promise<void>((r) => setTimeout(r, 0));
 
@@ -94,7 +89,7 @@ describe("group resolve under <Suspense>", () => {
       return <div data-testid="car">{String(loading)}:{form.car.brand.value}</div>;
     }
     mount(Car);
-    expect(shown()).toBe(`${LOADING_ON_FIRST_READ}:default`); // Cube: the run this read made due already reads as loading
+    expect(shown()).toBe("true:default"); // the run this read made due already reads as loading
     await act(async () => { await flush(); });
     expect(shown()).toBe("fallback");
     await act(async () => { runs[0].resolve({ brand: "Toyota" }); await flush(); });
@@ -140,7 +135,7 @@ describe("group resolve under <Suspense>", () => {
       return <div data-testid="car">{String(form.car.loading)}:{form.car.brand.value}</div>;
     }
     mount(Car);
-    expect(shown()).toBe(`${LOADING_ON_FIRST_READ}:default`); // Cube: the run this read made due already reads as loading
+    expect(shown()).toBe("true:default"); // the run this read made due already reads as loading
     await act(async () => { await flush(); });
     expect(shown()).toBe("true:default");
     await act(async () => { runs[0].resolve({ brand: "Toyota" }); await flush(); });

@@ -1,5 +1,5 @@
 /**
- * Pagination behavior that differs from store on purpose (cube project only).
+ * Pagination behavior that differs from 0.0.x on purpose.
  * Shared behavior is in cube/contract/sliceG.
  */
 import { describe, it, expect, vi } from "vitest";

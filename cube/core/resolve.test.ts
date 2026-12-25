@@ -1,12 +1,15 @@
 /**
- * Resolve behavior that differs from store on purpose (cube project only).
+ * Resolve behavior that differs from 0.0.x on purpose.
  * Shared behavior is in cube/contract/sliceB and sliceJ.
  */
 import { describe, it, expect, vi } from "vitest";
 import { renderHook, act } from "@testing-library/react";
 import { Palistor } from "../palistor";
-import { defineList } from "../defineList";
+import { defineList as typedDefineList } from "../defineList";
 import { useForm } from "../react/useForm";
+
+/** The core is tested on untyped configs (nested lists do not fit TemplateConfig). */
+const defineList = typedDefineList as (config: any) => any;
 
 const flush = () => new Promise<void>((r) => setTimeout(r, 0));
 

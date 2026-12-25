@@ -17,7 +17,7 @@
  * donor at init at all.
  */
 import { describe, it, expect } from "vitest";
-import { Palistor } from "@impl";
+import { Palistor } from "../../index";
 
 describe("conditional cross-group dependency", () => {
   it("recomputes b.isVisible when c.addr changes after the branch became active", () => {
