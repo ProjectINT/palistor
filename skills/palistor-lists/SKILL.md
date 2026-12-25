@@ -22,7 +22,7 @@ metadata:
     separate template, and filtering, sorting or paginating the list.'
   type: sub-skill
   library: palistor
-  library_version: '0.1.1-cube.3'
+  library_version: '0.2.0'
 sources:
   - 'ProjectINT/palistor:cube/defineList.ts'
   - 'ProjectINT/palistor:cube/core/listCube.ts'

@@ -13,7 +13,7 @@
 #       updated 2026-11-24 (batch 7: release audit of the batch 6 guidance against cube/**; verified
 #       at 7572329, package.json 0.1.1-cube.3),
 #       updated 2026-12-25 (the 0.0.x implementation removed: sources remapped to cube/types/**;
-#       working tree on 890d6b4, package.json 0.1.1-cube.3)
+#       released as 0.2.0)
 # Status: draft (the seven batches were authored by an agent; not yet reviewed by the maintainer)
 #
 # failure_modes list the mistake, its priority and evidence. The wrong and correct
@@ -729,8 +729,8 @@ gaps:
     status: open
   - skill: palistor
     question: "Which release first ships the skills?"
-    context: "metadata.library_version is the current package.json version (0.1.0-cube.0). Run `intent validate --set-version <version>` before that release."
-    status: open
+    context: "0.2.0 is the first regular release with them (the maintainer's decision, 2026-12-26); 0.1 was published as prereleases only. `intent validate --set-version 0.2.0` set the five skills."
+    status: resolved
   - skill: palistor
     question: "setValues and formatters: the README and the JSDoc say formatters are skipped, the runtime runs them."
     context: "The skills state the runtime behavior. One of the two has to change."
@@ -789,11 +789,11 @@ gaps:
     status: open
   - skill: palistor
     question: "The exported ResolveErrorContext type has no `t`."
-    context: "It is still `{ notify }`, as in 0.0.x (cube/types/resolve.ts); `t` is passed at runtime (cube/core/hub.ts, errorContext) and joins the type in 0.1 (CubePlan, Phase 4). palistor, palistor-lists and palistor-ssr teach two strict-TypeScript forms: the full annotation in a plain config object, the cast inside defineList and Resolve<T>. Remove both when the type gains `t`."
+    context: "It is still `{ notify }`, as in 0.0.x (cube/types/resolve.ts); `t` is passed at runtime (cube/core/hub.ts, errorContext) and adding it to the type is planned (CubePlan, Phase 4) and is not in 0.2.0. palistor, palistor-lists and palistor-ssr teach two strict-TypeScript forms: the full annotation in a plain config object, the cast inside defineList and Resolve<T>. Remove both when the type gains `t`."
     status: open
   - skill: palistor
     question: "A group has no reload(), resolveStatus or error."
-    context: "A list has all three; a group API is planned for 0.1. palistor (async-resolve reference) and palistor-ssr state the absence and promise nothing: a group that started from initialData is re-run by its declared deps and contextDeps only."
+    context: "A list has all three; a group API is planned (CubePlan, Phase 4) and is not in 0.2.0. palistor (async-resolve reference) and palistor-ssr state the absence and promise nothing: a group that started from initialData is re-run by its declared deps and contextDeps only."
     status: open
   - skill: palistor-lists
     question: "Three statements of batch 3 have no named test."

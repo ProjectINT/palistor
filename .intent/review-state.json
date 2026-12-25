@@ -3,41 +3,41 @@
   "baseline": "d6fdee2545f2c090eac90793a7be44abded59eac",
   "items": {
     "skill:skills/palistor-field-mapping/SKILL.md": {
-      "fingerprint": "7d327b78a314cc18f53ea65391b0ee0b257b3a70c9c25de8a2606f716cd3cd2e",
+      "fingerprint": "a43475f60b32d09c1424077148c742b3c4212f1ecc6ba5ba678568942ac85a24",
       "snapshot": {
         "cube/core/mapping.ts": "0cb58a3d92779d4e48381d2b72f85d57cf2903c2d193bff0728041f4eb2766aa",
         "cube/core/node.ts": "cabf473b90a634f0dbfabe0016fb0c9ce1eb33882493c6ff75eb3f93ac93426f",
         "cube/defineFieldMapping.ts": "2dd39c8aea046d80308a87a2b13c6fce3c1fec4b5a0725759133e43c0fa1c7b7",
-        "skills/palistor-field-mapping/SKILL.md": "d0a61cf54af331a186921525ca998dec26e3ef7119f985073f0b559e1ece9d4c"
+        "skills/palistor-field-mapping/SKILL.md": "08432a4f56c733791086aa152061159ed62865bd336681453b04794beb102dd4"
       },
-      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
-      "outcome": "updated",
-      "reason": "The 0.0.x implementation (store/, react/) is removed and the public types moved to cube/types/**: `sources` and the Source citations now name the new files. No behavioral statement and no example changed, because the Cube runtime did not change; the other source edits are comments and types.",
+      "head": "5c2afba9dbd710a738550740f2e710bbef6e002d",
+      "outcome": "no-change",
+      "reason": "Release-only change for 0.2.0: metadata.library_version. The guidance was reviewed against these sources in the review recorded with 5c2afba; since then the library changed in one comment of cube/core/index.ts.",
       "evidence": [
-        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
-        "npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). Fresh consumer session: not run, no example or recommendation changed."
+        "git diff 5c2afba -- cube skills",
+        "On 0.2.0: npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed), npm pack --dry-run (193 files, skills/palistor*/** only). Fresh consumer session: not run, no guidance changed."
       ]
     },
     "skill:skills/palistor-flows/SKILL.md": {
-      "fingerprint": "0d256a80730087eb7423c88fc3c94b11da51ae4d26d097b274b62c619141efb2",
+      "fingerprint": "6690da48806a9c4ce3e3fb57a3a066d7d8a658e2a95d9f03a3f47a5a6ccde7ce",
       "snapshot": {
         "cube/core/flow.ts": "c4b4b0fa8aa0f75cb39f7917493886e2c55105ac23361b00a10f387f475bab1c",
         "cube/defineFlow.ts": "d4d414de5e5373cfe29eae4b6c43f47ab515ab01107dd38c205d83729f02e6c4",
         "cube/react/usePalistor.ts": "6e871205c8c315094311159dd42b0e683fa3892002b4699731492b12590145b1",
         "cube/types/flow.ts": "fe1b347d1783c9cb6f7c609767f29a7de6d9632214549e4f76ab823cc4ea5baa",
-        "skills/palistor-flows/SKILL.md": "c87806486b1c8265c652fc9fc6d4d9876b67eb265f02a4095a15183c753f61b5",
+        "skills/palistor-flows/SKILL.md": "4291df09fc52a6489d369ec3cf6dca54af0669116f5f27549dbb9bdd74eb30e6",
         "skills/palistor-flows/references/flow-api.md": "cb851933afdb9924fc92098cdbed18b67365f8372b83c1ab215b39a028ebb0c9"
       },
-      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
-      "outcome": "updated",
-      "reason": "The 0.0.x implementation (store/, react/) is removed and the public types moved to cube/types/**: `sources` and the Source citations now name the new files. No behavioral statement and no example changed, because the Cube runtime did not change; the other source edits are comments and types.",
+      "head": "5c2afba9dbd710a738550740f2e710bbef6e002d",
+      "outcome": "no-change",
+      "reason": "Release-only change for 0.2.0: metadata.library_version. The guidance was reviewed against these sources in the review recorded with 5c2afba; since then the library changed in one comment of cube/core/index.ts.",
       "evidence": [
-        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
-        "npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). Fresh consumer session: not run, no example or recommendation changed."
+        "git diff 5c2afba -- cube skills",
+        "On 0.2.0: npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed), npm pack --dry-run (193 files, skills/palistor*/** only). Fresh consumer session: not run, no guidance changed."
       ]
     },
     "skill:skills/palistor-lists/SKILL.md": {
-      "fingerprint": "77c0d98fbd14b310db6030ef84f5416423d7d1fd65d4361554d480c7ccb7bb8d",
+      "fingerprint": "fa86d2abf09867073e1fc2b396bccefb1c0d3c8bc61158798b9407f35fef0d06",
       "snapshot": {
         "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
         "cube/core/filter.ts": "e127351bb5e165743000d9307ea6f59e13dfe1776f94cd124f8dc88aa6fb7424",
@@ -53,23 +53,23 @@
         "cube/react/usePalistor.ts": "6e871205c8c315094311159dd42b0e683fa3892002b4699731492b12590145b1",
         "cube/types/react.ts": "5b10079571b57ba958774a08048d40a80e2dd5cd88555ede1a7f07cd794a9f49",
         "cube/types/store.ts": "608dea18ea97ef4bbba102ea79e427f26c1229dbbeec86e0aacfe2917a3d0056",
-        "skills/palistor-lists/SKILL.md": "29cb8181ceacd7386759ce477b0c48b343b96314ef680af9b45a0cb766165c41",
+        "skills/palistor-lists/SKILL.md": "8efa8597f81ca8c6a053b7252b21b08b3422865ea65572ee9b728501bd5b68c4",
         "skills/palistor-lists/references/entity-editing.md": "e145b654f3d67b60af057c861c4e2213523fdd658c4284691faa3f0d51ee7fa6",
         "skills/palistor-lists/references/filtering.md": "9453424fa398bb996ac096335cfcbff04f6a8ca97d104ea076e08c714e1f303f",
         "skills/palistor-lists/references/list-api.md": "e508e01ac35a6f7650889764024ecb5e7d39d2936ca18493cd4bb8f2259edca4",
         "skills/palistor-lists/references/pagination.md": "9fad42455ed32b693b567c7b1c5fb496723068312f9c611544bb57fc5077aeb3",
         "skills/palistor-lists/references/sorting.md": "8d3cb68837eab8a5dc373c2a8dce8ced38fbd84b3f197b1280f8f6c10e91f4cf"
       },
-      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
-      "outcome": "updated",
-      "reason": "The 0.0.x implementation (store/, react/) is removed and the public types moved to cube/types/**: `sources` and the Source citations now name the new files. No behavioral statement and no example changed, because the Cube runtime did not change; the other source edits are comments and types.",
+      "head": "5c2afba9dbd710a738550740f2e710bbef6e002d",
+      "outcome": "no-change",
+      "reason": "Release-only change for 0.2.0: metadata.library_version. The guidance was reviewed against these sources in the review recorded with 5c2afba; since then the library changed in one comment of cube/core/index.ts.",
       "evidence": [
-        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
-        "npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). Fresh consumer session: not run, no example or recommendation changed."
+        "git diff 5c2afba -- cube skills",
+        "On 0.2.0: npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed), npm pack --dry-run (193 files, skills/palistor*/** only). Fresh consumer session: not run, no guidance changed."
       ]
     },
     "skill:skills/palistor/SKILL.md": {
-      "fingerprint": "ee5204094fdfe0bc0e04657d14ad22c0216e9c880996a57db3949ff66453db59",
+      "fingerprint": "8c359613796fe24e04b5f26ce396726ff57669a394624801afc9c235e94294cf",
       "snapshot": {
         "cube/core/config.ts": "606a8821b0ef9527faf6a9eca5bbc17bb7fff5646a38af5d579901c75cca111c",
         "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
@@ -91,23 +91,23 @@
         "cube/types/resolve.ts": "6638febaa9256a84d78575d8e8b5f33822a892a6c2aab2cd22f0fa8c9937ca6d",
         "cube/types/store.ts": "608dea18ea97ef4bbba102ea79e427f26c1229dbbeec86e0aacfe2917a3d0056",
         "index.ts": "58231f3cd8efe0a1ce1e17a34d04a89c2c92a82ffce79b6be62c92b1883cfabe",
-        "skills/palistor/SKILL.md": "14a3d9da2090cf7fb91c913240983c1cdccb8333e8edacb89e8bb30150193c7d",
+        "skills/palistor/SKILL.md": "aaad8d250f70c895c47a7d46fb67485c8bf41a5b2b26fc836652a32ec08727db",
         "skills/palistor/references/async-resolve.md": "1e5250fe3e57b396f5ac2c7d7bcade66c3a7b8c7d78ac5730badf2356dc94437",
         "skills/palistor/references/config-options.md": "b93f57bdda71385a371e683a70c3e9a4c06d1677b86ffe4796bf96716f1f34cf",
         "skills/palistor/references/integrations.md": "5531b9a2a7dfa4d66cd9a59784ef275bfd23d5e4878eb898de62ee733af075fe",
         "skills/palistor/references/proxy-api.md": "3465a8b2727464cd6dee28758e3ed1b21897faa6a38561b2167a906f4934b1ff",
         "skills/palistor/references/typescript.md": "db1986233148f4b5d5de5770ab6b88ad08b3d885b1933f867f54e2a157aa80ef"
       },
-      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
-      "outcome": "updated",
-      "reason": "The 0.0.x implementation (store/, react/) is removed and the public types moved to cube/types/**: `sources` and the Source citations now name the new files. No behavioral statement and no example changed, because the Cube runtime did not change; the other source edits are comments and types.",
+      "head": "5c2afba9dbd710a738550740f2e710bbef6e002d",
+      "outcome": "no-change",
+      "reason": "Release-only change for 0.2.0: metadata.library_version and the 'Targets palistor v' line. The guidance was reviewed against these sources in the review recorded with 5c2afba; since then the library changed in one comment of cube/core/index.ts.",
       "evidence": [
-        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
-        "npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). Fresh consumer session: not run, no example or recommendation changed."
+        "git diff 5c2afba -- cube skills",
+        "On 0.2.0: npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed), npm pack --dry-run (193 files, skills/palistor*/** only). Fresh consumer session: not run, no guidance changed."
       ]
     },
     "planning:skills/_artifacts": {
-      "fingerprint": "cc745d591c45bd3af4a13d81321ded6b8b5a37c1e89b8a8a56fe1fed57e6b3e2",
+      "fingerprint": "56614c221d22dc830a1996e44a0f0b8381ba573efb48f2e5abeeb688eb283d4b",
       "snapshot": {
         "cube/core/config.ts": "606a8821b0ef9527faf6a9eca5bbc17bb7fff5646a38af5d579901c75cca111c",
         "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
@@ -142,36 +142,36 @@
         "cube/types/resolve.ts": "6638febaa9256a84d78575d8e8b5f33822a892a6c2aab2cd22f0fa8c9937ca6d",
         "cube/types/store.ts": "608dea18ea97ef4bbba102ea79e427f26c1229dbbeec86e0aacfe2917a3d0056",
         "index.ts": "58231f3cd8efe0a1ce1e17a34d04a89c2c92a82ffce79b6be62c92b1883cfabe",
-        "skills/_artifacts/domain_map.yaml": "87be96e016068ae31056b67f0e757b575a53068f627b9b1d92aab4d43f94e6d6",
-        "skills/_artifacts/skill_spec.md": "c670b14cc57598e9a26ffcfbce2b3667c5206111aea8aef66fdd032d7094bf6f",
+        "skills/_artifacts/domain_map.yaml": "ab3c7582c4638213309d6c97a65e1c0a5bb5487e9fe1c5b2153a99c470484ebd",
+        "skills/_artifacts/skill_spec.md": "cd178c3c49a75b5c8f6bf04942beed14bdc8f8cd9ce724ef611afb06833f7047",
         "skills/_artifacts/skill_tree.yaml": "7b12f190a9218d012b23acb87282564b409aa1e1c738afba8035642309994955",
-        "skills/palistor-field-mapping/SKILL.md": "d0a61cf54af331a186921525ca998dec26e3ef7119f985073f0b559e1ece9d4c",
-        "skills/palistor-flows/SKILL.md": "c87806486b1c8265c652fc9fc6d4d9876b67eb265f02a4095a15183c753f61b5",
+        "skills/palistor-field-mapping/SKILL.md": "08432a4f56c733791086aa152061159ed62865bd336681453b04794beb102dd4",
+        "skills/palistor-flows/SKILL.md": "4291df09fc52a6489d369ec3cf6dca54af0669116f5f27549dbb9bdd74eb30e6",
         "skills/palistor-flows/references/flow-api.md": "cb851933afdb9924fc92098cdbed18b67365f8372b83c1ab215b39a028ebb0c9",
-        "skills/palistor-lists/SKILL.md": "29cb8181ceacd7386759ce477b0c48b343b96314ef680af9b45a0cb766165c41",
+        "skills/palistor-lists/SKILL.md": "8efa8597f81ca8c6a053b7252b21b08b3422865ea65572ee9b728501bd5b68c4",
         "skills/palistor-lists/references/entity-editing.md": "e145b654f3d67b60af057c861c4e2213523fdd658c4284691faa3f0d51ee7fa6",
         "skills/palistor-lists/references/filtering.md": "9453424fa398bb996ac096335cfcbff04f6a8ca97d104ea076e08c714e1f303f",
         "skills/palistor-lists/references/list-api.md": "e508e01ac35a6f7650889764024ecb5e7d39d2936ca18493cd4bb8f2259edca4",
         "skills/palistor-lists/references/pagination.md": "9fad42455ed32b693b567c7b1c5fb496723068312f9c611544bb57fc5077aeb3",
         "skills/palistor-lists/references/sorting.md": "8d3cb68837eab8a5dc373c2a8dce8ced38fbd84b3f197b1280f8f6c10e91f4cf",
-        "skills/palistor-ssr/SKILL.md": "10aabb0f3be89181c7a2bfb48aea34a29194746d093a956a4aff2ca469a59dd6",
-        "skills/palistor/SKILL.md": "14a3d9da2090cf7fb91c913240983c1cdccb8333e8edacb89e8bb30150193c7d",
+        "skills/palistor-ssr/SKILL.md": "e2dccf597342e466bc10e2bef9c13bb75067c14e0d71196008b5a047d78bb799",
+        "skills/palistor/SKILL.md": "aaad8d250f70c895c47a7d46fb67485c8bf41a5b2b26fc836652a32ec08727db",
         "skills/palistor/references/async-resolve.md": "1e5250fe3e57b396f5ac2c7d7bcade66c3a7b8c7d78ac5730badf2356dc94437",
         "skills/palistor/references/config-options.md": "b93f57bdda71385a371e683a70c3e9a4c06d1677b86ffe4796bf96716f1f34cf",
         "skills/palistor/references/integrations.md": "5531b9a2a7dfa4d66cd9a59784ef275bfd23d5e4878eb898de62ee733af075fe",
         "skills/palistor/references/proxy-api.md": "3465a8b2727464cd6dee28758e3ed1b21897faa6a38561b2167a906f4934b1ff",
         "skills/palistor/references/typescript.md": "db1986233148f4b5d5de5770ab6b88ad08b3d885b1933f867f54e2a157aa80ef"
       },
-      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "head": "5c2afba9dbd710a738550740f2e710bbef6e002d",
       "outcome": "updated",
-      "reason": "skill_tree.yaml: sources synchronized with the skills. domain_map.yaml and skill_spec.md: citations in the inventories remapped, the rows 'type files move when store/ is removed' and 'rules exist in the Cube runtime only' resolved, section 'Source layout change - 2026-12-25' added with the old-to-new path table. Domains, tasks, decisions and the other open questions are unchanged.",
+      "reason": "skill_spec.md and domain_map.yaml: the question 'which release first ships the skills' is resolved (0.2.0, the maintainer's decision); the group resolve API and `t` in ResolveErrorContext are marked as planned and not in 0.2.0 (they were announced for 0.1); the 2026-12-25 section names the release. skill_tree.yaml stays accurate: no skill, source or reference changed.",
       "evidence": [
-        "grep for store/** and react/** paths in skills/: left only in the batch history of skill_spec.md and in the new path table",
-        "npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). Fresh consumer session: not run, no example or recommendation changed."
+        "git diff 5c2afba -- skills/_artifacts",
+        "On 0.2.0: npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed), npm pack --dry-run (193 files, skills/palistor*/** only). Fresh consumer session: not run, no guidance changed."
       ]
     },
     "skill:skills/palistor-ssr/SKILL.md": {
-      "fingerprint": "c68b6b9cbf5c395553d01ed2853e0599b96c833a1bddc77e07735533c96da2dd",
+      "fingerprint": "f6b360b0cc75fad2cf2b8f09ec0d80f287481e3019a5c2d37b5ac94cf4956c0a",
       "snapshot": {
         "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
         "cube/core/flow.ts": "c4b4b0fa8aa0f75cb39f7917493886e2c55105ac23361b00a10f387f475bab1c",
@@ -185,27 +185,26 @@
         "cube/react/provider.tsx": "53aeb679ea77ad335ecd25591a54f02babc0f08bcfbb23193243051d10c2e6d9",
         "cube/react/usePalistor.ts": "6e871205c8c315094311159dd42b0e683fa3892002b4699731492b12590145b1",
         "cube/types/options.ts": "caa089734640178b61abfe05e5f0a9a4546b5b852b2b39ff76e429100eb1c566",
-        "skills/palistor-ssr/SKILL.md": "10aabb0f3be89181c7a2bfb48aea34a29194746d093a956a4aff2ca469a59dd6"
+        "skills/palistor-ssr/SKILL.md": "e2dccf597342e466bc10e2bef9c13bb75067c14e0d71196008b5a047d78bb799"
       },
-      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
-      "outcome": "updated",
-      "reason": "The 0.0.x implementation (store/, react/) is removed and the public types moved to cube/types/**: `sources` and the Source citations now name the new files. No behavioral statement and no example changed, because the Cube runtime did not change; the other source edits are comments and types.",
+      "head": "5c2afba9dbd710a738550740f2e710bbef6e002d",
+      "outcome": "no-change",
+      "reason": "Release-only change for 0.2.0: metadata.library_version. The guidance was reviewed against these sources in the review recorded with 5c2afba; since then the library changed in one comment of cube/core/index.ts.",
       "evidence": [
-        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
-        "npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). Fresh consumer session: not run, no example or recommendation changed."
+        "git diff 5c2afba -- cube skills",
+        "On 0.2.0: npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed), npm pack --dry-run (193 files, skills/palistor*/** only). Fresh consumer session: not run, no guidance changed."
       ]
     },
     "source:cube/core/index.ts": {
-      "fingerprint": "e81fc8c59d175c96a27a52df076533bf78c854a69b7d868236a5b2a20a7cea2b",
+      "fingerprint": "8a4aa6bdd849c94141af03d1d3413f5bf55683ba6c19f07f5a7afdac35eae5ed",
       "snapshot": {
-        "cube/core/index.ts": "1e91e05601fab009237961103514a468c982876ac57ede1d1b6936ec38771b81"
+        "cube/core/index.ts": "b16d1b9bc62e1ba336b8f0bd3aafdcbd1ef6a1cbc14068cb6b5df092eb5c20a6"
       },
-      "head": "890d6b4bdaa1cce6b9a0d4426b6b0405f672fba0",
+      "head": "5c2afba9dbd710a738550740f2e710bbef6e002d",
       "outcome": "no-change",
-      "reason": "Comments, import paths or type re-exports only: the file exports the same names with the same behavior, and no skill documents it as a source of its own.",
+      "reason": "One comment line: the 0.0.x implementation is removed in 0.2, not in 0.1. The exports of the file are the same.",
       "evidence": [
-        "Compiled JS of the build at 890d6b4 against this build, comments removed: every file under dist/cube is identical except core/mapping.js (the same name sets built from two arrays), defineFlow.js (`config: config`) and index.js (the same exports, re-exported instead of aliased); types/*.js and defineFieldMapping.js are new files.",
-        "cube/contract/surface.test.tsx: the root exports the same names; the exports of the subpath entries were compared between the two builds, none added or lost"
+        "git diff 5c2afba -- cube/core/index.ts"
       ]
     },
     "source:cube/exports/react/useForm.ts": {

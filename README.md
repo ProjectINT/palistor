@@ -8,7 +8,7 @@
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![react](https://img.shields.io/badge/react-%5E19-61dafb.svg)](https://react.dev)
 
-> **Palistor 0.1** runs on the new Cube core and adds server rendering (`usePalistor`, `initialData`) and agent skills. Coming from 0.0.x: see [Migrating to 0.1](#migrating-to-01).
+> **Palistor 0.2** runs on the new Cube core and adds server rendering (`usePalistor`, `initialData`) and agent skills. Coming from 0.0.x: see [Migrating to 0.2](#migrating-to-02).
 
 **Palistor is a declarative MVVM-like framework for stateful, data-driven React interfaces.**
 
@@ -78,7 +78,7 @@ Palistor's state also caches data so it isn't re-fetched from the data layer unn
 - [Store context](#store-context)
 - [SSR & Next.js](#ssr--nextjs)
 - [TypeScript](#typescript)
-- [Migrating to 0.1](#migrating-to-01)
+- [Migrating to 0.2](#migrating-to-02)
 - [License](#license)
 
 ---
@@ -152,7 +152,7 @@ Each tab is a separate framework feature, and every one has a direct deep link:
 
 The playground sources live in [`app-demo/`](./app-demo). Each section below links to the specific example code and its live tab.
 
-> The live playground is deployed from `main`. The server-rendering routes (`/ssr`, `/ssr/form`, `/ssr/catalog`, `/ssr/flow`, `/ssr/runtime` — see [SSR & Next.js](#ssr--nextjs)) and the list routes (`/lists`, `/lists/orders`, `/lists/customers`, `/lists/feeds` — see [Lists & entities](#lists--entities)) reach it together with 0.1. Until then run the playground locally: `npm ci` in the repository root and in `app-demo/`, then `npm run dev` in `app-demo/` and open [localhost:3001/palistor/](http://localhost:3001/palistor/).
+> The live playground is deployed from `main`. Besides the tabs above it has server-rendering routes (`/ssr`, `/ssr/form`, `/ssr/catalog`, `/ssr/flow`, `/ssr/runtime` — see [SSR & Next.js](#ssr--nextjs)) and list routes (`/lists`, `/lists/orders`, `/lists/customers`, `/lists/feeds` — see [Lists & entities](#lists--entities)). To run it locally: `npm ci` in the repository root and in `app-demo/`, then `npm run dev` in `app-demo/` and open [localhost:3001/palistor/](http://localhost:3001/palistor/).
 
 ---
 
@@ -235,7 +235,7 @@ The subpath entries of 0.0.x keep working: `palistor/react/useForm`, `palistor/r
 
 ## Agent Skills
 
-Palistor ships its own instructions for AI coding agents: five [Agent Skills](https://agentskills.io) inside the npm package (`node_modules/palistor/skills/`), versioned together with the code they describe. An agent that loads them writes configs by the rules of the version you have installed instead of guessing. The skills ship from 0.1 on; the 0.0.x packages have none.
+Palistor ships its own instructions for AI coding agents: five [Agent Skills](https://agentskills.io) inside the npm package (`node_modules/palistor/skills/`), versioned together with the code they describe. An agent that loads them writes configs by the rules of the version you have installed instead of guessing. The skills ship from 0.2 on; the 0.0.x packages have none.
 
 Run one command in your project:
 
@@ -425,7 +425,7 @@ const config = {
 
 ### How the core works
 
-Since 0.1 Palistor runs on the **Cube** core: one internal primitive and automatic dependency tracking, instead of dependency maps and a recompute pass.
+Since 0.2 Palistor runs on the **Cube** core: one internal primitive and automatic dependency tracking, instead of dependency maps and a recompute pass.
 
 - **One primitive.** Every node — leaf, group, list row, flow step — is one internal class, a *cube*; lists, flows, steps and filters are thin subclasses of it. A row's subtree is built on first access, so a list of 1 000 rows holds 1 000 light objects, not 1 000 copies of its template.
 - **Derived state is a lazy memo.** `isVisible`, `isRequired`, `label`, a computed `value`, `errorMessage`… are getters. Each one remembers the versions of what it read — other nodes, the translator — and recomputes only when one of them has moved, and only when it is read again. Nothing is declared, sorted or recomputed up front: the dependencies are whatever the function read the last time it ran. Resolvers are tracked the same way, reads after an `await` and `store.context` keys included.
@@ -1028,7 +1028,7 @@ lists and per-entity nested lists.
 
 ### Filtering
 
-> 🔗 **Source:** [cube/contract/sliceE/](./cube/contract/sliceE) — the behavior described here, as tests; client fields in [app/lists/productsConfig.ts](./app-demo/src/app/lists/productsConfig.ts), server fields in [app/lists/orders/ordersConfig.ts](./app-demo/src/app/lists/orders/ordersConfig.ts) · **Live result:** [Demo → /lists](https://projectint.github.io/palistor/lists/), [/lists/orders](https://projectint.github.io/palistor/lists/orders/) (they reach the live demo with 0.1 — see [Demo](#demo); locally under `/palistor/lists/`)
+> 🔗 **Source:** [cube/contract/sliceE/](./cube/contract/sliceE) — the behavior described here, as tests; client fields in [app/lists/productsConfig.ts](./app-demo/src/app/lists/productsConfig.ts), server fields in [app/lists/orders/ordersConfig.ts](./app-demo/src/app/lists/orders/ordersConfig.ts) · **Live result:** [Demo → /lists](https://projectint.github.io/palistor/lists/), [/lists/orders](https://projectint.github.io/palistor/lists/orders/) (locally under `/palistor/lists/`)
 
 A list takes a `filter` block next to its `resolve`. A **server field** is sent to the resolver and changing it fetches again; a **client field** (`where`) filters the rows already loaded and never fetches.
 
@@ -1075,7 +1075,7 @@ function CarFilters() {
 
 #### "Apply" mode
 
-> 🔗 **Source:** [app/lists/customers/customersConfig.ts](./app-demo/src/app/lists/customers/customersConfig.ts), [FilterPanel.tsx](./app-demo/src/app/lists/customers/FilterPanel.tsx); tests: [cube/core/filterApply.test.ts](./cube/core/filterApply.test.ts) · **Live result:** [Demo → /lists/customers](https://projectint.github.io/palistor/lists/customers/) (with 0.1, as above)
+> 🔗 **Source:** [app/lists/customers/customersConfig.ts](./app-demo/src/app/lists/customers/customersConfig.ts), [FilterPanel.tsx](./app-demo/src/app/lists/customers/FilterPanel.tsx); tests: [cube/core/filterApply.test.ts](./cube/core/filterApply.test.ts) · **Live result:** [Demo → /lists/customers](https://projectint.github.io/palistor/lists/customers/)
 
 `$apply: "manual"` makes the fields of the block a draft: typing changes the field and its input, but neither the rows nor the requests. `filter.apply()` applies the drafts — an "Apply" button, Enter in a search box — and `filter.revert()` drops them. A field can override the block's mode with its own `apply: "auto"` or `apply: "manual"`.
 
@@ -1127,7 +1127,7 @@ function FilterPanel({ filter }: { filter: FilterProxyNode }) {
 
 ### Sorting
 
-> 🔗 **Source:** client sort — [app/lists/productsConfig.ts](./app-demo/src/app/lists/productsConfig.ts), [ProductsTable.tsx](./app-demo/src/app/lists/ProductsTable.tsx); server sort with a HeroUI `Table` — [app/lists/orders/](./app-demo/src/app/lists/orders); tests: [cube/core/sort.test.ts](./cube/core/sort.test.ts), [sortServer.test.ts](./cube/core/sortServer.test.ts) · **Live result:** [Demo → /lists](https://projectint.github.io/palistor/lists/), [/lists/orders](https://projectint.github.io/palistor/lists/orders/), [/lists/feeds](https://projectint.github.io/palistor/lists/feeds/) (they reach the live demo with 0.1 — see [Demo](#demo); locally under `/palistor/lists/`)
+> 🔗 **Source:** client sort — [app/lists/productsConfig.ts](./app-demo/src/app/lists/productsConfig.ts), [ProductsTable.tsx](./app-demo/src/app/lists/ProductsTable.tsx); server sort with a HeroUI `Table` — [app/lists/orders/](./app-demo/src/app/lists/orders); tests: [cube/core/sort.test.ts](./cube/core/sort.test.ts), [sortServer.test.ts](./cube/core/sortServer.test.ts) · **Live result:** [Demo → /lists](https://projectint.github.io/palistor/lists/), [/lists/orders](https://projectint.github.io/palistor/lists/orders/), [/lists/feeds](https://projectint.github.io/palistor/lists/feeds/) (locally under `/palistor/lists/`)
 
 A list takes a `sort` block next to its `filter`. `sort: true` makes every field of the template sortable, and `list.sort` holds the state and the actions. The base case is a click on a column header:
 
@@ -1294,7 +1294,7 @@ const orders = defineList<Order>({
 
 ### Pagination
 
-> 🔗 **Source:** [modules/lists-demo/OrdersSection.tsx](./app-demo/src/modules/lists-demo/OrdersSection.tsx); `prefetch`, `setPageSize`, `keepPreviousData`, `maxCachedQueries` in [app/lists/orders/](./app-demo/src/app/lists/orders); `infinite`, `maxPages`, a persisted window, `cursor` and `suspense` in [app/lists/feeds/](./app-demo/src/app/lists/feeds) · **Live result:** [Demo → Lists & entities](https://projectint.github.io/palistor/#lists), [/lists/orders](https://projectint.github.io/palistor/lists/orders/), [/lists/feeds](https://projectint.github.io/palistor/lists/feeds/) (the `/lists` routes with 0.1 — see [Demo](#demo))
+> 🔗 **Source:** [modules/lists-demo/OrdersSection.tsx](./app-demo/src/modules/lists-demo/OrdersSection.tsx); `prefetch`, `setPageSize`, `keepPreviousData`, `maxCachedQueries` in [app/lists/orders/](./app-demo/src/app/lists/orders); `infinite`, `maxPages`, a persisted window, `cursor` and `suspense` in [app/lists/feeds/](./app-demo/src/app/lists/feeds) · **Live result:** [Demo → Lists & entities](https://projectint.github.io/palistor/#lists), [/lists/orders](https://projectint.github.io/palistor/lists/orders/), [/lists/feeds](https://projectint.github.io/palistor/lists/feeds/)
 
 A list fetches **one page at a time** and caches every page it has seen. Add a `pagination` block to
 `resolve` — its presence is the only switch. The resolver gets the page request as `ctx.page` and
@@ -1872,7 +1872,7 @@ A resolver re-runs when a context key it read through its `store` argument chang
 
 ## SSR & Next.js
 
-> 🔗 **Source:** [app/ssr/](./app-demo/src/app/ssr) — five routes, each a Server Component (`page.tsx`) that reads its data and hands it to a client view with `usePalistor`; the provider and the page frame are in [`shared/`](./app-demo/src/app/ssr/shared). e2e: [e2e/ssr*.spec.ts](./app-demo/e2e) · **Live result:** the `/ssr` routes of the playground (they reach the live demo with 0.1 — see [Demo](#demo); locally under `/palistor/ssr/`)
+> 🔗 **Source:** [app/ssr/](./app-demo/src/app/ssr) — five routes, each a Server Component (`page.tsx`) that reads its data and hands it to a client view with `usePalistor`; the provider and the page frame are in [`shared/`](./app-demo/src/app/ssr/shared). e2e: [e2e/ssr*.spec.ts](./app-demo/e2e) · **Live result:** [Demo → /ssr](https://projectint.github.io/palistor/ssr/) (locally under `/palistor/ssr/`)
 >
 > | Route | What it shows |
 > |---|---|
@@ -2292,9 +2292,9 @@ type UsersList  = PalistorList<User>;             // typed list node
 
 ---
 
-## Migrating to 0.1
+## Migrating to 0.2
 
-0.1 replaces the engine and keeps the language: the same config, the same exports, the same type names, the same subpath imports. Code written for 0.0.x is expected to compile and run unchanged, except for the points below. Update with `npm install palistor@latest`: a `^0.0.x` range never picks 0.1 up by itself.
+0.2 replaces the engine and keeps the language: the same config, the same exports, the same type names, the same subpath imports. Code written for 0.0.x is expected to compile and run unchanged, except for the points below. Update with `npm install palistor@latest`: a `^0.0.x` range never picks 0.2 up by itself. 0.1 was published as prereleases only (`0.1.x-cube.N`), and their ranges do not pick 0.2 up either.
 
 **May need a change**
 
@@ -2307,7 +2307,7 @@ type UsersList  = PalistorList<User>;             // typed list node
 | **List `dirty` includes nested lists.** An `add` / `remove` / `setItems` inside a list nested in a row makes the row's list and the form dirty. | Code that shows "unsaved changes" from `form.dirty` now sees these edits too. |
 | **A full `store.reset()` keeps row data.** Nested lists and row fields whose resolve had completed return to the loaded data and are not requested again. | Call the nested list's `reload()` to fetch it again. |
 | **`PersistManager` is a type only.** `palistor/store/persist` exported it as a class in 0.0.x; `new PersistManager(…)` and `instanceof PersistManager` no longer compile. | Use `store.persist`: the same methods. |
-| **The store's internals are gone.** The members of the 0.0.x class (`nodes`, `services`, `groupDepsMap`, `recompute()`, …) exist neither on a 0.1 store nor in its TypeScript type, so code that reads them no longer compiles. | Use only the API documented above. |
+| **The store's internals are gone.** The members of the 0.0.x class (`nodes`, `services`, `groupDepsMap`, `recompute()`, …) exist neither on a 0.2 store nor in its TypeScript type, so code that reads them no longer compiles. | Use only the API documented above. |
 | **Four more reserved filter field names.** A filter field named `apply`, `revert`, `isDraft` or `applied` throws when the store is created: they are members of `list.filter` now. (0.0.x and the 0.1 prereleases up to `0.1.1-cube.2` accepted them.) | Rename the field. |
 | **`ctx.sort` in the list resolver context.** Every list resolver gets `ctx.sort` — `{ by: [], key: "" }` without a server sort — and the package's `ListResolveContext` declares it required. A resolver does not change; code that builds the context by hand, such as a test that calls a resolver directly, no longer compiles without it. | Add `sort: { by: [], key: "" }` to the hand-built context. |
 
@@ -2321,7 +2321,7 @@ type UsersList  = PalistorList<User>;             // typed list node
 - New: list sorting — the `sort` block, `list.sort`, `ctx.sort` (see [Sorting](#sorting)) — and the filter's "Apply" mode — `$apply` / `apply`, `filter.apply()`, `revert()`, `isDraft`, `applied` (see ["Apply" mode](#apply-mode)). A list without a `sort` block and a filter without `$apply` behave as before. The 0.0.x line has neither: its `defineList` drops a `sort` block, and its filter throws on `$apply` as an unknown option.
 - From an earlier 0.1 prerelease (`0.1.0-cube.1`): a `usePalistor` store starts after the first commit, not in its constructor; in the first render an eager list reads `resolveStatus: "idle"` (was `"pending"`), and an eager `suspense: true` group shows its defaults, not the fallback.
 
-**Fixed in 0.1**
+**Fixed in 0.2**
 
 - A field a resolver reads re-runs it on every change; in 0.0.x the resolver went silent after 10 changes (group and field resolvers, paginated lists, server filter fields).
 - A group's `loading` stays `true` while its resolve runs, also when the group has a computed key (`label`, `isVisible`, …).

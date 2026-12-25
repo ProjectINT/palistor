@@ -8,7 +8,7 @@
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![react](https://img.shields.io/badge/react-%5E19-61dafb.svg)](https://react.dev)
 
-> **Palistor 0.1** работает на новом ядре Cube; в нём появились серверный рендер (`usePalistor`, `initialData`) и скиллы для агентов. Переход с 0.0.x — в разделе [Миграция на 0.1](#миграция-на-01).
+> **Palistor 0.2** работает на новом ядре Cube; в нём появились серверный рендер (`usePalistor`, `initialData`) и скиллы для агентов. Переход с 0.0.x — в разделе [Миграция на 0.2](#миграция-на-02).
 
 **Palistor — декларативный MVVM like фреймворк для stateful, data-driven интерфейсов на React.**
 
@@ -78,7 +78,7 @@ const store = new Palistor({
 - [Контекст store](#контекст-store)
 - [SSR и Next.js](#ssr-и-nextjs)
 - [TypeScript](#typescript)
-- [Миграция на 0.1](#миграция-на-01)
+- [Миграция на 0.2](#миграция-на-02)
 - [Лицензия](#лицензия)
 
 ---
@@ -150,7 +150,7 @@ const store = new Palistor({
 
 Исходники стенда — в [`app-demo/`](./app-demo). Под каждым разделом ниже — ссылки на конкретный код примера и соответствующий таб.
 
-> Живой стенд собирается из `main`. Маршруты серверного рендера (`/ssr`, `/ssr/form`, `/ssr/catalog`, `/ssr/flow`, `/ssr/runtime` — см. [SSR и Next.js](#ssr-и-nextjs)) и маршруты списков (`/lists`, `/lists/orders`, `/lists/customers`, `/lists/feeds` — см. [Списки и сущности](#списки-и-сущности)) появятся на нём вместе с 0.1. До тех пор запустите стенд локально: `npm ci` в корне репозитория и в `app-demo/`, затем `npm run dev` в `app-demo/` и откройте [localhost:3001/palistor/](http://localhost:3001/palistor/).
+> Живой стенд собирается из `main`. Кроме вкладок выше, на нём есть маршруты серверного рендера (`/ssr`, `/ssr/form`, `/ssr/catalog`, `/ssr/flow`, `/ssr/runtime` — см. [SSR и Next.js](#ssr-и-nextjs)) и маршруты списков (`/lists`, `/lists/orders`, `/lists/customers`, `/lists/feeds` — см. [Списки и сущности](#списки-и-сущности)). Чтобы запустить стенд локально: `npm ci` в корне репозитория и в `app-demo/`, затем `npm run dev` в `app-demo/` и откройте [localhost:3001/palistor/](http://localhost:3001/palistor/).
 
 ---
 
@@ -233,7 +233,7 @@ Subpath-импорты 0.0.x продолжают работать: `palistor/re
 
 ## Скиллы для агентов
 
-Palistor поставляет собственные инструкции для ИИ-агентов: пять [Agent Skills](https://agentskills.io) лежат прямо в npm-пакете (`node_modules/palistor/skills/`) и версионируются вместе с кодом, который описывают. Агент, загрузивший их, пишет конфиги по правилам установленной у вас версии, а не по догадкам. Скиллы есть в пакете начиная с 0.1; в пакетах 0.0.x их нет.
+Palistor поставляет собственные инструкции для ИИ-агентов: пять [Agent Skills](https://agentskills.io) лежат прямо в npm-пакете (`node_modules/palistor/skills/`) и версионируются вместе с кодом, который описывают. Агент, загрузивший их, пишет конфиги по правилам установленной у вас версии, а не по догадкам. Скиллы есть в пакете начиная с 0.2; в пакетах 0.0.x их нет.
 
 Выполните в проекте одну команду:
 
@@ -423,7 +423,7 @@ const config = {
 
 ### Как устроено ядро
 
-С версии 0.1 Palistor работает на ядре **Cube**: один внутренний примитив и автоматический трекинг зависимостей вместо карт зависимостей и прохода пересчёта.
+С версии 0.2 Palistor работает на ядре **Cube**: один внутренний примитив и автоматический трекинг зависимостей вместо карт зависимостей и прохода пересчёта.
 
 - **Один примитив.** Каждый узел — лист, группа, строка списка, шаг флоу — экземпляр одного внутреннего класса, *куба*; списки, флоу, шаги и фильтры — его тонкие подклассы. Поддерево строки строится при первом обращении, поэтому список из 1 000 строк держит 1 000 лёгких объектов, а не 1 000 копий шаблона.
 - **Производное состояние — ленивое мемо.** `isVisible`, `isRequired`, `label`, вычисляемый `value`, `errorMessage`… — геттеры. Каждый запоминает версии того, что прочитал (другие узлы, транслятор), и пересчитывается, только когда одна из них сдвинулась, и только при следующем чтении. Ничего не объявляется, не сортируется и не пересчитывается заранее: зависимости — это то, что функция прочитала в последний запуск. Резолверы отслеживаются так же, включая чтения после `await` и ключи `store.context`.
@@ -1026,7 +1026,7 @@ function UserItem({ user }: { user: PalistorRef<User> }) {
 
 ### Фильтрация
 
-> 🔗 **Код:** [cube/contract/sliceE/](./cube/contract/sliceE) — описанное здесь поведение в виде тестов; клиентские поля — в [app/lists/productsConfig.ts](./app-demo/src/app/lists/productsConfig.ts), серверные — в [app/lists/orders/ordersConfig.ts](./app-demo/src/app/lists/orders/ordersConfig.ts) · **Живой результат:** [Демо → /lists](https://projectint.github.io/palistor/lists/), [/lists/orders](https://projectint.github.io/palistor/lists/orders/) (на живом демо появятся вместе с 0.1 — см. [Демо](#демо); локально — по адресу `/palistor/lists/`)
+> 🔗 **Код:** [cube/contract/sliceE/](./cube/contract/sliceE) — описанное здесь поведение в виде тестов; клиентские поля — в [app/lists/productsConfig.ts](./app-demo/src/app/lists/productsConfig.ts), серверные — в [app/lists/orders/ordersConfig.ts](./app-demo/src/app/lists/orders/ordersConfig.ts) · **Живой результат:** [Демо → /lists](https://projectint.github.io/palistor/lists/), [/lists/orders](https://projectint.github.io/palistor/lists/orders/) (локально — по адресу `/palistor/lists/`)
 
 Список принимает блок `filter` рядом со своим `resolve`. **Серверное поле** передаётся резолверу, и его изменение запрашивает данные заново; **клиентское поле** (`where`) фильтрует уже загруженные строки и никогда ничего не запрашивает.
 
@@ -1073,7 +1073,7 @@ function CarFilters() {
 
 #### Режим «Применить»
 
-> 🔗 **Код:** [app/lists/customers/customersConfig.ts](./app-demo/src/app/lists/customers/customersConfig.ts), [FilterPanel.tsx](./app-demo/src/app/lists/customers/FilterPanel.tsx); тесты: [cube/core/filterApply.test.ts](./cube/core/filterApply.test.ts) · **Живой результат:** [Демо → /lists/customers](https://projectint.github.io/palistor/lists/customers/) (вместе с 0.1, как выше)
+> 🔗 **Код:** [app/lists/customers/customersConfig.ts](./app-demo/src/app/lists/customers/customersConfig.ts), [FilterPanel.tsx](./app-demo/src/app/lists/customers/FilterPanel.tsx); тесты: [cube/core/filterApply.test.ts](./cube/core/filterApply.test.ts) · **Живой результат:** [Демо → /lists/customers](https://projectint.github.io/palistor/lists/customers/)
 
 С `$apply: "manual"` поля блока становятся черновиком: ввод меняет поле и его input, но не строки и не запросы. `filter.apply()` применяет черновик — по кнопке «Применить» или по Enter в поиске, — а `filter.revert()` его отбрасывает. Поле может переопределить режим блока своим `apply: "auto"` или `apply: "manual"`.
 
@@ -1125,7 +1125,7 @@ function FilterPanel({ filter }: { filter: FilterProxyNode }) {
 
 ### Сортировка
 
-> 🔗 **Код:** клиентская сортировка — [app/lists/productsConfig.ts](./app-demo/src/app/lists/productsConfig.ts), [ProductsTable.tsx](./app-demo/src/app/lists/ProductsTable.tsx); серверная сортировка в таблице HeroUI — [app/lists/orders/](./app-demo/src/app/lists/orders); тесты: [cube/core/sort.test.ts](./cube/core/sort.test.ts), [sortServer.test.ts](./cube/core/sortServer.test.ts) · **Живой результат:** [Демо → /lists](https://projectint.github.io/palistor/lists/), [/lists/orders](https://projectint.github.io/palistor/lists/orders/), [/lists/feeds](https://projectint.github.io/palistor/lists/feeds/) (на живом демо появятся вместе с 0.1 — см. [Демо](#демо); локально — по адресу `/palistor/lists/`)
+> 🔗 **Код:** клиентская сортировка — [app/lists/productsConfig.ts](./app-demo/src/app/lists/productsConfig.ts), [ProductsTable.tsx](./app-demo/src/app/lists/ProductsTable.tsx); серверная сортировка в таблице HeroUI — [app/lists/orders/](./app-demo/src/app/lists/orders); тесты: [cube/core/sort.test.ts](./cube/core/sort.test.ts), [sortServer.test.ts](./cube/core/sortServer.test.ts) · **Живой результат:** [Демо → /lists](https://projectint.github.io/palistor/lists/), [/lists/orders](https://projectint.github.io/palistor/lists/orders/), [/lists/feeds](https://projectint.github.io/palistor/lists/feeds/) (локально — по адресу `/palistor/lists/`)
 
 Список принимает блок `sort` рядом с `filter`. `sort: true` делает сортируемым любое поле шаблона, а `list.sort` хранит состояние и действия. Базовый случай — нажатие на заголовок колонки:
 
@@ -1292,7 +1292,7 @@ const orders = defineList<Order>({
 
 ### Пагинация
 
-> 🔗 **Код:** [modules/lists-demo/OrdersSection.tsx](./app-demo/src/modules/lists-demo/OrdersSection.tsx); `prefetch`, `setPageSize`, `keepPreviousData`, `maxCachedQueries` — в [app/lists/orders/](./app-demo/src/app/lists/orders); `infinite`, `maxPages`, сохранённое окно, `cursor` и `suspense` — в [app/lists/feeds/](./app-demo/src/app/lists/feeds) · **Живой результат:** [Демо → Списки и сущности](https://projectint.github.io/palistor/#lists), [/lists/orders](https://projectint.github.io/palistor/lists/orders/), [/lists/feeds](https://projectint.github.io/palistor/lists/feeds/) (маршруты `/lists` — вместе с 0.1, см. [Демо](#демо))
+> 🔗 **Код:** [modules/lists-demo/OrdersSection.tsx](./app-demo/src/modules/lists-demo/OrdersSection.tsx); `prefetch`, `setPageSize`, `keepPreviousData`, `maxCachedQueries` — в [app/lists/orders/](./app-demo/src/app/lists/orders); `infinite`, `maxPages`, сохранённое окно, `cursor` и `suspense` — в [app/lists/feeds/](./app-demo/src/app/lists/feeds) · **Живой результат:** [Демо → Списки и сущности](https://projectint.github.io/palistor/#lists), [/lists/orders](https://projectint.github.io/palistor/lists/orders/), [/lists/feeds](https://projectint.github.io/palistor/lists/feeds/)
 
 Список загружает **по одной странице** и кэширует каждую увиденную. Добавьте блок `pagination` в
 `resolve` — его наличие и есть единственный переключатель. Резолвер получает запрос страницы как
@@ -1873,7 +1873,7 @@ resolve: {
 
 ## SSR и Next.js
 
-> 🔗 **Код:** [app/ssr/](./app-demo/src/app/ssr) — пять маршрутов, в каждом серверный компонент (`page.tsx`) читает данные и передаёт их клиентскому компоненту с `usePalistor`; провайдер и рамка страницы — в [`shared/`](./app-demo/src/app/ssr/shared). e2e: [e2e/ssr*.spec.ts](./app-demo/e2e) · **Живой результат:** маршруты `/ssr` стенда (на живом демо появятся вместе с 0.1 — см. [Демо](#демо); локально — по адресу `/palistor/ssr/`)
+> 🔗 **Код:** [app/ssr/](./app-demo/src/app/ssr) — пять маршрутов, в каждом серверный компонент (`page.tsx`) читает данные и передаёт их клиентскому компоненту с `usePalistor`; провайдер и рамка страницы — в [`shared/`](./app-demo/src/app/ssr/shared). e2e: [e2e/ssr*.spec.ts](./app-demo/e2e) · **Живой результат:** [Демо → /ssr](https://projectint.github.io/palistor/ssr/) (локально — по адресу `/palistor/ssr/`)
 >
 > | Маршрут | Что показывает |
 > |---|---|
@@ -2293,9 +2293,9 @@ type UsersList  = PalistorList<User>;             // типизированны�
 
 ---
 
-## Миграция на 0.1
+## Миграция на 0.2
 
-0.1 заменяет движок и сохраняет язык: тот же конфиг, те же экспорты, те же имена типов, те же subpath-импорты. Код, написанный для 0.0.x, должен компилироваться и работать без изменений, кроме пунктов ниже. Обновляйтесь командой `npm install palistor@latest`: диапазон `^0.0.x` сам 0.1 не подхватит.
+0.2 заменяет движок и сохраняет язык: тот же конфиг, те же экспорты, те же имена типов, те же subpath-импорты. Код, написанный для 0.0.x, должен компилироваться и работать без изменений, кроме пунктов ниже. Обновляйтесь командой `npm install palistor@latest`: диапазон `^0.0.x` сам 0.2 не подхватит. Версия 0.1 выходила только пререлизами (`0.1.x-cube.N`), и их диапазоны 0.2 тоже не подхватывают.
 
 **Может потребовать правки**
 
@@ -2308,7 +2308,7 @@ type UsersList  = PalistorList<User>;             // типизированны�
 | **`dirty` списка учитывает вложенные списки.** `add` / `remove` / `setItems` во вложенном в строку списке делают грязными список строки и форму. | Код, который по `form.dirty` показывает «несохранённые изменения», теперь видит и такие правки. |
 | **Полный `store.reset()` сохраняет данные строк.** Вложенные списки и поля строк, чей resolve уже отработал, возвращаются к загруженным данным и заново не запрашиваются. | Чтобы загрузить заново, вызовите `reload()` вложенного списка. |
 | **`PersistManager` — только тип.** В 0.0.x `palistor/store/persist` экспортировал его как класс; `new PersistManager(…)` и `instanceof PersistManager` больше не компилируются. | Используйте `store.persist`: методы те же. |
-| **Внутренностей store больше нет.** Членов класса 0.0.x (`nodes`, `services`, `groupDepsMap`, `recompute()`, …) нет ни у store 0.1, ни в его TypeScript-типе, поэтому код, который их читает, не компилируется. | Пользуйтесь только описанным выше API. |
+| **Внутренностей store больше нет.** Членов класса 0.0.x (`nodes`, `services`, `groupDepsMap`, `recompute()`, …) нет ни у store 0.2, ни в его TypeScript-типе, поэтому код, который их читает, не компилируется. | Пользуйтесь только описанным выше API. |
 | **Ещё четыре зарезервированных имени полей фильтра.** Поле фильтра с именем `apply`, `revert`, `isDraft` или `applied` бросает ошибку при создании store: теперь это члены `list.filter`. (0.0.x и пререлизы 0.1 до `0.1.1-cube.2` включительно такие поля принимали.) | Переименуйте поле. |
 | **`ctx.sort` в контексте резолвера списка.** Каждый резолвер списка получает `ctx.sort` — `{ by: [], key: "" }` без серверной сортировки, — и `ListResolveContext` пакета объявляет его обязательным. Сам резолвер не меняется; код, который собирает контекст вручную, например тест, вызывающий резолвер напрямую, без него больше не компилируется. | Добавьте в собранный вручную контекст `sort: { by: [], key: "" }`. |
 
@@ -2322,7 +2322,7 @@ type UsersList  = PalistorList<User>;             // типизированны�
 - Новое: сортировка списков — блок `sort`, `list.sort`, `ctx.sort` (см. [Сортировка](#сортировка)) — и режим «Применить» у фильтра — `$apply` / `apply`, `filter.apply()`, `revert()`, `isDraft`, `applied` (см. [Режим «Применить»](#режим-применить)). Список без блока `sort` и фильтр без `$apply` ведут себя как раньше. В линии 0.0.x нет ни того, ни другого: её `defineList` отбрасывает блок `sort`, а фильтр бросает ошибку на `$apply` как на неизвестной опции.
 - С раннего пререлиза 0.1 (`0.1.0-cube.1`): store из `usePalistor` стартует после первого коммита, а не в конструкторе; в первом рендере eager-список читает `resolveStatus: "idle"` (было `"pending"`), а eager-группа с `suspense: true` показывает значения по умолчанию, а не fallback.
 
-**Исправлено в 0.1**
+**Исправлено в 0.2**
 
 - Поле, которое читает резолвер, перезапускает его при каждом изменении; в 0.0.x резолвер замолкал после 10 изменений (резолверы групп и полей, списки с пагинацией, серверные поля фильтра).
 - `loading` группы остаётся `true`, пока выполняется её resolve, и тогда, когда у группы есть вычисляемый ключ (`label`, `isVisible`, …).

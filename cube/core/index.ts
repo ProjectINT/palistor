@@ -2,7 +2,7 @@
 //
 // `store` as a bare word in the comments of this directory ("as in store",
 // "store: …", "store's X", "store did") is the 0.0.x implementation: the
-// store/ and react/ directories, removed in 0.1 (last in git at 890d6b4).
+// store/ and react/ directories, removed in 0.2 (last in git at 890d6b4).
 // Those notes say which behavior is kept on purpose and which one changed.
 // `store.x` in code font is a store instance, as everywhere else.
 export { Cube, formCube } from "./cube";

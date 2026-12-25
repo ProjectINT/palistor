@@ -19,7 +19,7 @@ metadata:
     with correct typing of the renamed props.'
   type: sub-skill
   library: palistor
-  library_version: '0.1.1-cube.3'
+  library_version: '0.2.0'
 sources:
   - 'ProjectINT/palistor:cube/core/mapping.ts'
   - 'ProjectINT/palistor:cube/defineFieldMapping.ts'

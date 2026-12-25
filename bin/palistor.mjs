@@ -218,7 +218,7 @@ function init() {
     ? readdirSync(skillsDir).filter((name) => existsSync(join(skillsDir, name, "SKILL.md")))
     : [];
   if (skills.length === 0) {
-    throw new CliError(`${self.name} ${version} has no agent skills, they ship from 0.1 on. Update the package and run this again.`);
+    throw new CliError(`${self.name} ${version} has no agent skills, they ship from 0.2 on. Update the package and run this again.`);
   }
 
   const links = linkSkills(root, skillsDir, skills);
