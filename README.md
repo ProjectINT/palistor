@@ -238,7 +238,24 @@ The subpath entries of 0.0.x keep working: `palistor/react/useForm`, `palistor/r
 
 Palistor ships its own instructions for AI coding agents: five [Agent Skills](https://agentskills.io) inside the npm package (`node_modules/palistor/skills/`), versioned together with the code they describe. An agent that loads them writes configs by the rules of the version you have installed instead of guessing. The skills ship from 0.1 on (`palistor@cube`); the 0.0.x packages have none.
 
-**Recommended — [TanStack Intent](https://tanstack.com/intent/latest):**
+Run one command in your project:
+
+```bash
+npx palistor@cube init
+```
+
+It installs `palistor` if the project does not have it yet, then:
+
+- links the skills into `.agents/skills` (Codex, Cursor, GitHub Copilot) and `.claude/skills` (Claude Code) at the repository root;
+- adds a short block to `AGENTS.md` that tells the agent when to read them.
+
+Commit the result: the links are relative, so after a clone they work as soon as the dependencies are installed. In a monorepo run the command in the package that uses Palistor. Running it again is safe; your own skills and the rest of `AGENTS.md` stay as they are.
+
+The links point into `node_modules`, so `npm update palistor` also updates the instructions. Run `npx palistor init` again after an update to link skills that are new in that version.
+
+> **Windows:** creating links needs Developer Mode. Without it the command still writes the `AGENTS.md` block, which leads the agent to the skills in `node_modules`.
+
+**Alternative — [TanStack Intent](https://tanstack.com/intent/latest)**, if you already use it for other packages, or if you use Yarn Plug'n'Play:
 
 ```bash
 npm i palistor@cube
@@ -246,9 +263,9 @@ npm i -D @tanstack/intent
 npx @tanstack/intent@latest install   # interactive: choose palistor
 ```
 
-`intent install` saves your choice in `package.json#intent.skills` and adds a block to `AGENTS.md` (or to the agent instruction file the project already has) that tells the agent to run `intent list` and `intent load palistor#<skill>` before it edits code. Claude Code reads `AGENTS.md` by itself from v2.1.277; on an older version put `@AGENTS.md` into `CLAUDE.md`, or use the plugin below.
+`intent install` saves your choice in `package.json#intent.skills` and adds a block to `AGENTS.md` (or to the agent instruction file the project already has) that tells the agent to run `intent list` and `intent load palistor#<skill>` before it edits code. Claude Code reads `AGENTS.md` by itself from v2.1.277, when the project has no `CLAUDE.md`; otherwise put `@AGENTS.md` into `CLAUDE.md`.
 
-**Alternatives** — install the skills straight from this repository:
+**From this repository**, without the npm package. These read the `main` branch, not your installed version:
 
 ```bash
 # Claude Code plugin (run inside Claude Code)
@@ -273,8 +290,6 @@ gh skill add ProjectINT/palistor skills/palistor-ssr/SKILL.md
 | `palistor-flows` | Step wizards: `defineFlow` / `defineStep`, navigation, branching, per-step and final validation |
 | `palistor-field-mapping` | UI kits: one adapter component per input kind, `fieldMapping` to rename field props |
 | `palistor-ssr` | Server rendering in Next.js (App Router): `usePalistor`, `PalistorProvider`, `initialData`; data and translations in the first HTML, no store requests on the server, no refetch after hydration; one store for the whole app |
-
-The skills are updated together with the package: `npm update palistor` also brings the instructions for the new version. The repository installs above read the default branch (`main`), not your installed version; `main` receives the skills together with the 0.1 release, so until then use Intent, which reads them from the installed package.
 
 ---
 

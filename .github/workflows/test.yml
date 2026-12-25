@@ -51,6 +51,9 @@ jobs:
       - run: npm run typecheck:skills
       - run: npm run test:skills
 
+      # `palistor init` (bin/palistor.mjs), including a run from the packed tarball.
+      - run: npm run test:cli
+
   # The demo stand end to end (app-demo/e2e, Playwright): the library from
   # source in a real Next.js app — on the package entry (Cube core), then on
   # the store reference (PALISTOR_IMPL=store), same suite.

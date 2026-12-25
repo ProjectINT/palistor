@@ -106,7 +106,7 @@
       ]
     },
     "planning:skills/_artifacts": {
-      "fingerprint": "8d283ea686ab2eff013da4c171abf90ba1c48e4adba3735ac27735587bea4f9f",
+      "fingerprint": "9861f1907164c81ce5bbe78f4de2ce184351c2ba0e0c7d5a01cbf67a431f04ae",
       "snapshot": {
         "cube/core/config.ts": "835df88b1f5e75ba07c3dbfef16886eb330f2d2de8985ca67011651e704c4703",
         "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
@@ -137,8 +137,8 @@
         "index.ts": "e89f0234c4483f7829d788d27c56245ffca8f03cc50e9eec808cbf6f922add63",
         "react/useForm.ts": "01f4afc6605ad34e9f26cbccc43f7488fc26c6db066256fd79624a084eaff94f",
         "skills/_artifacts/domain_map.yaml": "76689b45c9f59af0555af04e46e5f32146763d5ef31a0f32856be166b68a702e",
-        "skills/_artifacts/skill_spec.md": "2db365b83c1169e2cf5f59c67bc16e73704a40995af80dc73b5c5c5b4d5bb0c1",
-        "skills/_artifacts/skill_tree.yaml": "50e4deacd84f9f766eee29c47989c680ec50b4d96263a854ffa063e417915983",
+        "skills/_artifacts/skill_spec.md": "1adc1fa977d54bf083b73b79ba304c3eb4a8dbc56004e8b2deea8c748d2afbd0",
+        "skills/_artifacts/skill_tree.yaml": "6fc7d3d556c59b7caa3d851343d28bba5f750c8dfbbd0957215bc5a1b499535b",
         "skills/palistor-field-mapping/SKILL.md": "268a428c651e50397b397e39f71eba4aa2f6a217dbd7f0223021b054ab17ed54",
         "skills/palistor-flows/SKILL.md": "c3f5b31a70db303b985bd36c64b5cc2e99d541d66314fa8fade6a6c2973e45c5",
         "skills/palistor-flows/references/flow-api.md": "cb851933afdb9924fc92098cdbed18b67365f8372b83c1ab215b39a028ebb0c9",
@@ -165,11 +165,13 @@
         "store/store/palistor.ts": "e60967a11853dcae933f2b55b4961077de538bedfab3bb56eceeed9032d0e4bf",
         "store/store/types.ts": "d1cab747a9a44216a05c6de19cf9d57199dedea031afa31d99a77534050afef8"
       },
-      "head": "7572329899a34b8399a0ea5e33a59f9051cc1f01",
+      "head": "27113868e9af3a27bd2c1b2e8773e70d0889464d",
       "outcome": "updated",
-      "reason": "Batch 7 recorded: domain_map.yaml header and three gaps (queryKey drops filter and sort, groups in a typed template, Clear all next to an automatic field); skill_spec.md Remaining Gaps rows, the version row resolved at 7572329, and the Batch 7 section; skill_tree.yaml unchanged because no skill, reference or source was added.",
+      "reason": "Distribution change only: the package ships `palistor init` (bin/palistor.mjs). skill_spec.md records the decision and supersedes the earlier 'no bin installers' one; skill_tree.yaml ignores bin/** because no skill describes the command. domain_map.yaml and the five skills are unchanged and stay accurate: no source under cube/** or store/** changed.",
       "evidence": [
-        "skills/_artifacts/domain_map.yaml, skills/_artifacts/skill_spec.md (Batch 7), skills/_artifacts/skill_tree.yaml (unchanged)."
+        "bin/palistor.mjs",
+        "tests/cli/init.test.ts: 21 tests pass (npm run test:cli)",
+        "git diff main -- cube store skills/palistor*: empty"
       ]
     },
     "skill:skills/palistor-ssr/SKILL.md": {

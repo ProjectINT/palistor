@@ -891,3 +891,24 @@ callbacks without a contextual type.
 - The three new rows in "Remaining Gaps": `queryKey` drops filter and sort; groups in a typed template;
   "Clear all" next to an automatic field.
 - Statements resting on release-audit probes, not on named tests, join the batch 6 row of that kind.
+
+### Distribution change — 2026-12-25: `palistor init`
+
+No skill changed. The package ships a command (`bin/palistor.mjs`) that connects its skills to a
+project: relative links from `.agents/skills` and `.claude/skills` into the installed package, and a
+managed block in `AGENTS.md`. It becomes the first way in the README; TanStack Intent stays as an
+alternative. The maintainer's request supersedes decision 10 of `PALISTOR_AGENT_SKILLS_TZ.md` ("no
+`bin` installers"); "no `postinstall`, no runtime dependencies" still holds.
+
+| Decision | Reason |
+| --- | --- |
+| No agent flags and no prompt | Two directories cover the agents: Codex 0.180 lists skills linked in `.agents/skills`, Claude Code 2.1 those in `.claude/skills` (both observed); GitHub's documentation names `.agents/skills` for Copilot, the `skills` CLI table for Cursor (Cursor's own page not found) |
+| Links, never copies | A copy goes stale at the next update. Where links cannot be created (Windows without Developer Mode) the `AGENTS.md` block names the path in `node_modules` |
+| An `AGENTS.md` block besides the links | Codex 0.180 omits skill descriptions by default (feature `omit_skill_descriptions`), so its agent sees names only |
+| Not a wrapper over `npx skills sync` | `sync --include palistor` removed another package's skill in a trial with `skills` 1.12.2; it also needs Node 22.20 and adds `skills-lock.json` |
+| Skills are found by `SKILL.md`; the block names no list | A new skill needs no change in the command |
+
+Checks: `npm run test:cli` (21 tests, one from the packed tarball); live runs with npm and in a pnpm
+monorepo. Not run: Windows, Yarn and Bun with the real package managers.
+
+Remaining work: UI-library adapters as an option of `init` (the maintainer's plan; not designed yet).

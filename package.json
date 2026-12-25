@@ -5,6 +5,9 @@
   "main": "dist/index.js",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
+  "bin": {
+    "palistor": "bin/palistor.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -48,6 +51,7 @@
     }
   },
   "files": [
+    "bin",
     "dist",
     "skills/palistor",
     "skills/palistor-lists",
@@ -61,6 +65,7 @@
     "test:cube": "vitest run --project cube",
     "typecheck:cube": "tsc -p cube/tsconfig.json",
     "test:skills": "vitest run --project skills",
+    "test:cli": "vitest run --project cli",
     "typecheck:skills": "tsc -p tests/skills/tsconfig.json",
     "bench": "vitest bench --run",
     "prepublishOnly": "npm run build",

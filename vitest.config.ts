@@ -41,6 +41,15 @@ export default defineConfig({
           include: ["tests/skills/**/*.test.{ts,tsx}"],
         },
       },
+      // `palistor init` (bin/palistor.mjs), run as a process in temporary projects.
+      {
+        extends: true,
+        test: {
+          name: "cli",
+          environment: "node",
+          include: ["tests/cli/**/*.test.ts"],
+        },
+      },
     ],
   },
 });

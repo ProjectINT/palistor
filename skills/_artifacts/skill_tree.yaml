@@ -18,6 +18,7 @@ review:
     - '**/*.test.ts'
     - '**/*.test.tsx'
     - '.github/**'
+    - 'bin/**'
     - '.gitignore'
     - 'LICENSE'
     - '*.png'
