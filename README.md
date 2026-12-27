@@ -1313,7 +1313,7 @@ const orders = defineList<Order>({
 - **The server's order.** The list shows the rows in the order they came and never reorders them: `refresh()` does nothing here, and an added row stays where `add` put it.
 - **With a filter.** The sort and the server fields of the filter make one request identity. A sort change while a filter field's debounce is running sends one request that carries the pending value too, and nothing more when the debounce runs out. Two writes in one handler are two requests: `filter.set({ … })` or `filter.apply()` followed by `sort.toggle(…)` sends twice — there is no public way to batch them.
 - **`initialData`** answers the sort the store starts with (`$default`): pass the rows in that order, and nothing is requested after construction; a sort change is one request (for the first page).
-- **Persist.** The sort is never saved. A paginated list's window saved under another sort is not restored: the store starts at `$default` and fetches it.
+- **Persist.** The sort is not restored: after a reload the store starts at `$default`. A paginated list's window saved under another sort is then not served, and the list fetches. The saved window does record the sort it was fetched under — see [Persist](#persist).
 
 ### Pagination
 
@@ -1459,8 +1459,9 @@ page is refetched.
 **Persist.** With `usePersist` / `store.persist` the current page (and, for `infinite`, the tail of the
 window) of a root list is restored on reload and served without a request — but only when the saved
 query still matches the live values, context, server filter and sort (a window saved for tenant A is
-never served to tenant B; filters and sorts are not saved, so a window saved under a non-default one is
-not served), and only when the restore lands before the list's first fetch: `await store.persist.enable(…)`
+never served to tenant B; the filter and the sort are not restored but start at their defaults, so a
+window saved under a non-default one is not served), and only when the restore lands before the
+list's first fetch: `await store.persist.enable(…)`
 before anything reads the list. `usePersist` hydrates in an effect, asynchronously, so when the first
 render reads the list — on a `usePalistor` store too, which starts after the first commit and fetches
 the page the render read — one request goes out first, and the restored window then takes the place of
@@ -1783,7 +1784,9 @@ The built-in `localStorageDriver` / `sessionStorageDriver` do nothing where ther
 | `omit` | `string[]` | — | Exclude these top-level keys (ignored when `pick` is set) |
 | `onError` | `(error, phase: "save" \| "hydrate") => void` | — | Called when a save or a hydration fails (otherwise errors are swallowed) |
 
-**What a snapshot holds.** The values (after `pick` / `omit`), list membership including nested lists, each flow's navigation (always, whatever `pick` / `omit` say) and the windows of paginated root lists (when their array survives `pick` / `omit`). Filters and the sort are never saved. A custom `serialize` / `deserialize` must round-trip the service keys `__flows` and `__pagination` as well. Hydration applies the raw values — no formatter, setter or `onChange` — in one notification and keeps the dirty baseline: a restored field that differs from it reads `dirty`, restored list membership does not.
+**What a snapshot holds.** The values (after `pick` / `omit`), list membership including nested lists, each flow's navigation (always, whatever `pick` / `omit` say) and the windows of paginated root lists (when their array survives `pick` / `omit`). The filter and the sort are not restored: after a reload both start at their defaults. A custom `serialize` / `deserialize` must round-trip the service keys `__flows` and `__pagination` as well. Hydration applies the raw values — no formatter, setter or `onChange` — in one notification and keeps the dirty baseline: a restored field that differs from it reads `dirty`, restored list membership does not.
+
+**Check the snapshot before you persist sensitive data.** `pick` / `omit` choose top-level form values and nothing else. The window of a paginated list is saved together with the query it answers: the value of every dependency of that query — form fields the resolver read (those left out by `pick` / `omit` too), `store.context` keys it read, the values of the filter's server fields and the server sort — and, with a custom `queryKey`, the key itself. A search text or an account id read by the resolver therefore reaches the storage. `resolve.pagination.persist: false` saves no window and none of this, while the rows on screen are still saved as the list's value; to save neither, leave the list's top-level key out with `pick` / `omit`.
 
 **A successful submit clears the snapshot.** A successful `submit()` of the store or of any group — a flow step and the flow included — deletes the snapshot; it is written again after the next change. A leaf or entity submit keeps it.
 
@@ -1886,7 +1889,7 @@ The exported type `ResolveErrorContext` still declares only `{ notify }`. Where 
 
 > 🔗 **Source:** [modules/lists-demo/ListsDemo.tsx](./app-demo/src/modules/lists-demo/ListsDemo.tsx) (`useStoreContext`), [StoreContextSection.tsx](./app-demo/src/modules/lists-demo/StoreContextSection.tsx) · **Live result:** [Demo → Lists & Entities](https://projectint.github.io/palistor/#lists)
 
-Non-reactive data (account id, tenant, tokens…) available as `store.context` to the callbacks that receive the store: resolvers, `onSubmit`, `onEnter` / `onReady` (a filter's `$toParams` and a paginated list's `queryKey` get it as their second argument). It is not part of the form — it does not appear in `getValues()`, submit payloads or persisted state.
+Non-reactive data (account id, tenant, tokens…) available as `store.context` to the callbacks that receive the store: resolvers, `onSubmit`, `onEnter` / `onReady` (a filter's `$toParams` and a paginated list's `queryKey` get it as their second argument). It is not part of the form — it does not appear in `getValues()` or submit payloads. A persisted snapshot leaves it out as well, with one exception: the saved window of a paginated list records the values of the context keys its resolver read (see [Persist](#persist)), so do not let such a resolver read a token unless the list has `pagination.persist: false`.
 
 ```tsx
 import { useStoreContext } from "palistor";
