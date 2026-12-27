@@ -21,7 +21,7 @@ import {
 import type { Hub } from "./hub";
 import { Memo } from "./memo";
 import { assertChildName, makeNode, type PublicNode } from "./node";
-import { getAt, patchAt } from "./registry";
+import { getAt, MISSING, patchAt } from "./registry";
 import { ResolveState, clientOnly, type ResolveStatus, type Resolving } from "./resolve";
 import { track, untracked, type Source } from "./track";
 
@@ -220,14 +220,14 @@ export class Cube implements Source {
   peek(): unknown {
     if (!this.inRow) return this.raw;
     const v = getAt(this.hub.registry.get(this.item!.entityId!), this.rowPath);
-    return v === getAt.MISSING ? this.raw : v;
+    return v === MISSING ? this.raw : v;
   }
 
   /** The dirty baseline: the cube's own for the form, the row's for an entity field. */
   get initial(): unknown {
     if (!this.inRow) return this.initial_;
     const v = getAt(this.hub.registry.baseline(this.item!.entityId!), this.rowPath);
-    return v === getAt.MISSING ? this.raw : v;
+    return v === MISSING ? this.raw : v;
   }
 
   set initial(v: unknown) {

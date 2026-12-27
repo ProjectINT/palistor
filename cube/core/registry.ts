@@ -20,7 +20,8 @@ export interface Owner {
   ownerListNode: object;
 }
 
-const MISSING = Symbol("missing");
+/** What `getAt` returns for a path that is not there. */
+export const MISSING = Symbol("missing");
 
 /** Value at a key path inside a plain tree, MISSING when any step is absent. */
 export function getAt(obj: Values | undefined, path: string[]): unknown {
@@ -31,7 +32,6 @@ export function getAt(obj: Values | undefined, path: string[]): unknown {
   }
   return cur;
 }
-getAt.MISSING = MISSING;
 
 /** `{ ...base, a: { b: value } }` for the path `["a", "b"]`. */
 export function patchAt(base: Values, path: string[], value: unknown): Values {
