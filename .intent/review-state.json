@@ -19,9 +19,9 @@
       ]
     },
     "skill:skills/palistor-flows/SKILL.md": {
-      "fingerprint": "ea95b680b29626061b2b0d02de2e8834a51338a0c0509e3021381a6118051d93",
+      "fingerprint": "a945aac7a7a780562a33d0f596a45a2314354dcf32b19829eede939c1a1920ea",
       "snapshot": {
-        "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
+        "cube/core/cube.ts": "176f9c010a1c4f80edefc56127c8abe9201f958f0d5e6fc1fc1cfa5199db9ef7",
         "cube/core/flow.ts": "c4b4b0fa8aa0f75cb39f7917493886e2c55105ac23361b00a10f387f475bab1c",
         "cube/core/persist.ts": "bff226106f9830fa15e7c11fb37dc9047103366a8dcdbe03d5d7ac64447d2cdf",
         "cube/core/resolve.ts": "3fb87a92acb0ea23e0eb032f4dccc446b5a616ec5814000f6877e5db013908dd",
@@ -31,27 +31,28 @@
         "skills/palistor-flows/SKILL.md": "e17bfbd69aba777e81daf1126fcc06dd73a47a16da96a43811eca13d6c1da41a",
         "skills/palistor-flows/references/flow-api.md": "cb851933afdb9924fc92098cdbed18b67365f8372b83c1ab215b39a028ebb0c9"
       },
-      "head": "115bacc665e79aa548fea70877d6acfd5bfbc2ee",
-      "outcome": "updated",
-      "reason": "Document when step entry calls onReady, including a cached step, initialData and a resolver waiting for context. A successful step submit clears the shared draft.",
+      "head": "bd9dfd24721ebb28b9bbb0cb7e06928bf5325328",
+      "outcome": "no-change",
+      "reason": "be13a4d replaces the property getAt.MISSING with a plain export MISSING in cube/core/registry.ts and its two readers, cube.ts and sort.ts: the same symbol and the same comparisons, so only the emitted declaration changes (no TS1332 under skipLibCheck: false). The skill names neither and describes no pagination.",
       "evidence": [
-        "cube/core/flow.ts enterCurrent, cube/core/resolve.ts park, cube/core/cube.ts submit and cube/core/persist.ts clear at 115bacc. cube/ssr/initialDataFlow.test.ts and the flow task passed. A temporary test observed onReady before a delayed request and an empty draft after successful step submission. No independent flow session.",
-        "Palistor 0.2.0 at 115bacc. Library runtime unchanged. npm run typecheck and typecheck:skills passed. npm test passed 1289 with 1 todo. test:skills passed 58 with 17 expected failures. test:cli passed 21. intent validate skills passed all 5."
+        "git diff 7e5984f bd9dfd2 -- cube",
+        "cube/core/pagination.test.ts (\"cursor mode: a refresh from a page past the first\"): both cases fail without the change and pass with it",
+        "On bd9dfd2: npm test (94 files, 1291 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). The packed package compiles in a separate project under strict with skipLibCheck: false. Fresh consumer session: not run, no guidance changed."
       ]
     },
     "skill:skills/palistor-lists/SKILL.md": {
-      "fingerprint": "a11f7cc60112e6a945a81f78ba5a8d9e5569a2b7e72c8d34776b9dd2d5039df7",
+      "fingerprint": "7dcd78aa0183e9475ed3419c49a7b96aeb4f3209541f5d0980ba51f87f83b2c7",
       "snapshot": {
-        "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
+        "cube/core/cube.ts": "176f9c010a1c4f80edefc56127c8abe9201f958f0d5e6fc1fc1cfa5199db9ef7",
         "cube/core/filter.ts": "e127351bb5e165743000d9307ea6f59e13dfe1776f94cd124f8dc88aa6fb7424",
         "cube/core/hub.ts": "186f0bb70456361d64ea47c6903a4c080b3fd0cd3c19c3fda0ef3b973bb009c2",
         "cube/core/listCube.ts": "613665819048fadd89494ea90d04f69e1d0b245668ab0806887ca912da76f3de",
         "cube/core/node.ts": "cabf473b90a634f0dbfabe0016fb0c9ce1eb33882493c6ff75eb3f93ac93426f",
-        "cube/core/pagination.ts": "996f766463eccc4ad73a095e37d843d851494d63f3b42d267aab437c1cc3514a",
+        "cube/core/pagination.ts": "db28bb769aef8dc498b7c8f7b7cf9ce7316f274fed3ed7acd4ffd3ce66ecd8c2",
         "cube/core/persist.ts": "bff226106f9830fa15e7c11fb37dc9047103366a8dcdbe03d5d7ac64447d2cdf",
-        "cube/core/registry.ts": "7f559b573c14eefe05e64d7e53333779224b29c805bd5f7fa3a4e8765b1bdd42",
+        "cube/core/registry.ts": "5c10a59ed0f2a6da9906801c4157abe14feebabb1a0a1e32d1f1c866f1e6bc28",
         "cube/core/resolve.ts": "3fb87a92acb0ea23e0eb032f4dccc446b5a616ec5814000f6877e5db013908dd",
-        "cube/core/sort.ts": "e78c8b67e1515a55c9040271e5327524d925beb3eb45f92d09a40a78926cb315",
+        "cube/core/sort.ts": "d52804bfb7a62c801bf054d307718944c36a259644fab94c6bd5fced185872a3",
         "cube/defineList.ts": "9cd49587564e82db65271a7928cb33335673021e8e6586c6d92bbcc20cb2a138",
         "cube/react/useForm.ts": "78c489fcd1635d45a6af39a7852227bc505f1602da6c60dccc24e5cbea85efa3",
         "cube/react/usePalistor.ts": "6e871205c8c315094311159dd42b0e683fa3892002b4699731492b12590145b1",
@@ -64,22 +65,23 @@
         "skills/palistor-lists/references/pagination.md": "5ba1fd30b49ec506f6dbbf7e89648b9320a33d14ac471efa0ed4474a95cdeefc",
         "skills/palistor-lists/references/sorting.md": "a6d493e4e26c5017a72d99bf20c5dc0a40c5ed2284d847d857870139876639ec"
       },
-      "head": "115bacc665e79aa548fea70877d6acfd5bfbc2ee",
-      "outcome": "updated",
-      "reason": "Distinguish controls restored at defaults from values saved in page metadata. The filter and sort keys, context and other query dependencies can appear in a persisted window.",
+      "head": "bd9dfd24721ebb28b9bbb0cb7e06928bf5325328",
+      "outcome": "no-change",
+      "reason": "be13a4d replaces the property getAt.MISSING with a plain export MISSING in cube/core/registry.ts and its two readers, cube.ts and sort.ts: the same symbol and the same comparisons, so only the emitted declaration changes (no TS1332 under skipLibCheck: false). bd9dfd2 changes Pager.truncateChain (cube/core/pagination.ts): after refetch() / invalidate() from a later page of a cursor list the window is the page it returned to, so nextPage() works there. references/pagination.md already states the behavior the library now has: refetch() returns a cursor list to its first page, invalidate() drops the later pages, setPage reaches a cached page or the next one, nextPage() follows hasNextPage. No statement or example described the defect.",
       "evidence": [
-        "cube/core/persist.ts withPages and cube/core/pagination.ts readDep and serialize at 115bacc. A temporary test observed $filter, $sort, a context value and an excluded field in __pagination. A fresh consumer used the installed pagination guidance and kept rows while excluding query data. No independent sort or filter session.",
-        "Palistor 0.2.0 at 115bacc. Library runtime unchanged. npm run typecheck and typecheck:skills passed. npm test passed 1289 with 1 todo. test:skills passed 58 with 17 expected failures. test:cli passed 21. intent validate skills passed all 5."
+        "git diff 7e5984f bd9dfd2 -- cube",
+        "cube/core/pagination.test.ts (\"cursor mode: a refresh from a page past the first\"): both cases fail without the change and pass with it",
+        "On bd9dfd2: npm test (94 files, 1291 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). The packed package compiles in a separate project under strict with skipLibCheck: false. Fresh consumer session: not run, no guidance changed."
       ]
     },
     "skill:skills/palistor/SKILL.md": {
-      "fingerprint": "26a06cc3f858ff5e696b79e5a0314e836ec376d074e1bf07114d71e64a695524",
+      "fingerprint": "a121a9fcb2247835dd6c5c5e14362b98e9332602176a0c1c630774a6cd8b6687",
       "snapshot": {
         "cube/core/config.ts": "606a8821b0ef9527faf6a9eca5bbc17bb7fff5646a38af5d579901c75cca111c",
-        "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
+        "cube/core/cube.ts": "176f9c010a1c4f80edefc56127c8abe9201f958f0d5e6fc1fc1cfa5199db9ef7",
         "cube/core/hub.ts": "186f0bb70456361d64ea47c6903a4c080b3fd0cd3c19c3fda0ef3b973bb009c2",
         "cube/core/node.ts": "cabf473b90a634f0dbfabe0016fb0c9ce1eb33882493c6ff75eb3f93ac93426f",
-        "cube/core/pagination.ts": "996f766463eccc4ad73a095e37d843d851494d63f3b42d267aab437c1cc3514a",
+        "cube/core/pagination.ts": "db28bb769aef8dc498b7c8f7b7cf9ce7316f274fed3ed7acd4ffd3ce66ecd8c2",
         "cube/core/persist.ts": "bff226106f9830fa15e7c11fb37dc9047103366a8dcdbe03d5d7ac64447d2cdf",
         "cube/core/resolve.ts": "3fb87a92acb0ea23e0eb032f4dccc446b5a616ec5814000f6877e5db013908dd",
         "cube/index.ts": "2517145043963b5810b8b3b067083be1a412ec4101a53e8f3f8267d314eecbcc",
@@ -103,31 +105,32 @@
         "skills/palistor/references/proxy-api.md": "3465a8b2727464cd6dee28758e3ed1b21897faa6a38561b2167a906f4934b1ff",
         "skills/palistor/references/typescript.md": "db1986233148f4b5d5de5770ab6b88ad08b3d885b1933f867f54e2a157aa80ef"
       },
-      "head": "115bacc665e79aa548fea70877d6acfd5bfbc2ee",
-      "outcome": "updated",
-      "reason": "Use a fresh store per order draft and explain the limits of pick, omit and context exclusion. A nonempty pick filters form values before the store attaches page windows and navigation.",
+      "head": "bd9dfd24721ebb28b9bbb0cb7e06928bf5325328",
+      "outcome": "no-change",
+      "reason": "be13a4d replaces the property getAt.MISSING with a plain export MISSING in cube/core/registry.ts and its two readers, cube.ts and sort.ts: the same symbol and the same comparisons, so only the emitted declaration changes (no TS1332 under skipLibCheck: false). bd9dfd2 changes Pager.truncateChain (cube/core/pagination.ts): after refetch() / invalidate() from a later page of a cursor list the window is the page it returned to, so nextPage() works there. The skill has no statement on page navigation; what integrations.md says about a saved page window does not depend on it.",
       "evidence": [
-        "cube/core/persist.ts values and withPages, cube/core/pagination.ts serialize and cube/react/usePersist.ts at 115bacc. A component test switched orders and restored the first note. A fresh consumer read the installed integrations and pagination references after palistor init. Its draft passed the same privacy, row retention and refetch checks that rejected the original.",
-        "Palistor 0.2.0 at 115bacc. Library runtime unchanged. npm run typecheck and typecheck:skills passed. npm test passed 1289 with 1 todo. test:skills passed 58 with 17 expected failures. test:cli passed 21. intent validate skills passed all 5."
+        "git diff 7e5984f bd9dfd2 -- cube",
+        "cube/core/pagination.test.ts (\"cursor mode: a refresh from a page past the first\"): both cases fail without the change and pass with it",
+        "On bd9dfd2: npm test (94 files, 1291 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). The packed package compiles in a separate project under strict with skipLibCheck: false. Fresh consumer session: not run, no guidance changed."
       ]
     },
     "planning:skills/_artifacts": {
-      "fingerprint": "7b32157629d418b0ada0fc67167e25f72e31deb67236ad75f54f9a45318e9b7c",
+      "fingerprint": "628aa5c599f30e1895a042e5e602018a6e212f8da6d8f8a7064687f52f4304d0",
       "snapshot": {
         "cube/core/config.ts": "606a8821b0ef9527faf6a9eca5bbc17bb7fff5646a38af5d579901c75cca111c",
-        "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
+        "cube/core/cube.ts": "176f9c010a1c4f80edefc56127c8abe9201f958f0d5e6fc1fc1cfa5199db9ef7",
         "cube/core/filter.ts": "e127351bb5e165743000d9307ea6f59e13dfe1776f94cd124f8dc88aa6fb7424",
         "cube/core/flow.ts": "c4b4b0fa8aa0f75cb39f7917493886e2c55105ac23361b00a10f387f475bab1c",
         "cube/core/hub.ts": "186f0bb70456361d64ea47c6903a4c080b3fd0cd3c19c3fda0ef3b973bb009c2",
         "cube/core/listCube.ts": "613665819048fadd89494ea90d04f69e1d0b245668ab0806887ca912da76f3de",
         "cube/core/mapping.ts": "0cb58a3d92779d4e48381d2b72f85d57cf2903c2d193bff0728041f4eb2766aa",
         "cube/core/node.ts": "cabf473b90a634f0dbfabe0016fb0c9ce1eb33882493c6ff75eb3f93ac93426f",
-        "cube/core/pagination.ts": "996f766463eccc4ad73a095e37d843d851494d63f3b42d267aab437c1cc3514a",
+        "cube/core/pagination.ts": "db28bb769aef8dc498b7c8f7b7cf9ce7316f274fed3ed7acd4ffd3ce66ecd8c2",
         "cube/core/persist.ts": "bff226106f9830fa15e7c11fb37dc9047103366a8dcdbe03d5d7ac64447d2cdf",
-        "cube/core/registry.ts": "7f559b573c14eefe05e64d7e53333779224b29c805bd5f7fa3a4e8765b1bdd42",
+        "cube/core/registry.ts": "5c10a59ed0f2a6da9906801c4157abe14feebabb1a0a1e32d1f1c866f1e6bc28",
         "cube/core/resolve.ts": "3fb87a92acb0ea23e0eb032f4dccc446b5a616ec5814000f6877e5db013908dd",
         "cube/core/restore.ts": "97cd7541c617d0aa7058d6204ef708260055d3626e39ba593f8a9735c4f3aafd",
-        "cube/core/sort.ts": "e78c8b67e1515a55c9040271e5327524d925beb3eb45f92d09a40a78926cb315",
+        "cube/core/sort.ts": "d52804bfb7a62c801bf054d307718944c36a259644fab94c6bd5fced185872a3",
         "cube/defineFieldMapping.ts": "2dd39c8aea046d80308a87a2b13c6fce3c1fec4b5a0725759133e43c0fa1c7b7",
         "cube/defineFlow.ts": "d4d414de5e5373cfe29eae4b6c43f47ab515ab01107dd38c205d83729f02e6c4",
         "cube/defineList.ts": "9cd49587564e82db65271a7928cb33335673021e8e6586c6d92bbcc20cb2a138",
@@ -167,24 +170,24 @@
         "skills/palistor/references/proxy-api.md": "3465a8b2727464cd6dee28758e3ed1b21897faa6a38561b2167a906f4934b1ff",
         "skills/palistor/references/typescript.md": "db1986233148f4b5d5de5770ab6b88ad08b3d885b1933f867f54e2a157aa80ef"
       },
-      "head": "6f736045dad7069e1b895b6b1f34ee09d64a2338",
-      "outcome": "updated",
-      "reason": "The maintainer did not keep the shorter README rewrite drafted in the 2026-12-26 review, so the records no longer describe it: skill_spec.md and domain_map.yaml say what the kept README quick start does about hidden-field validation (a branch-only rule in the field's own validate), and the review section drops the count of the rewrite's examples. skill_tree.yaml adds docs/assets/** to review.ignore for the README animations merged from main (#31). Task boundaries, skill paths and the package version are unchanged.",
+      "head": "bd9dfd24721ebb28b9bbb0cb7e06928bf5325328",
+      "outcome": "no-change",
+      "reason": "be13a4d replaces the property getAt.MISSING with a plain export MISSING in cube/core/registry.ts and its two readers, cube.ts and sort.ts: the same symbol and the same comparisons, so only the emitted declaration changes (no TS1332 under skipLibCheck: false). bd9dfd2 changes Pager.truncateChain (cube/core/pagination.ts): after refetch() / invalidate() from a later page of a cursor list the window is the page it returned to, so nextPage() works there. domain_map.yaml, skill_spec.md and skill_tree.yaml stay accurate: no task, source path, failure mode or open gap names the defect or the removed property, and no guidance changed.",
       "evidence": [
-        "git diff 115bacc -- skills/_artifacts README.md README.ru.md at 6f73604: the three planning files and four statements in each README about what a persisted snapshot holds.",
-        "cube/core/persist.ts withPages and cube/core/pagination.ts serialize and readDep at 6f73604. A temporary test (4 passed) found a context value, a form field left out by pick, the server filter's value and the server sort param in __pagination; with pagination.persist: false there was no __pagination and the rows stayed; with the list's key omitted nothing of the list was saved; after a reload the filter and the sort started at their defaults.",
-        "npm run typecheck:skills passed. npm run test:skills passed 58 with 17 expected failures. Both YAML files parse. No fresh-consumer run in this step: the skill guidance itself did not change after the runs recorded with the skill items."
+        "git diff 7e5984f bd9dfd2 -- cube",
+        "cube/core/pagination.test.ts (\"cursor mode: a refresh from a page past the first\"): both cases fail without the change and pass with it",
+        "On bd9dfd2: npm test (94 files, 1291 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). The packed package compiles in a separate project under strict with skipLibCheck: false. Fresh consumer session: not run, no guidance changed."
       ]
     },
     "skill:skills/palistor-ssr/SKILL.md": {
-      "fingerprint": "f6b360b0cc75fad2cf2b8f09ec0d80f287481e3019a5c2d37b5ac94cf4956c0a",
+      "fingerprint": "a0b6fbd8e3a7fd90f560956b6423370ac53587754cc70f52324b40d6395c782f",
       "snapshot": {
-        "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
+        "cube/core/cube.ts": "176f9c010a1c4f80edefc56127c8abe9201f958f0d5e6fc1fc1cfa5199db9ef7",
         "cube/core/flow.ts": "c4b4b0fa8aa0f75cb39f7917493886e2c55105ac23361b00a10f387f475bab1c",
         "cube/core/hub.ts": "186f0bb70456361d64ea47c6903a4c080b3fd0cd3c19c3fda0ef3b973bb009c2",
         "cube/core/listCube.ts": "613665819048fadd89494ea90d04f69e1d0b245668ab0806887ca912da76f3de",
         "cube/core/node.ts": "cabf473b90a634f0dbfabe0016fb0c9ce1eb33882493c6ff75eb3f93ac93426f",
-        "cube/core/pagination.ts": "996f766463eccc4ad73a095e37d843d851494d63f3b42d267aab437c1cc3514a",
+        "cube/core/pagination.ts": "db28bb769aef8dc498b7c8f7b7cf9ce7316f274fed3ed7acd4ffd3ce66ecd8c2",
         "cube/core/resolve.ts": "3fb87a92acb0ea23e0eb032f4dccc446b5a616ec5814000f6877e5db013908dd",
         "cube/core/restore.ts": "97cd7541c617d0aa7058d6204ef708260055d3626e39ba593f8a9735c4f3aafd",
         "cube/palistor.ts": "dfd8b394828573ad0f0a95a9ad1445cdd673d44dd0ff2cdb92b4791ff7acc069",
@@ -193,12 +196,13 @@
         "cube/types/options.ts": "caa089734640178b61abfe05e5f0a9a4546b5b852b2b39ff76e429100eb1c566",
         "skills/palistor-ssr/SKILL.md": "e2dccf597342e466bc10e2bef9c13bb75067c14e0d71196008b5a047d78bb799"
       },
-      "head": "5c2afba9dbd710a738550740f2e710bbef6e002d",
+      "head": "bd9dfd24721ebb28b9bbb0cb7e06928bf5325328",
       "outcome": "no-change",
-      "reason": "Release-only change for 0.2.0: metadata.library_version. The guidance was reviewed against these sources in the review recorded with 5c2afba; since then the library changed in one comment of cube/core/index.ts.",
+      "reason": "be13a4d replaces the property getAt.MISSING with a plain export MISSING in cube/core/registry.ts and its two readers, cube.ts and sort.ts: the same symbol and the same comparisons, so only the emitted declaration changes (no TS1332 under skipLibCheck: false). bd9dfd2 changes Pager.truncateChain (cube/core/pagination.ts): after refetch() / invalidate() from a later page of a cursor list the window is the page it returned to, so nextPage() works there. The skill's pagination statements cover the first page from initialData and the start after the commit; neither path calls truncateChain.",
       "evidence": [
-        "git diff 5c2afba -- cube skills",
-        "On 0.2.0: npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed), npm pack --dry-run (193 files, skills/palistor*/** only). Fresh consumer session: not run, no guidance changed."
+        "git diff 7e5984f bd9dfd2 -- cube",
+        "cube/core/pagination.test.ts (\"cursor mode: a refresh from a page past the first\"): both cases fail without the change and pass with it",
+        "On bd9dfd2: npm test (94 files, 1291 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed). The packed package compiles in a separate project under strict with skipLibCheck: false. Fresh consumer session: not run, no guidance changed."
       ]
     },
     "source:cube/core/index.ts": {
