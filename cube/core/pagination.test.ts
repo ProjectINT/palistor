@@ -357,3 +357,27 @@ describe("a window page that is not cached yet is not an invariant violation", (
     } finally { warn.mockRestore(); }
   });
 });
+
+describe("cursor mode: a refresh from a page past the first", () => {
+  it.each(["refetch", "invalidate"] as const)("%s() goes to the first page, and nextPage() works from there", async (op) => {
+    const resolver = vi.fn(async (_v: any, _s: unknown, ctx: any) => {
+      const from = Number(ctx.page.cursor ?? 0);
+      const next = from + 10;
+      return { items: ALL.slice(from, next), nextCursor: next < ALL.length ? String(next) : null };
+    });
+    const store = new Palistor({
+      config: { users: defineList({ template, resolve: { resolver, pagination: { mode: "cursor", pageSize: 10 } } }) as any },
+    });
+    const users = (store.proxy as any).users;
+    void users.items;
+    await flush();
+    for (let i = 0; i < 2; i++) { users.nextPage(); await flush(); }
+    expect(users.page).toBe(3);
+    users[op]();
+    await flush();
+    expect([users.page, users.hasNextPage]).toEqual([1, true]);
+    users.nextPage();
+    await flush();
+    expect([users.page, users.items[0].id]).toEqual([2, "u11"]);
+  });
+});

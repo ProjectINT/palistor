@@ -724,7 +724,11 @@ export class Pager {
     }
     for (const x of [...fam.cursors.keys()]) if (x > o + 1) fam.cursors.delete(x);
     this.loadedOrdinals = this.loadedOrdinals.filter((x) => x <= o);
-    if (this.currentPage > o) this.currentPage = o;
+    if (this.currentPage > o) {
+      this.currentPage = o;
+      // The window of cursor mode is the current page alone: nextOrdinal() counts from it.
+      if (this.mode === "cursor") this.loadedOrdinals = [o];
+    }
     this.generation++;
     const survivor = fam.pages.get(o);
     if (survivor?.tombstone) {
