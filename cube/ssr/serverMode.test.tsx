@@ -1,6 +1,6 @@
 // @vitest-environment node
 /**
- * Server mode (experiments/SsrPlan.md, Stage 1), Cube only. Without `window`
+ * Server mode (experiments/SsrPlan.md, Stage 1). Without `window`
  * a store starts nothing by itself: no resolver (lazy, eager, a flow step's),
  * no page fetch, no flow entry. Whatever would have started reads
  * `loading: true`, so the HTML shows the skeleton the client's first render

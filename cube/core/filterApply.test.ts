@@ -1,5 +1,5 @@
 /**
- * The filter's apply mode (SortPlan.md decision 14, Stage 3), Cube only:
+ * The filter's apply mode (SortPlan.md decision 14, Stage 3):
  * `$apply: "manual"` on the block, `apply` on a field. A manual field's value
  * is a draft; the list (projection, ctx.filter, the server key, isActive,
  * activeCount) follows its applied value, which only `filter.apply()` moves.
@@ -7,7 +7,10 @@
  */
 import { describe, it, expect, vi } from "vitest";
 import { Palistor } from "../palistor";
-import { defineList } from "../defineList";
+import { defineList as typedDefineList } from "../defineList";
+
+/** The core is tested on untyped configs (nested lists do not fit TemplateConfig). */
+const defineList = typedDefineList as (config: any) => any;
 
 const flush = () => new Promise<void>((r) => setTimeout(r, 0));
 const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));

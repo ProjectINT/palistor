@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { renderHook, act } from "@testing-library/react";
 import { render, screen } from "@testing-library/react";
-import { Palistor } from "@impl";
-import { useForm } from "@impl";
+import { Palistor } from "../../index";
+import { useForm } from "../../index";
 
 // ─── Test config ─────────────────────────────────────────────────────────────
 

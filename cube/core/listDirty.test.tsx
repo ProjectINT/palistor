@@ -1,14 +1,16 @@
 /**
- * `dirty` of a list whose rows own lists (cube project only). store stops at
- * the nested list and the row that owns it; here an edit inside a nested list
- * also makes the list of that row and the form dirty. The part both
- * implementations can be asked about is in cube/contract/sliceC/entityListDirty.
+ * `dirty` of a list whose rows own lists: an edit inside a nested list also
+ * makes the list of that row and the form dirty (store stopped at the row).
+ * The basics are in cube/contract/sliceC/entityListDirty.
  */
 import { describe, it, expect, vi } from "vitest";
 import { act, render, renderHook } from "@testing-library/react";
 import { Palistor } from "../palistor";
-import { defineList } from "../defineList";
+import { defineList as typedDefineList } from "../defineList";
 import { useForm } from "../react/useForm";
+
+/** The core is tested on untyped configs (nested lists do not fit TemplateConfig). */
+const defineList = typedDefineList as (config: any) => any;
 
 const flush = () => new Promise<void>((r) => setTimeout(r, 0));
 

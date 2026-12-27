@@ -1,2 +1,2 @@
-/** `palistor/react/useTranslator` on the Cube core. */
+/** `palistor/react/useTranslator` */
 export { useTranslator } from "../../index";

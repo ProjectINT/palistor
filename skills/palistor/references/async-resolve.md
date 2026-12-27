@@ -132,7 +132,7 @@ export const resolve: Resolve<{ name: string }> = {
 ```
 
 Add `onError: (error: unknown, { notify }: ResolveErrorContext) => notify("…")`. Source:
-`store/resolvePipeline/types.ts`.
+`cube/types/resolve.ts`.
 
 ### HIGH — Loading in `useEffect` and writing with `setValues`
 

@@ -10,16 +10,7 @@
  * 5 - Full end-to-end scenario.
  */
 import { describe, it, expect, vi } from "vitest";
-import { Palistor, defineList } from "@impl";
-import { CONFIG_NODE, LIST_STATE } from "../../../store/constants";
-import { LOADING_ON_FIRST_READ } from "../impl";
-
-/**
- * Contract shim: store keys subscriptions and versions by its internal objects
- * (the ListState of a list, the entity leaf node of a field), cube by the
- * public node itself. Both implementations answer the same key through this.
- */
-const trackKey = (node: any): object => node[LIST_STATE] ?? node[CONFIG_NODE] ?? node;
+import { Palistor, defineList } from "../../index";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -101,10 +92,9 @@ describe("List resolver", () => {
 
     const listProxy = (store.proxy as any).users;
 
-    // Before access: resolve is idle. store: loading === (resolveStatus === "pending"), so false.
-    // Cube: reading `loading` makes the run due, and a due run reads as loading.
+    // Before access: resolve is idle. Reading `loading` makes the run due, and a due run reads as loading.
     expect(listProxy.resolveStatus).toBe("idle");
-    expect(listProxy.loading).toBe(LOADING_ON_FIRST_READ);
+    expect(listProxy.loading).toBe(true);
 
     // Accessing items → lazy resolve (deferred queueMicrotask) → the resolver hangs on the gate.
     void listProxy.items;
@@ -160,9 +150,9 @@ describe("List resolver", () => {
     // The per-entity list proxy of owner u1.
     const listProxy = (store.proxy as any).users.items[0].contacts;
 
-    // Before access: no run yet → idle. loading: false on store, true on Cube (the read makes the run due).
+    // Before access: no run yet → idle. loading is true: the read makes the run due.
     expect(listProxy.resolveStatus).toBe("idle");
-    expect(listProxy.loading).toBe(LOADING_ON_FIRST_READ);
+    expect(listProxy.loading).toBe(true);
 
     // Accessing items → lazy resolve (deferred) → the resolver hangs on the gate.
     void listProxy.items;
@@ -476,13 +466,13 @@ describe("List tracking — versions", () => {
     const listProxy = (store.proxy as any).users;
 
     // Tracking is keyed by the list node: its version grows on mutations.
-    const vBefore = store.getNodeVersion(trackKey(listProxy));
+    const vBefore = store.getNodeVersion(listProxy);
     listProxy.add("u1");
-    const vAfterAdd = store.getNodeVersion(trackKey(listProxy));
+    const vAfterAdd = store.getNodeVersion(listProxy);
     expect(vAfterAdd).toBeGreaterThan(vBefore);
 
     listProxy.remove("u1");
-    const vAfterRemove = store.getNodeVersion(trackKey(listProxy));
+    const vAfterRemove = store.getNodeVersion(listProxy);
     expect(vAfterRemove).toBeGreaterThan(vAfterAdd);
   });
 
@@ -513,7 +503,7 @@ describe("List tracking — versions", () => {
     (store.proxy as any).users.add("u1");
 
     // The entity's name leaf, as the list shows it
-    const nameLeaf = trackKey((store.proxy as any).users.items[0].name);
+    const nameLeaf = (store.proxy as any).users.items[0].name;
 
     const leafBefore = store.getNodeVersion(nameLeaf);
     store.set({ id: "u1", name: "Alice Updated" });
@@ -531,7 +521,7 @@ describe("List tracking — versions", () => {
     (store.proxy as any).admins.add("u1");
 
     // The entity's name leaf through another list showing the same row
-    const nameLeaf = trackKey((store.proxy as any).admins.items[0].name);
+    const nameLeaf = (store.proxy as any).admins.items[0].name;
 
     // Ensure leaf is registered in nodeVersions
     void store.getNodeVersion(nameLeaf);

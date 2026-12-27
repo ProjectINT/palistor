@@ -10,9 +10,6 @@ import { test, expect, type Page } from "./fixtures";
 //
 // Evidence for the lifecycle: cube/ssr/initialDataFlow.test.ts,
 // cube/ssr/serverMode.test.tsx, cube/contract/sliceI/flowNavigation.test.ts.
-//
-// The route exists on the Cube implementation only (page.cube.tsx).
-test.skip(process.env.PALISTOR_IMPL === "store", "/ssr is built on the Cube implementation only");
 
 const PROFILE = { name: "Ada Lovelace", email: "ada@compilers-lab.dev" };
 

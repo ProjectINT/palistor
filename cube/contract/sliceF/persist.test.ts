@@ -1,12 +1,11 @@
 /**
  * Persist manager: enable / disable, debounced autosave, hydration, flush,
  * clear, pick / omit, async drivers, custom serializers, key switch, clear on
- * a successful submit. Ported from store/persist/persist.test.ts (Phase 2.4):
- * import from @impl, nothing else changed.
+ * a successful submit.
  */
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { Palistor } from "@impl";
-import type { PersistDriver } from "@impl";
+import { Palistor } from "../../index";
+import type { PersistDriver } from "../../index";
 
 // ─── In-memory driver for tests ──────────────────────────────────────────────
 

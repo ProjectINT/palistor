@@ -9,7 +9,7 @@
  * `getValues()` disagreed with `length` / `itemIds` / `dirty`.
  */
 import { describe, it, expect } from "vitest";
-import { Palistor, defineList } from "@impl";
+import { Palistor, defineList } from "../../index";
 
 const tpl = { id: { value: "" }, name: { value: "" } };
 

@@ -11,9 +11,6 @@ import invoiceTable from "../src/app/lists/customers/invoices.json";
 //   - `lists-invoices-account-requests` (in each card) counts that account's
 //     calls of the fake endpoint, `lists-invoices-requests` (the footer) all of them.
 // The expected rows are computed from the same JSON the fake backend answers from.
-//
-// The route exists on the Cube implementation only (page.cube.tsx).
-test.skip(process.env.PALISTOR_IMPL === "store", "/lists is built on the Cube implementation only");
 
 const PAGE_SIZE = 4;
 

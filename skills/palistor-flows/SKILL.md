@@ -16,12 +16,15 @@ metadata:
     validate each step, finalize the whole flow and type flow and step props.'
   type: sub-skill
   library: palistor
-  library_version: '0.1.1-cube.3'
+  library_version: '0.2.0'
 sources:
   - 'ProjectINT/palistor:cube/defineFlow.ts'
   - 'ProjectINT/palistor:cube/core/flow.ts'
+  - 'ProjectINT/palistor:cube/core/cube.ts'
+  - 'ProjectINT/palistor:cube/core/resolve.ts'
+  - 'ProjectINT/palistor:cube/core/persist.ts'
   - 'ProjectINT/palistor:cube/react/usePalistor.ts'
-  - 'ProjectINT/palistor:store/flow/defineFlow.ts'
+  - 'ProjectINT/palistor:cube/types/flow.ts'
 requires:
   - palistor
 ---
@@ -281,13 +284,13 @@ A step config accepts `onEnter(flowValues, store)` and `onReady(flowValues, stor
 - The first step is entered when the store is created (for a module-level store, at module load) — in the browser. Where `window` is not defined (a server render, a Node script or test) no step is entered: `onEnter` and `onReady` are not called and no step `resolve` runs until `store.start()`, and the active step's `resolve` reads `loading: true` meanwhile. A test that expects `onEnter` in a `node` environment calls `store.start()` or creates the store with `new Palistor({ config, server: false })`.
 - In a store made with `usePalistor` the first step is entered after the component's first commit, not during the render: the hook holds the store until then, so a render React throws away never runs `onEnter`. Do not expect `onEnter` to have run inside the first render. Source: `cube/ssr/usePalistor.test.tsx` ("the render starts nothing and reads what a server render reads; the effect starts everything once", "usePalistor: a render React throws away starts nothing", "new Palistor() outside the hook is not held: in the browser its constructor starts it").
 - For a wizard that is rendered on the server (Next.js App Router), or a step whose data a Server Component already fetched, read `palistor-ssr`.
-- Re-entering a step runs `onEnter` again. The resolve result is cached, so the resolver and `onReady` do not run again until the flow is reset.
+- Re-entering a step always runs `onEnter`. Without a resolver, `onReady` fires on every entry. A cached result skips `onReady` on return. A step with `initialData` gets `onReady` on its first entry. If missing `contextDeps` prevent a request, `onReady` can fire before data arrives. Check the data itself before using it. See `cube/core/flow.ts` (`enterCurrent`) and `cube/ssr/initialDataFlow.test.ts`.
 - Both callbacks are fire-and-forget: a throw or a rejection is swallowed and never blocks navigation.
 - `flow.loading` is true while any step's resolve is pending or about to start. Reading a step's `loading`, `status` or `isInvalid` never starts its resolve: the flow starts it on entry. For the `resolve` options themselves use the `palistor` skill.
 
 ### Keep the step across reloads
 
-`usePersist(store, { key })` (see the `palistor` skill) saves each flow's navigation together with the values and restores it on hydration: the user lands on the saved step, statuses are re-derived, and that step's entry lifecycle runs. Step keys that no longer exist in the config are dropped. Navigation is saved even when `pick` or `omit` excludes the flow's values, so keep the flow's key persisted (Common Mistakes).
+`usePersist(store, { key, driver })` (see the `palistor` skill) restores the saved navigation and derives step statuses. If the active step changes, the flow enters the restored step. Unknown keys are dropped. Navigation is saved even when `pick` or `omit` excludes the flow's values, so keep the flow's key persisted (Common Mistakes). A successful step submit clears the whole draft until the next change. See `cube/core/cube.ts` (`submit`) and `cube/core/persist.ts` (`clear`).
 
 ## Common Mistakes
 
@@ -314,7 +317,7 @@ const store = new Palistor({
 store.proxy.wizard.steps.account.fullName.value = "Ada";
 ```
 
-Correct: `fullName: { value: "" as string }` (also `0 as number`, `false as boolean`), or declare the step config as a constant before passing it to `defineStep`. Source: `store/flow/defineFlow.ts` (`defineStep<const K, const C>`).
+Correct: `fullName: { value: "" as string }` (also `0 as number`, `false as boolean`), or declare the step config as a constant before passing it to `defineStep`. Source: `cube/defineFlow.ts` (`defineStep<const K, const C>`).
 
 ### HIGH — A field-level condition that reads another step
 
@@ -359,7 +362,7 @@ Wrong: `onSubmit: async (values) => api.save(values)` in a branching flow. A ste
 
 ### MEDIUM — Typing a step prop as `FlowStepProxy<StepValues>`
 
-`FlowStepProxy<C>` takes the step's config type. With a values interface every field becomes `never` and the real step is not assignable to the prop. Use `FlowStepProxy<typeof stepConfig>` or `PalistorProxy<{ fullName: string }>`; for the whole flow use `ConfigProxy<typeof config>["flowKey"]`. Source: `store/store/types.ts` (`FlowStepProxy`).
+`FlowStepProxy<C>` takes the step's config type. With a values interface every field becomes `never` and the real step is not assignable to the prop. Use `FlowStepProxy<typeof stepConfig>` or `PalistorProxy<{ fullName: string }>`; for the whole flow use `ConfigProxy<typeof config>["flowKey"]`. Source: `cube/types/store.ts` (`FlowStepProxy`).
 
 ### MEDIUM — Steps that throw when the module loads
 
@@ -386,7 +389,7 @@ export function Wizard() {
 }
 ```
 
-Correct: `const flow = useForm(store).wizard;`. `store.proxy.wizard.nextStep()` is fine in event handlers and outside React. Source: `react/useForm.ts` (`ForbidRawStoreProxy`), `cube/contract/sliceI/flowSurface.test.tsx`.
+Correct: `const flow = useForm(store).wizard;`. `store.proxy.wizard.nextStep()` is fine in event handlers and outside React. Source: `cube/types/react.ts` (`ForbidRawStoreProxy`), `cube/contract/sliceI/flowSurface.test.tsx`.
 
 ### MEDIUM — Looking for navigation methods on the step
 
@@ -402,7 +405,7 @@ Navigation is never a value: `currentStepKey`, history and statuses are absent f
 
 ### MEDIUM — Persisting with a `pick` or `omit` that drops the flow
 
-Navigation is stored apart from the values and ignores `pick` / `omit`. `usePersist(store, { key, pick: ["profile"] })` therefore restores the user to step 3 with steps 1–2 empty. Include the flow's key in `pick` (or leave it out of `omit`). Source: `cube/contract/sliceI/flowSurface.test.tsx` ("navigation alone autosaves under __flows[path], outside pick").
+Navigation is stored apart from the values and ignores `pick` / `omit`. With `usePersist(store, { key, driver, pick: ["profile"] })`, a saved third step can reopen with steps 1–2 empty. Include the flow's key in `pick` (or leave it out of `omit`). Source: `cube/contract/sliceI/flowSurface.test.tsx` ("navigation alone autosaves under __flows[path], outside pick").
 
 ## Completion
 

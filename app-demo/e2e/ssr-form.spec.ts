@@ -8,9 +8,6 @@ import { test, expect, type Page } from "./fixtures";
 //   3. errors  — a failed run: onError → ctx.notify → the provider's notifier;
 //   4. draft   — a second store with usePersist: a localStorage draft over the server's data.
 // The counters under the blocks count the fake endpoints' calls (and onError calls).
-//
-// The route exists on the Cube implementation only (page.cube.tsx).
-test.skip(process.env.PALISTOR_IMPL === "store", "/ssr is built on the Cube implementation only");
 
 const ROUTE = "./ssr/form/";
 

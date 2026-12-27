@@ -2,13 +2,12 @@
  * useTranslator: the translator registered from a layout reaches every
  * function-valued label / placeholder / description, group labels, list
  * item templates and validate messages; switching it re-renders the readers;
- * unmounting it reverts to keys. New in the contract (Phase 2.2): store
- * covered setTranslator only at the store level (sliceA/store.test.ts).
+ * unmounting it reverts to keys. The store level is in sliceA/store.test.ts.
  */
 import { describe, it, expect } from "vitest";
 import { StrictMode, type ReactNode } from "react";
 import { act, render, renderHook, screen } from "@testing-library/react";
-import { Palistor, useForm, useTranslator, defineList } from "@impl";
+import { Palistor, useForm, useTranslator, defineList } from "../../index";
 
 type T = (key: string, params?: Record<string, unknown>) => string;
 

@@ -3,8 +3,7 @@
 import { useContext, useEffect, useRef } from "react";
 import type { NotifyFn, Translate } from "../core";
 import { Palistor as CubePalistor, type PalistorOptions as CubeOptions } from "../palistor";
-import type { Palistor, PalistorOptions } from "../types";
-import type { FieldMapping } from "../../store/store/types";
+import type { FieldMapping, Palistor, PalistorOptions } from "../types";
 import { ProvidedContext, type Provided } from "./provider";
 
 interface Made {

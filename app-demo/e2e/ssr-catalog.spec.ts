@@ -8,9 +8,6 @@ import { test, expect, type Locator, type Page } from "./fixtures";
 //   (4) teams      — rows with a nested `members` list, all from the server,
 //                    in a store of their own (add / remove / reset).
 // Blocks 1–3 show how many times their resolver's fake endpoint was called.
-//
-// The route exists on the Cube implementation only (page.cube.tsx).
-test.skip(process.env.PALISTOR_IMPL === "store", "/ssr is built on the Cube implementation only");
 
 const PAPERS = [
   "On Computable Numbers, with an Application to the Entscheidungsproblem",

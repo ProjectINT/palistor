@@ -1,14 +1,9 @@
-import { CONFIG_PROPS, FLOW_STEPS_PROP, type CubeConfig } from "./core";
-
-/** Result of defineStep: a group config and its key in the flow (store's FlowStep). */
-export interface FlowStep {
-  readonly key: string;
-  readonly config: CubeConfig;
-}
+import { CONFIG_PROPS, FLOW_STEPS_PROP } from "./core";
+import type { AnyFlowStep, DefineFlowOptions, FlowNode, FlowStep } from "./types";
 
 /**
  * Names a step cannot take: service keys, the group's spread keys and the
- * flow's (store's RESERVED_STEP_KEYS). The flow node answers them itself, and
+ * flow's. The flow node answers them itself, and
  * `current` / `length` belong to flow.steps.
  */
 const RESERVED_STEP_KEYS = new Set<string>([
@@ -21,8 +16,23 @@ const RESERVED_STEP_KEYS = new Set<string>([
 /** `status` is the step's computed navigation status: a config field cannot take it. */
 const RESERVED_STEP_CONFIG_KEYS = ["status"];
 
-/** A group config as a flow step; `onEnter` / `onReady` are its entry lifecycle. Same checks and messages as store. */
-export function defineStep(key: string, config: CubeConfig): FlowStep {
+/**
+ * Wrap a group config into a flow step.
+ *
+ * A step config is a regular Palistor group node (fields, isVisible,
+ * validate, resolve, onSubmit, …) plus the flow lifecycle callbacks
+ * `onEnter` / `onReady`.
+ *
+ * @example
+ * defineStep("welcome", {
+ *   name: { value: "", isRequired: true },
+ *   onSubmit: async (values, store, { nextStep }) => { nextStep(); },
+ * })
+ */
+export function defineStep<const K extends string, const C extends Record<string, any>>(
+  key: K,
+  config: C & { status?: never },
+): FlowStep<K, C> {
   if (typeof key !== "string" || key.length === 0) {
     throw new Error("[palistor] defineStep: key must be a non-empty string.");
   }
@@ -39,29 +49,37 @@ export function defineStep(key: string, config: CubeConfig): FlowStep {
       );
     }
   }
-  return { key, config };
-}
-
-interface DefineFlowOptions {
-  steps: readonly FlowStep[];
-  onSubmit?: CubeConfig["onSubmit"];
-  beforeSubmit?: CubeConfig["beforeSubmit"];
-  afterSubmit?: CubeConfig["afterSubmit"];
+  return { key, config: config as C };
 }
 
 /**
- * A flow node: a plain group whose children are the steps under their keys,
- * plus the `__flowSteps` marker with their order (a service key, never a
- * child or a value). The store makes it a FlowCube (cube/core/flow.ts).
+ * Build a flow node from an ordered array of steps.
+ *
+ * The returned node is a regular group in the config tree (steps become child
+ * groups under their keys) plus the `__flowSteps` marker with their order (a
+ * service key, never a child or a value). It takes part in values / persist /
+ * dirty like any group; the marker makes it a FlowCube with navigation, step
+ * statuses and history (cube/core/flow.ts).
+ *
+ * @example
+ * const onboarding = defineFlow({
+ *   steps: [
+ *     defineStep("welcome", { name: { value: "", isRequired: true } }),
+ *     defineStep("summary", {}),
+ *   ],
+ *   onSubmit: async (allValues, store) => api.completeOnboarding(allValues),
+ * });
  */
-export function defineFlow(options: DefineFlowOptions): CubeConfig {
+export function defineFlow<const S extends readonly AnyFlowStep[]>(
+  options: DefineFlowOptions<S>,
+): FlowNode<S> {
   const { steps, onSubmit, beforeSubmit, afterSubmit } = options;
   if (!Array.isArray(steps) || steps.length === 0) {
     throw new Error("[palistor] defineFlow: `steps` must be a non-empty array of defineStep(...) results.");
   }
-  const node: CubeConfig = {};
+  const node: Record<string, unknown> = {};
   const keys: string[] = [];
-  for (const step of steps) {
+  for (const step of steps as readonly AnyFlowStep[]) {
     if (!step || typeof step !== "object" || typeof step.key !== "string" || !step.config) {
       throw new Error("[palistor] defineFlow: each entry of `steps` must be created via defineStep(key, config).");
     }
@@ -76,5 +94,5 @@ export function defineFlow(options: DefineFlowOptions): CubeConfig {
   if (beforeSubmit) node.beforeSubmit = beforeSubmit;
   if (afterSubmit) node.afterSubmit = afterSubmit;
   node[FLOW_STEPS_PROP] = keys;
-  return node;
+  return node as unknown as FlowNode<S>;
 }

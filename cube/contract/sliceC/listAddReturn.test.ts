@@ -3,7 +3,7 @@
  * matching the `ListProxyNode.add(values): TItem` type. `list.add(id)` returns void.
  */
 import { describe, it, expect } from "vitest";
-import { Palistor } from "@impl";
+import { Palistor } from "../../index";
 
 function makeStore() {
   return new Palistor({

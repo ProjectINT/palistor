@@ -1,7 +1,4 @@
 /**
- * Contract (slice I, Phase 2.7): store/flow/flowNavigation.test.ts verbatim,
- * imports from "@impl".
- *
  * Tests for the defineFlow navigation model.
  *
  * Covers:
@@ -16,7 +13,7 @@
  *  8. reset: navigation + values + resolve + repeated lifecycle
  */
 import { describe, it, expect, vi } from "vitest";
-import { Palistor, defineFlow, defineStep } from "@impl";
+import { Palistor, defineFlow, defineStep } from "../../index";
 
 function flushPromises() {
   return new Promise<void>((r) => setTimeout(r, 0));

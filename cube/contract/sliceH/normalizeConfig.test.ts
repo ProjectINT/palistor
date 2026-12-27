@@ -1,22 +1,10 @@
 /**
- * Config normalization under fieldMapping (Phase 2.6). Ported from
- * store/normalizeConfig.test.ts, which called store's internal
- * `normalizeConfig(config, externalToInternal, fieldMapping)`. Here the same
- * cases go through the public constructor: `normalized()` builds a store and
- * reads `store.rootConfig`, the config the store was built from (both
- * implementations keep the normalized tree there). Store marks every config
- * node it registers with `__kind` (its node-kind marker, invisible to user
- * code), so exact comparisons go through `plain()`, which drops it. The cases
- * and expectations are otherwise unchanged.
+ * Config normalization under fieldMapping, through the public constructor:
+ * `normalized()` builds a store and reads `store.rootConfig`, the config the
+ * store was built from, in internal names.
  */
 import { describe, it, expect } from "vitest";
-import { Palistor, defineFieldMapping, defineList, type FieldMapping } from "@impl";
-
-/** A config node without store's `__kind` marker. */
-function plain(node: object): Record<string, unknown> {
-  const { __kind: _kind, ...rest } = node as Record<string, unknown>;
-  return rest;
-}
+import { Palistor, defineFieldMapping, defineList, type FieldMapping } from "../../index";
 
 /** The tree the store was built from, after normalization. */
 function normalized(config: object, fieldMapping: FieldMapping): any {
@@ -43,7 +31,7 @@ describe("normalizeConfig", () => {
       email: { value: "", label: "Email", required: true, disabled: false, helpText: "hi" },
     };
     const result = normalized(config, fwd);
-    expect(plain(result.email)).toEqual({
+    expect(result.email).toEqual({
       value: "",
       label: "Email",
       isRequired: true,
@@ -69,8 +57,8 @@ describe("normalizeConfig", () => {
       },
     };
     const result = normalized(config, fwd);
-    expect(plain(result.passport.number)).toEqual({ value: "", isRequired: true });
-    expect(plain(result.passport.issue)).toEqual({ value: "", isDisabled: true });
+    expect(result.passport.number).toEqual({ value: "", isRequired: true });
+    expect(result.passport.issue).toEqual({ value: "", isDisabled: true });
   });
 
   it("normalizes a list node's template (defineList and the array form)", () => {
@@ -84,10 +72,10 @@ describe("normalizeConfig", () => {
     const config = { users: typed, products: [{ title: { value: "", disabled: true } }] };
     const result = normalized(config, fwd);
     // defineList: [template, {resolve}]
-    expect(plain(result.users[0].name)).toEqual({ value: "", isRequired: true });
+    expect(result.users[0].name).toEqual({ value: "", isRequired: true });
     expect(result.users[1]).toHaveProperty("resolve");
     // the array form
-    expect(plain(result.products[0].title)).toEqual({ value: "", isDisabled: true });
+    expect(result.products[0].title).toEqual({ value: "", isDisabled: true });
   });
 
   it("service keys (validate/componentProps/resolve) are not recursed into or touched", () => {
@@ -110,7 +98,7 @@ describe("normalizeConfig", () => {
     const vfwd = defineFieldMapping({ value: "val" });
     const config = { email: { val: "x", label: "Email" } };
     const result = normalized(config, vfwd);
-    expect(plain(result.email)).toEqual({ value: "x", label: "Email" });
+    expect(result.email).toEqual({ value: "x", label: "Email" });
     expect("value" in result.email).toBe(true);
   });
 
@@ -132,6 +120,6 @@ describe("normalizeConfig", () => {
     // isRequired/description are NOT remapped here (the map covers only dirty/
     // loading) → internal names stay valid, no error.
     const result = normalized(config, dfwd);
-    expect(plain(result.email)).toEqual({ value: "", isRequired: true, description: "d" });
+    expect(result.email).toEqual({ value: "", isRequired: true, description: "d" });
   });
 });

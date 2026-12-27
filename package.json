@@ -1,10 +1,13 @@
 {
   "name": "palistor",
-  "version": "0.1.1-cube.3",
+  "version": "0.2.0",
   "description": "Declarative MVVM-style state framework for React — forms, lists & wizards, batteries included",
   "main": "dist/index.js",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",
+  "bin": {
+    "palistor": "bin/palistor.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -48,6 +51,7 @@
     }
   },
   "files": [
+    "bin",
     "dist",
     "skills/palistor",
     "skills/palistor-lists",
@@ -56,11 +60,12 @@
     "skills/palistor-ssr"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
-    "test": "vitest run --project store",
-    "test:cube": "vitest run --project cube",
-    "typecheck:cube": "tsc -p cube/tsconfig.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "test": "vitest run --project cube",
+    "typecheck": "tsc -p cube/tsconfig.json",
     "test:skills": "vitest run --project skills",
+    "test:cli": "vitest run --project cli",
     "typecheck:skills": "tsc -p tests/skills/tsconfig.json",
     "bench": "vitest bench --run",
     "prepublishOnly": "npm run build",

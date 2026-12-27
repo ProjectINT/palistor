@@ -1,7 +1,6 @@
 /**
- * Filter surface beyond store/filtering.test.ts. New in the contract (Phase
- * 2.3); every case follows from store's design (FilteringPlan.md) and is green
- * on store:
+ * Filter surface beyond filtering.test.ts; every case follows from the design
+ * (FilteringPlan.md):
  *
  *  - filter fields are ordinary leaves: formatter, setter (patches siblings in
  *    the block), computed flags over the filter's own values, own onChange;
@@ -16,7 +15,7 @@
  */
 import { describe, it, expect, vi } from "vitest";
 import { act, render, screen } from "@testing-library/react";
-import { Palistor, defineList, useForm } from "@impl";
+import { Palistor, defineList, useForm } from "../../index";
 
 const flushPromises = () => new Promise<void>((r) => setTimeout(r, 0));
 const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));

@@ -69,7 +69,7 @@ How it runs:
 - `items`, `map`, `length` and iteration follow the sort; `map`'s `index` is the position on screen. `getById`, `getValues()`, `dirty`, `store.getValues()` and the submit payload keep the list's own order. With a client filter, the filter narrows the sorted rows and keeps their order.
 - A client sort calls no resolver: a sort change requests nothing, and the resolver's `ctx.sort.by` is empty.
 - Re-rendering: a header that calls `useForm(sort)` re-renders when the sort state changes. When the order changes, the list component re-renders, and with it the headers and every row component, unless the row is wrapped in `React.memo` (the row node is the same object from render to render, so `memo` keeps unchanged rows out). A value edit re-renders that row only. A sort change that leaves the order as it was re-renders the headers alone.
-- The sort is outside the form: not in `getValues()`, the submit payload or a persisted draft, and `store.reset()` keeps it. `sort.reset()` returns to `$default`, `sort.clear()` to no sort.
+- The sort stays outside `getValues()` and the submit payload. `store.reset()` keeps it. `sort.reset()` returns to `$default` and `sort.clear()` removes sorting.
 
 Source: `cube/core/sort.test.ts` ("toggle", "a projection over the membership", "the resolver", "outside the form"), `cube/react/sort.react.test.tsx` ("a sortable table: who re-renders", with a `memo` row), `cube/core/listCube.ts` (`visibleIds`).
 
@@ -122,7 +122,7 @@ export const customerSort: SortBlock<Customer> = {
 - A dotted key such as `"address.city"` names a leaf in a template group. A typed `defineList<TEntity>` template cannot declare a group (TS2353), so there an object field is one leaf holding the object (`address: { value: { city: "" } }`), and a client value sort `"address.city": true` throws when the store is created: it is not a template leaf. Sort such a field with `{ by }`, as `customerSort` does.
 - Calling `toggle`, `set` or `onSortChange` with a key that does not sort throws `unknown sort key`; `dirOf` returns `null` for it.
 
-These throw when the store is created: an unknown `$` option, `$default` by a key that does not sort, a value sort (`true`) by a key that is not a template leaf (client class), `by` together with `compare`, an unknown field option, a field value other than `true` or an object, an invalid `$locale`, and an option of the other class (`by`, `compare` or `$locale` on a server list, `param` on a client list, `$server: true` without a resolver, `$server: false` on a paginated list). Source: `cube/core/sort.ts` (`parse`), `cube/core/sort.test.ts` ("config that can never apply throws when the store is created"), `cube/core/sortServer.test.ts` ("a server sort's block"), `store/store/types.ts` (`SortBlock`, `SortKey`).
+These throw when the store is created: an unknown `$` option, `$default` by a key that does not sort, a value sort (`true`) by a key that is not a template leaf (client class), `by` together with `compare`, an unknown field option, a field value other than `true` or an object, an invalid `$locale`, and an option of the other class (`by`, `compare` or `$locale` on a server list, `param` on a client list, `$server: true` without a resolver, `$server: false` on a paginated list). Source: `cube/core/sort.ts` (`parse`), `cube/core/sort.test.ts` ("config that can never apply throws when the store is created"), `cube/core/sortServer.test.ts` ("a server sort's block"), `cube/types/store.ts` (`SortBlock`, `SortKey`).
 
 ## How values compare
 
@@ -275,7 +275,7 @@ export const orders = defineList<Order>({
 - Without a server sort (nothing sorted), `ctx.queryKey` and `ctx.page.queryKey` are what a list without a sort block gets.
 - With a server filter: a sort change while a filter field's `debounce` is running carries the pending value in the same request, and the debounce then sends nothing (`filter.isPending` stays `true` until it runs out). There is no public way to group a filter change and a sort change: `filter.set(…)` or `filter.apply()` followed by `sort.toggle(…)` in one handler is two requests (on a paginated list the second replaces the first; a plain list runs once more after the first run lands).
 - `initialData` answers the sort the store starts with: the rows must already be in the `$default` order. There is no request after construction, and the first sort change is one request. See the `palistor-ssr` skill.
-- The sort state is never persisted. A window saved by `usePersist` under another sort is not restored for a store that starts at `$default`: it fetches.
+- A [saved page window](pagination.md#persist-suspense-nested-lists) can include the `$sort` key for query matching. It does not restore the control. A store starting at `$default` fetches if the saved query had another sort.
 - A custom `pagination.queryKey` replaces the whole automatic key, the sort included: a sort change then sends no request, and the rows keep their old order under the new header. Do not combine a server sort with `queryKey`.
 
 Source: `cube/core/sort.ts` (header, `serverKey`, `request`, `launch`, `markIssued`, `check`), `cube/core/pagination.ts` (`SORT_DEP`, `commitKeys`, `invalidate`, `keyFromPairs`, `retrigger`), `cube/core/resolve.ts` (`invalidate`), `cube/core/listCube.ts` (`resolveContext`), `cube/core/restore.ts`, `cube/core/sortServer.test.ts`, `cube/ssr/initialDataLists.test.tsx` ("initialData: a paginated list with a server sort"); `queryKey`: `cube/core/pagination.ts` (`computeKey`) and a release-audit probe; two requests for a filter change and a sort change in one handler, and one request per quick press on a paginated list: authoring probe.
@@ -288,13 +288,13 @@ Source: `cube/core/sort.ts` (header, `serverKey`, `request`, `launch`, `markIssu
 - Inside `defineList<TEntity>` the `by` and `compare` rows are typed from `TEntity`, and the resolver's `ctx` has `sort` as always present; a resolver declared outside takes `ctx: ListResolveContext`.
 - `SortBlock<T>`, `SortKey<T>`, `SortDirection`, `SortRequest` and `SortProxyNode<K>` are exported from `"palistor"`.
 
-Source: `store/store/types.ts` (`SortProxyNode`, `SortKey`, `ListProxyNode.sort`, `ListResolveContextWithSort`), `cube/index.ts`, `cube/types.ts` (`UseForm`), `cube/react/sort.react.test.tsx` (type checks, "a raw list.sort from store.proxy is refused").
+Source: `cube/types/store.ts` (`SortProxyNode`, `SortKey`, `ListProxyNode.sort`, `ListResolveContext.sort`), `cube/index.ts`, `cube/types/react.ts` (`UseForm`), `cube/react/sort.react.test.tsx` (type checks, "a raw list.sort from store.proxy is refused").
 
 ## Limits
 
 - One sort key at a time. `by` is an array so that a multi-column sort can be added later.
 - Root lists only: a `sort` block on a list nested in a row is ignored with a console warning.
-- The sort state is not persisted and has no slot in `initialData`: set the starting sort with `$default`.
+- Set the starting sort with `$default`. Neither `usePersist` nor `initialData` initializes the sort control.
 - A `fieldMapping` leaves the block as written: its keys and options are not field props.
 
 Source: `cube/core/sort.ts` (`warnNestedSorts`, header comment), `cube/core/sort.test.ts` ("a sort on a nested (per-entity) list is ignored with a warning", "fieldMapping").
@@ -355,7 +355,7 @@ Wrong: `sort: SortProxyNode<keyof Customer & string>` where `Customer` has `addr
 
 Correct: `sort: SortProxyNode<SortKey<Customer>>`.
 
-Why: the sort keys of such an entity are `"address.city"`, not `"address"`, so `list.sort!` is not assignable (TS2322). Source: `store/store/types.ts` (`SortKey`).
+Why: the sort keys of such an entity are `"address.city"`, not `"address"`, so `list.sort!` is not assignable (TS2322). Source: `cube/types/store.ts` (`SortKey`).
 
 ### MEDIUM — A computed column named after no entity field
 
@@ -373,4 +373,4 @@ export const people = defineList<Person>({
 
 Correct: name the column after the entity field it stands for, `lastName: { by: (row: Person) => … }`, and use that key in `toggle`.
 
-Why: the block of `defineList<TEntity>` takes the sort keys of `TEntity` only, although the runtime accepts any name for a `{ by }` or `{ compare }` field. Source: `store/store/types.ts` (`SortBlock`), `cube/core/sort.ts` (`parse`).
+Why: the block of `defineList<TEntity>` takes the sort keys of `TEntity` only, although the runtime accepts any name for a `{ by }` or `{ compare }` field. Source: `cube/types/store.ts` (`SortBlock`), `cube/core/sort.ts` (`parse`).

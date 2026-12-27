@@ -19,21 +19,26 @@
 import { CONFIG_PROPS } from "./config";
 import type { PublicNode } from "./node";
 
-/** Names a map may rename (store: MAPPABLE_KEYS — the field-state names plus onValueChange). */
-const MAPPABLE_KEYS = new Set<string>([
+/** The mappable names an author writes in a config; the other mappable ones are computed. */
+const CONFIG_KEYS = [
   "value", "label", "placeholder", "description", "isRequired", "isReadOnly", "isDisabled", "isVisible",
-  "isInvalid", "errorMessage", "dirty", "loading", "onValueChange",
-]);
+] as const;
 
-/** The mappable names an author writes in a config (store: MAPPABLE_CONFIG_KEYS); the rest are computed. */
-const MAPPABLE_CONFIG_KEYS = new Set<string>([
-  "value", "label", "placeholder", "description", "isRequired", "isReadOnly", "isDisabled", "isVisible",
-]);
+/** Names a map may rename: the field-state names plus onValueChange. */
+const KEYS = [...CONFIG_KEYS, "isInvalid", "errorMessage", "dirty", "loading", "onValueChange"] as const;
+
+/** An internal name `fieldMapping` may rename. */
+export type MappableKey = (typeof KEYS)[number];
+/** A mappable name an author writes in a config. */
+export type MappableConfigKey = (typeof CONFIG_KEYS)[number];
+
+const MAPPABLE_KEYS = new Set<string>(KEYS);
+const MAPPABLE_CONFIG_KEYS = new Set<string>(CONFIG_KEYS);
 
 /**
- * List keys a map must not rename anything to (store: FILTER_SPREAD_KEYS,
- * SORT_SPREAD_KEYS, PAGINATION_SPREAD_KEYS): a list answers them itself, and
- * one string must not carry two meanings.
+ * List keys a map must not rename anything to (filter, sort and
+ * pagination surface): a list answers them itself, and one string must not
+ * carry two meanings.
  */
 const RESERVED_LIST_KEYS: readonly string[] = [
   "filter", "values", "fullLength",

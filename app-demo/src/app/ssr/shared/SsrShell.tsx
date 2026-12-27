@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { switchLocale } from "@/i18n/locale";
 import { LocaleSwitcher } from "@/modules/header";
 
-/** The routes of the SSR demo, in nav order. Each one is a `page.cube.tsx` (Cube only). */
+/** The routes of the SSR demo, in nav order. Each one is a `page.tsx`. */
 const ROUTES = [
   { href: "/ssr", key: "lists" },
   { href: "/ssr/form", key: "form" },

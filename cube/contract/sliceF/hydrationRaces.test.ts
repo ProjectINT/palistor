@@ -18,11 +18,9 @@
  * Fix: a hydration generation token (bumped by enable/disable) — a hydration
  * run applies its result only if the generation is still current; flush() is
  * a no-op while hydration is in flight.
- *
- * Ported from store/persist/hydrationRaces.test.ts (Phase 2.4): import from @impl.
  */
 import { describe, it, expect } from "vitest";
-import { Palistor } from "@impl";
+import { Palistor } from "../../index";
 
 function mkDriver(delay: number, backing: Map<string, string>) {
   return {

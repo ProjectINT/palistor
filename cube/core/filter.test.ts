@@ -1,5 +1,5 @@
 /**
- * List filter behavior that differs from store on purpose (cube project only).
+ * List filter behavior that differs from 0.0.x on purpose.
  * Shared behavior is in cube/contract/sliceE.
  */
 import { describe, it, expect, vi } from "vitest";

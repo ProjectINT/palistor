@@ -1,9 +1,8 @@
 /**
- * Pagination through useForm (tracking proxy). Ported from
- * react/pagination.react.test.tsx (Phase 2.5): import from @impl.
+ * Pagination through useForm (tracking proxy).
  *
  * - a Pager reading ONLY `page` / `pageCount` (never items/map) re-renders on
- *   `setPage` — the pagination getters are tracked by the ListState version;
+ *   `setPage` — the pagination getters are tracked by the list's version;
  * - a spinner bound to `isFetching` clears when the in-flight set drains;
  * - a cached-page switch re-renders the rows synchronously with no resolver call;
  * - (Phase 2) an infinite footer bound to `isFetchingNextPage` / `loadedPages`
@@ -12,7 +11,7 @@
  */
 import { describe, it, expect, vi } from "vitest";
 import { act, render, screen } from "@testing-library/react";
-import { defineList, Palistor, useForm } from "@impl";
+import { defineList, Palistor, useForm } from "../../index";
 
 function flushPromises() {
   return new Promise<void>((r) => setTimeout(r, 0));

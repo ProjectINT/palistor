@@ -93,7 +93,7 @@ describe("Cube core", () => {
   });
 });
 
-describe("Cube core: Phase 1 holes (cube-only behavior)", () => {
+describe("Cube core: Phase 1 holes", () => {
   it("a group child cannot take a name the group node uses: construction throws", () => {
     // store accepted such configs and made the child unreachable (its group
     // proxy answers these names before child lookup). Intentional change.

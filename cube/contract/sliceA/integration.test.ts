@@ -5,7 +5,7 @@
  * This test must pass unchanged throughout any refactoring.
  */
 import { describe, it, expect, vi } from "vitest";
-import { Palistor } from "@impl";
+import { Palistor } from "../../index";
 
 // ─── Test config ─────────────────────────────────────────────────────────────
 

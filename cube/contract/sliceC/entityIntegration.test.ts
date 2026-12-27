@@ -10,15 +10,8 @@
  * - No-op on no changes / a missing id
  */
 import { describe, it, expect, vi } from "vitest";
-import { Palistor } from "@impl";
-import { CONFIG_NODE, LIST_STATE } from "../../../store/constants";
+import { Palistor } from "../../index";
 
-/**
- * Contract shim: store keys subscriptions and versions by its internal objects
- * (the ListState of a list, the entity leaf node of a field), cube by the
- * public node itself. Both implementations answer the same key through this.
- */
-const trackKey = (node: any): object => node[LIST_STATE] ?? node[CONFIG_NODE] ?? node;
 function makeStore() {
   return new Palistor({
     config: {
@@ -27,9 +20,6 @@ function makeStore() {
     } as any,
   });
 }
-
-/** Contract helper: store keeps `{ value }` leaf nodes in the registry, cube plain rows. */
-const leaf = (v: any) => (v && typeof v === "object" && "value" in v ? v.value : v);
 
 // ─── store.set() ──────────────────────────────────────────────────────────────
 
@@ -46,7 +36,7 @@ describe("store.set()", () => {
     store.set({ id: "u1", name: "Alice" });
     const entity = store.entityRegistry.get("u1");
     expect(entity).toBeDefined();
-    expect(leaf(entity!.name)).toBe("Alice");
+    expect(entity!.name).toBe("Alice");
   });
 
   it("notifies global subscribers when an entity is created", () => {
@@ -71,7 +61,7 @@ describe("store.set()", () => {
     store.set({ id: "u1", name: "Alice" });
     store.set({ id: "u1", name: "Alice Updated" });
     const entity = store.entityRegistry.get("u1");
-    expect(leaf(entity!.name)).toBe("Alice Updated");
+    expect(entity!.name).toBe("Alice Updated");
   });
 
   it("does not notify on a set with the same values (no-op)", () => {
@@ -88,8 +78,8 @@ describe("store.set()", () => {
     store.set({ id: "u1", name: "Alice", email: "alice@example.com" });
     store.set({ id: "u1", name: "Alice Updated" }); // no email
     const entity = store.entityRegistry.get("u1");
-    expect(leaf(entity!.name)).toBe("Alice Updated");
-    expect(leaf(entity!.email)).toBe("alice@example.com"); // preserved
+    expect(entity!.name).toBe("Alice Updated");
+    expect(entity!.email).toBe("alice@example.com"); // preserved
   });
 
   it("merge: adds new fields to an existing entity", () => {
@@ -97,8 +87,8 @@ describe("store.set()", () => {
     store.set({ id: "u1", name: "Alice" });
     store.set({ id: "u1", role: "admin" });
     const entity = store.entityRegistry.get("u1");
-    expect(leaf(entity!.name)).toBe("Alice"); // preserved
-    expect(leaf(entity!.role)).toBe("admin"); // added
+    expect(entity!.name).toBe("Alice"); // preserved
+    expect(entity!.role).toBe("admin"); // added
   });
 
   it("batch: set with an array of entities", () => {
@@ -138,15 +128,15 @@ describe("store.set()", () => {
     });
     const entity = store.entityRegistry.get("u1");
     const passport = entity!.passport as Record<string, unknown>;
-    expect(leaf(passport.number)).toBe("ABC123");
-    expect(leaf(passport.expiry)).toBe("2030-01-01");
+    expect(passport.number).toBe("ABC123");
+    expect(passport.expiry).toBe("2030-01-01");
   });
 
   it("notifies the per-node subscriber of the changed leaf node", () => {
     const store = makeStore();
     store.set({ id: "u1", name: "Alice" });
     (store.proxy as any).users.add("u1");
-    const nameLeaf = trackKey((store.proxy as any).users.items[0].name);
+    const nameLeaf = (store.proxy as any).users.items[0].name;
     const listener = vi.fn();
     store.subscribe(nameLeaf, listener);
     store.set({ id: "u1", name: "Alice Updated" });
@@ -157,7 +147,7 @@ describe("store.set()", () => {
     const store = makeStore();
     store.set({ id: "u1", name: "Alice" });
     (store.proxy as any).users.add("u1");
-    const nameLeaf = trackKey((store.proxy as any).users.items[0].name);
+    const nameLeaf = (store.proxy as any).users.items[0].name;
     const listener = vi.fn();
     store.subscribe(nameLeaf, listener);
     store.set({ id: "u1", name: "Alice" }); // same value
@@ -285,8 +275,8 @@ describe("store.set() — updating a list entity by id", () => {
     (store.proxy as any).users.add("u1");
     (store.proxy as any).users.add("u2");
 
-    const u1NameLeaf = trackKey((store.proxy as any).users.items[0].name);
-    const u2NameLeaf = trackKey((store.proxy as any).users.items[1].name);
+    const u1NameLeaf = (store.proxy as any).users.items[0].name;
+    const u2NameLeaf = (store.proxy as any).users.items[1].name;
     const listenerU1 = vi.fn();
     const listenerU2 = vi.fn();
     store.subscribe(u1NameLeaf, listenerU1);

@@ -1,11 +1,14 @@
 /**
- * Persist behavior that differs from store on purpose (cube project only).
+ * Persist behavior that differs from 0.0.x on purpose.
  * Shared behavior is in cube/contract/sliceF.
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { Palistor } from "../palistor";
-import { defineList } from "../defineList";
+import { defineList as typedDefineList } from "../defineList";
 import { localStorageDriver } from "./persist";
+
+/** The core is tested on untyped configs (nested lists do not fit TemplateConfig). */
+const defineList = typedDefineList as (config: any) => any;
 
 const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 

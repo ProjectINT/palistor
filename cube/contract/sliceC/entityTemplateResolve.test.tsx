@@ -1,10 +1,7 @@
 /**
  * Tests for the template resolve + submit pipelines of useForm(entity, template).
  *
- * Ported from store/resolvePipeline/entityTemplateResolve.test.ts, which built
- * entity projection proxies and called `triggerEntityTemplateResolve` /
- * `executeEntityTemplateSubmit` on the kernel. The public entry to both is
- * `useForm(entity, (s) => s.editUserForm)`: the template resolve runs on
+ * The public entry to both is `useForm(entity, (s) => s.editUserForm)`: the template resolve runs on
  * mount, `submit()` on the returned proxy runs the template submit.
  *
  * - 3B.1: Template resolve pipeline (loading state, merge, markResolved, skip on repeat)
@@ -14,7 +11,7 @@
  */
 import { describe, it, expect, vi } from "vitest";
 import { renderHook, act } from "@testing-library/react";
-import { Palistor, useForm } from "@impl";
+import { Palistor, useForm } from "../../index";
 
 // ─── helpers ─────────────────────────────────────────────────────────────────
 

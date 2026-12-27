@@ -1,12 +1,10 @@
 /**
  * Baseline: a 1 000-row list with 100 rendered row components; and the same
- * list with a `sort` block (Cube only, experiments/SortPlan.md: a sort change
+ * list with a `sort` block (experiments/SortPlan.md: a sort change
  * fits a frame, a row edit in a sorted list costs what it costs unsorted).
  *
  * Timings cover the store write plus React's commit. The render counts are
- * deterministic and printed once per run (the Gate 1 criterion is "no more
- * re-renders than the store"). Skipped on an implementation that doesn't have
- * entities yet (store.set → NotImplementedError).
+ * deterministic and printed once per run.
  *
  * Bench mode runs no beforeAll/afterAll hooks, so each bench mounts its list
  * in tinybench's setup/teardown, which wrap the warmup and the measured run.
@@ -14,7 +12,7 @@
 
 import { bench, describe } from "vitest";
 import { act, render } from "@testing-library/react";
-import { Palistor, defineList, useForm } from "@impl";
+import { Palistor, defineList, useForm } from "../index";
 
 const ROWS = 1000;
 const SHOWN = 100;
@@ -63,16 +61,6 @@ function mount(sorted = false) {
   return { renders, replace, update, sortBy, shownId, unmount: view.unmount };
 }
 
-function hasEntities() {
-  try {
-    new Palistor({ config: {} as any }).set([]);
-    return true;
-  } catch (e) {
-    if ((e as Error).name === "NotImplementedError") return false;
-    throw e;
-  }
-}
-
 function renderCounts() {
   const m = mount();
   const counts: Record<string, { list: number; rows: number }> = { mount: { ...m.renders } };
@@ -88,12 +76,6 @@ function renderCounts() {
   step("replace with 1000 new ids", () => m.replace(makeRows("w", "v2")));
   m.unmount();
   return counts;
-}
-
-/** The implementation has `list.sort` (Cube; the store's defineList drops the block). */
-function hasSort() {
-  const store = new Palistor({ config: { l: defineList({ template: { id: { value: "" } }, sort: true } as any) } as any });
-  return (store.proxy as any).l.sort !== undefined;
 }
 
 /** The sorted list: a sort change, then a value edit of a rendered row. */
@@ -123,23 +105,16 @@ function listBench(name: string, fn: (m: ReturnType<typeof mount>, n: number) =>
   });
 }
 
-const supported = hasEntities();
-const sorts = supported && hasSort();
-
-describe.skipIf(!supported)(`list: ${ROWS} rows, ${SHOWN} rendered`, () => {
-  if (supported) {
-    process.stdout.write(`render counts (list component / row components):\n${JSON.stringify(renderCounts(), null, 2)}\n`);
-  }
+describe(`list: ${ROWS} rows, ${SHOWN} rendered`, () => {
+  process.stdout.write(`render counts (list component / row components):\n${JSON.stringify(renderCounts(), null, 2)}\n`);
 
   listBench("replace with 1000 new ids", (m, n) => m.replace(makeRows(n % 2 ? "a" : "b", `v${n}`)));
   listBench("update all 1000 rows in place", (m, n) => m.replace(makeRows("u", `v${n}`)));
   listBench("edit one rendered row", (m, n) => m.update({ id: "u5", name: `edit ${n}` }));
 });
 
-describe.skipIf(!sorts)(`sorted list: ${ROWS} rows, ${SHOWN} rendered`, () => {
-  if (sorts) {
-    process.stdout.write(`sorted list render counts (list component / row components):\n${JSON.stringify(sortedRenderCounts(), null, 2)}\n`);
-  }
+describe(`sorted list: ${ROWS} rows, ${SHOWN} rendered`, () => {
+  process.stdout.write(`sorted list render counts (list component / row components):\n${JSON.stringify(sortedRenderCounts(), null, 2)}\n`);
 
   // Every press sorts all 1000 rows (numbers, then strings through the collator) and shows another first 100.
   listBench("change the sort on 1000 rows", (m, n) => (n % 2 ? m.sortBy("price", "asc") : m.sortBy("name", "desc")), true);

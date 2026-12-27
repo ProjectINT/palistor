@@ -1,6 +1,6 @@
 // The "backend" of /ssr/flow. Two sides use it:
 //
-// - the Server Component (page.cube.tsx) reads profile.json, as it would query
+// - the Server Component (page.tsx) reads profile.json, as it would query
 //   a database, and passes it to the view as the profile step's initialData;
 // - the browser calls the fake endpoints below from the steps' resolvers.
 //   They answer from memory after a delay and count their calls under

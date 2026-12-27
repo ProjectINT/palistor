@@ -24,10 +24,10 @@ metadata:
     fetches.'
   type: sub-skill
   library: palistor
-  library_version: '0.1.1-cube.3'
+  library_version: '0.2.0'
 sources:
   - 'ProjectINT/palistor:cube/palistor.ts'
-  - 'ProjectINT/palistor:cube/types.ts'
+  - 'ProjectINT/palistor:cube/types/options.ts'
   - 'ProjectINT/palistor:cube/react/usePalistor.ts'
   - 'ProjectINT/palistor:cube/react/provider.tsx'
   - 'ProjectINT/palistor:cube/core/restore.ts'
@@ -319,7 +319,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
 
 Result to check: "View source" shows the account's name wherever a component reads it; an edit in one component shows in every other reader at once, re-renders only the components of that field, and is still there after navigating to another page and back; the page source of a signed-out visitor shows nothing of another user.
 
-Source: `cube/ssr/usePalistor.test.tsx` ("usePalistor: one store handed down through a React context", "two components with the same config get different stores", "an options object is read once too", "the provider's values are in the constructor", "new Palistor() outside the hook is not held: in the browser its constructor starts it"), `cube/react/nodeProps.test.tsx` ("a node handed down as a prop, level after level"), `cube/types.ts` (`UseForm`), `cube/palistor.ts` (constructor: `initialData`, `hold`), `cube/react/usePalistor.ts`.
+Source: `cube/ssr/usePalistor.test.tsx` ("usePalistor: one store handed down through a React context", "two components with the same config get different stores", "an options object is read once too", "the provider's values are in the constructor", "new Palistor() outside the hook is not held: in the browser its constructor starts it"), `cube/react/nodeProps.test.tsx` ("a node handed down as a prop, level after level"), `cube/types/react.ts` (`UseForm`), `cube/palistor.ts` (constructor: `initialData`, `hold`), `cube/react/usePalistor.ts`.
 
 ### Know when the store starts
 

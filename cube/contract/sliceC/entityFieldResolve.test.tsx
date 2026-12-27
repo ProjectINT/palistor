@@ -2,14 +2,8 @@
  * Per-entity field resolve: a template leaf with `resolve` runs once per
  * entity, lazily, when a component first reads the field.
  *
- * Replaces three kernel-level files of store/: resolvePipeline/
- * executeEntityFieldResolve.test.ts (the executor with hand-made deps),
- * init/createResolveManager.entityField.test.ts (the manager's dispatch and
- * skipIfResolved over a fake registry) and init/createResolveManager.phase4.test.ts
- * (lifecycle through `resolveManager.triggerEntityFieldResolve` and
- * `entityStates`). The same rules, through the public surface: the lazy
- * trigger is a read of `field.value` / `field.loading` on a list item or on a
- * useForm(entity, template) form.
+ * The lazy trigger is a read of `field.value` / `field.loading` on a list item
+ * or on a useForm(entity, template) form.
  *
  *  - the resolver gets the entity's values and the store; the result lands in the row
  *  - loading lifecycle; undefined results don't overwrite
@@ -17,20 +11,11 @@
  *  - auto-deps: an entity field the resolver read changes → re-run; dep change while pending → re-run after
  *  - error path with onError, retry
  *  - list resolve never triggers field resolves eagerly; store.set doesn't either
- *  - store.delete clears the state; store.reset() clears it so the next read re-runs
+ *  - store.delete clears the state; store.reset() keeps a result that has landed
  */
 import { describe, it, expect, vi } from "vitest";
 import { renderHook, act } from "@testing-library/react";
-import { Palistor, useForm } from "@impl";
-import { CONFIG_NODE, LIST_STATE } from "../../../store/constants";
-import { LOADING_ON_FIRST_READ, onCube } from "../impl";
-
-/**
- * Contract shim: store keys subscriptions and versions by its internal objects
- * (the ListState of a list, the entity leaf node of a field), cube by the
- * public node itself. Both implementations answer the same key through this.
- */
-const trackKey = (node: any): object => node[LIST_STATE] ?? node[CONFIG_NODE] ?? node;
+import { Palistor, useForm } from "../../index";
 
 async function flushPromises(times = 3) {
   for (let i = 0; i < times; i++) await new Promise<void>((r) => setTimeout(r, 0));
@@ -72,9 +57,7 @@ function makeFieldStore(opts: {
 
 describe("entity field resolve — execution", () => {
   it("resolver is called with the entity values (flat) and the store", async () => {
-    // The values are read inside the resolver: store hands a snapshot, cube live getters.
-    // Only foreign keys are read: a resolver that reads the field it writes
-    // re-runs forever on store (its entity retrigger has no cap).
+    // The values are live getters: read inside the resolver.
     const seen: any[] = [];
     const { store, resolve, field } = makeFieldStore({
       resolver: async (values: any, s: any) => { seen.push({ id: values.id, name: values.name, store: s }); return true; },
@@ -116,7 +99,7 @@ describe("entity field resolve — execution", () => {
     let resolveIt!: (v: unknown) => void;
     const { field } = makeFieldStore({ resolver: () => new Promise((r) => { resolveIt = r; }) });
 
-    expect(field().loading).toBe(LOADING_ON_FIRST_READ); // the read schedules the run (Cube: a due run already reads as loading)
+    expect(field().loading).toBe(true); // the read schedules the run, and a due run already reads as loading
     await Promise.resolve();
     expect(field().loading).toBe(true);
 
@@ -145,7 +128,7 @@ describe("entity field resolve — execution", () => {
   it("the field's subscriber is notified when the result lands", async () => {
     const { store, field } = makeFieldStore({ resolver: async () => true });
     const listener = vi.fn();
-    store.subscribe(trackKey(field()), listener);
+    store.subscribe(field(), listener);
 
     await readAndFlush(() => field().value);
 
@@ -415,9 +398,8 @@ describe("entity field resolve — lifecycle", () => {
     expect((store.proxy as any).users.items[0].isActive.value).toBe(true);
   });
 
-  // store: a full reset clears every field resolve state, so the next read runs the resolver again.
-  // Cube (Stage 5а, on purpose): a resolve that has its result keeps it, the reset requests nothing.
-  it("store.reset() runs nothing by itself; the next read re-runs on store, keeps the loaded result on Cube", async () => {
+  // A resolve that has its result keeps it through a full reset. (0.0.x ran the resolver again on the next read.)
+  it("store.reset() runs nothing by itself; the next read keeps the loaded result", async () => {
     const { store, fieldResolve } = makeListStore();
     await flushPromises(5);
     await readAndFlush(() => (store.proxy as any).users.items[0].isActive.value);
@@ -431,7 +413,7 @@ describe("entity field resolve — lifecycle", () => {
     // The resolved value is the baseline, so skipIfResolved would skip: force a run with a default value.
     store.set({ id: "u1", isActive: false });
     await readAndFlush(() => (store.proxy as any).users.items[0].isActive.value);
-    expect(fieldResolve.resolver).toHaveBeenCalledTimes(onCube ? 1 : 2);
+    expect(fieldResolve.resolver).toHaveBeenCalledTimes(1);
   });
 
   it("reset() of a subgroup does not clear entity resolve states", async () => {

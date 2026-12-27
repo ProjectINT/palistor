@@ -33,7 +33,7 @@ import { isPlainObject, type Values } from "./config";
 import type { Hub } from "./hub";
 import { restoreDraft } from "./restore";
 
-/** store/persist/types.ts: sync or async storage. */
+/** Sync or async storage (public type: cube/types/persist.ts). */
 export interface PersistDriver {
   getItem(key: string): string | null | Promise<string | null>;
   setItem(key: string, value: string): void | Promise<void>;
@@ -67,7 +67,7 @@ interface Session {
 const FLOWS_KEY = "__flows";
 const PAGINATION_KEY = "__pagination";
 
-/** store/persist/persistManager.ts: only a quota failure is worth retrying smaller. */
+/** Only a quota failure is worth retrying smaller. */
 function isQuotaError(err: unknown): boolean {
   if (!err || typeof err !== "object") return false;
   const e = err as { name?: string; code?: number };

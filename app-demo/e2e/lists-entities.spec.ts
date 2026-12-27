@@ -6,9 +6,6 @@ import { openLists } from "./lists-fixtures";
 // ☆ in a products row adds the same entity with add(id), ↑ / ↓ reorder with
 // setItems, ✕ removes from this list only, and "Restore saved" is reload().
 // A row is stored once (the registry), so a price edit shows in both lists.
-//
-// The route exists on the Cube implementation only (page.cube.tsx).
-test.skip(process.env.PALISTOR_IMPL === "store", "/lists is built on the Cube implementation only");
 
 const favoriteTitles = (page: Page) => page.getByTestId("lists-favorites-title");
 const dirty = (page: Page) => page.getByTestId("lists-favorites-dirty");

@@ -14,9 +14,6 @@ import customerTable from "../src/app/lists/customers/customers.json";
 //     `lists-customers-query` is the last request the fake endpoint received;
 //   - `lists-customers-requests` counts the endpoint's calls in this tab.
 // The expected rows are computed from the same JSON the fake backend answers from.
-//
-// The route exists on the Cube implementation only (page.cube.tsx).
-test.skip(process.env.PALISTOR_IMPL === "store", "/lists is built on the Cube implementation only");
 
 interface Customer {
   id: string;

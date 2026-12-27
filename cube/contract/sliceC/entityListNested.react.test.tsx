@@ -9,7 +9,7 @@
 
 import { describe, it, expect } from "vitest";
 import { act, render, screen } from "@testing-library/react";
-import { Palistor, defineList, useForm } from "@impl";
+import { Palistor, defineList, useForm } from "../../index";
 // ─── 3-level nesting ──────────────────────────────────────────────────────────
 
 describe("nested-of-nested rendering", () => {

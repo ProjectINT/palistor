@@ -208,7 +208,7 @@ function CustomerItem({ customer }: { customer: PalistorRef<Customer> }) {
 - `useForm(props.filter)` type-checks: a filter panel gets `list.filter!` as a `FilterProxyNode` prop, like a field. Its fields come through an index signature typed `any`, so `f.role.value` is not checked: give a child input a typed prop (`FieldProxyNode<string>`, as `TextField` above).
 - A block built in a separate variable needs `as const`: otherwise `$apply` widens to `string` and `defineList` rejects the block (TS2322).
 
-Source: `cube/core/filter.ts` (`effective`, `apply`, `revert`, `isDraft`, `check`), `cube/core/filterApply.test.ts`, `cube/react/filterApply.react.test.tsx` ("the plan's filter panel", "apply mode + useForm precision"), `cube/types.ts` (`UseForm`), `store/store/types.ts` (`FilterBlock.$apply`, `FilterFieldConfig.apply`, `FilterProxyNode`), `cube/core/config.ts` (`isDirtyValue`); `as const`: authoring type check; `clear()` + `apply()` next to a non-empty automatic field (two resolver runs) and the `initialData` cases: release-audit probe.
+Source: `cube/core/filter.ts` (`effective`, `apply`, `revert`, `isDraft`, `check`), `cube/core/filterApply.test.ts`, `cube/react/filterApply.react.test.tsx` ("the plan's filter panel", "apply mode + useForm precision"), `cube/types/react.ts` (`UseForm`), `cube/types/store.ts` (`FilterBlock.$apply`, `FilterFieldConfig.apply`, `FilterProxyNode`), `cube/core/config.ts` (`isDirtyValue`); `as const`: authoring type check; `clear()` + `apply()` next to a non-empty automatic field (two resolver runs) and the `initialData` cases: release-audit probe.
 
 ## Constraints
 
@@ -224,7 +224,7 @@ These throw when the store is created:
 Other limits:
 
 - A `filter` block on a list nested inside a row is ignored with a console warning.
-- Filter values are not persisted by `usePersist`. `$persist` is accepted and has no effect.
+- `usePersist` does not restore filter controls. `$persist` is accepted and ignored. Before saving a paginated list, [check its query metadata](pagination.md#persist-suspense-nested-lists). The saved `$filter` key can include the search text.
 - With `fieldMapping`, filter field configs are written and read in the mapped names, like form fields. A mapping that renames a prop to a list key such as `values` or `filter` throws when the store is created.
 
 Source for the manual-mode rules: `cube/core/filter.ts` (`normalize`, `FILTER_BUILTINS`), `cube/core/filterApply.test.ts` ("dead or invalid apply config throws at construction").

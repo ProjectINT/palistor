@@ -1,5 +1,5 @@
 /**
- * The server sort, Stage 2 of experiments/SortPlan.md (Cube only): a list
+ * The server sort, Stage 2 of experiments/SortPlan.md: a list
  * that does not hold all its rows (paginated, or `$server: true`) sends its
  * sort to the resolver as `ctx.sort`, and the sort is part of the request
  * identity — a plain list runs again, a paginated one changes its query key

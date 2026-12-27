@@ -1,11 +1,10 @@
 /**
- * Contract for the holes of the Phase 0 sketch that Phase 1 closes
- * (experiments/CubePlan.md, Phase 1). Every case is store behavior: the file
- * runs green on both implementations.
+ * Contract for the holes of the Phase 0 sketch that Phase 1 closed
+ * (experiments/CubePlan.md, Phase 1).
  */
 import { describe, it, expect, vi } from "vitest";
 import { act, render } from "@testing-library/react";
-import { Palistor, useForm } from "@impl";
+import { Palistor, useForm } from "../../index";
 
 const flush = () => new Promise<void>((r) => setTimeout(r, 0));
 

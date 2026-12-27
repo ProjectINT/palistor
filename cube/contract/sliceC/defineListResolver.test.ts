@@ -37,7 +37,7 @@
  *     F4. A nested list's resolver receives the correct parent values
  */
 import { describe, it, expect, vi } from "vitest";
-import { defineList, Palistor } from "@impl";
+import { defineList, Palistor } from "../../index";
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function flushPromises() {

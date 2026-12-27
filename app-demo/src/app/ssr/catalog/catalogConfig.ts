@@ -1,5 +1,5 @@
 // The store configs of /ssr/catalog. No "use client": the Server Component
-// (page.cube.tsx) imports the page sizes from here, and `defineList` from the
+// (page.tsx) imports the page sizes from here, and `defineList` from the
 // package root is evaluated on the server as well as in the browser.
 
 import { defineList } from "@palistor";

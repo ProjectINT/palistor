@@ -1,17 +1,12 @@
 /**
- * List nodes in a config: the public rules behind store/store/listNodeGuard.test.ts
- * and store/store/listStateInit.test.ts.
- *
- * Both originals drove the store kernel's walkers (registerNodes, buildNodeMaps,
- * buildValuesCache, applyPatch, collectDefaults, …) one by one. What they
- * guarded, seen from the outside: a config holding list nodes (arrays of
+ * List nodes in a config, seen from the outside: a config holding them (arrays of
  * length 1 or 2) constructs, the lists start empty and clean, the regular
  * fields next to them keep working, values / patches / reset / submit skip the
  * lists, nested and multiple lists are independent, and the list config
  * (array[1]) is honored.
  */
 import { describe, it, expect, vi } from "vitest";
-import { Palistor } from "@impl";
+import { Palistor } from "../../index";
 
 function flushPromises() {
   return new Promise<void>((r) => setTimeout(r, 0));

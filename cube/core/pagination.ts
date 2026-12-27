@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Pagination (`resolve.pagination` on a list): pages are the source of truth,
 // the list's membership is always a projection of the current window.
-// Store's PaginationPlan model, bound to the cube core:
+// The model of PaginationPlan.md:
 //
 //   • families  — one page cache per query key: the values the resolver read
 //                 (paths and `$context.` keys) plus the filter's server key
@@ -19,10 +19,9 @@
 //                 fetch, `reload`, and after every notification cycle a re-key
 //                 when a value the last run read has changed.
 //
-// Semantics, rules and messages follow store/pagination and
-// store/resolvePipeline/executePagedListResolve.ts. What is new is the binding
-// to the core: the resolver's values record paths and value snapshots on read,
-// the window becomes the ListCube's membership, a change is a list bump.
+// The binding to the core: the resolver's values record paths and value
+// snapshots on read, the window becomes the ListCube's membership, a change is
+// a list bump.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { isPlainObject, type ResolveConfig, type Values } from "./config";
@@ -36,7 +35,7 @@ import { Observer, observe, track, untracked } from "./track";
 export type PageMode = "paged" | "infinite" | "cursor";
 export type PageStatus = "fresh" | "stale" | "refetching";
 
-/** The author-facing block (store's PaginationConfig). */
+/** The author-facing block (public type: PaginationConfig in cube/types/store.ts). */
 export interface PaginationOptions {
   pageSize: number;
   mode?: PageMode;
@@ -725,7 +724,11 @@ export class Pager {
     }
     for (const x of [...fam.cursors.keys()]) if (x > o + 1) fam.cursors.delete(x);
     this.loadedOrdinals = this.loadedOrdinals.filter((x) => x <= o);
-    if (this.currentPage > o) this.currentPage = o;
+    if (this.currentPage > o) {
+      this.currentPage = o;
+      // The window of cursor mode is the current page alone: nextOrdinal() counts from it.
+      if (this.mode === "cursor") this.loadedOrdinals = [o];
+    }
     this.generation++;
     const survivor = fam.pages.get(o);
     if (survivor?.tombstone) {

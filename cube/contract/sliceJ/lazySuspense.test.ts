@@ -1,8 +1,6 @@
 /**
  * Contract (slice J, Phase 2.8): the lazy trigger and Suspense on a group
- * resolve, through the public node. Replaces store's unit test
- * `buildProxy/handleLazyResolve.test.ts` (it called the trap helper with fake
- * resolve states) with the same rules read off a real store:
+ * resolve, through the public node:
  *  - the first read starts a lazy resolve on the next microtask, never inside
  *    the read; reads while it runs start nothing;
  *  - `options.suspense`: while the run is pending, reading the group's
@@ -10,13 +8,10 @@
  *    (loading, values, dirty, …) and methods never throw;
  *  - the thrown promise settles when the run lands and never rejects; errors
  *    are never thrown.
- *
- * Runs in both vitest projects: `store` proves the test itself is right,
- * `cube` shows parity. Imports only from "@impl".
  */
 
 import { describe, it, expect, vi } from "vitest";
-import { Palistor } from "@impl";
+import { Palistor } from "../../index";
 
 const flush = () => new Promise<void>((r) => setTimeout(r, 0));
 const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));

@@ -1,2 +1,2 @@
-/** `palistor/react/useNotifier` on the Cube core. */
+/** `palistor/react/useNotifier` */
 export { useNotifier } from "../../index";

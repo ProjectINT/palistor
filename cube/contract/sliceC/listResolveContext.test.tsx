@@ -7,7 +7,7 @@
  */
 import { describe, it, expect, vi } from "vitest";
 import { renderHook, act } from "@testing-library/react";
-import { Palistor, useForm, useStoreContext } from "@impl";
+import { Palistor, useForm, useStoreContext } from "../../index";
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 function flushPromises() {

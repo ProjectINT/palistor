@@ -6,7 +6,7 @@
  * The run-time rule is the contract's (cube/contract/sliceA/useForm.test.tsx,
  * "useForm(subtree) — child components with independent subscriptions"). Here:
  * the same on a `usePalistor` store, several levels deep, and the types of the
- * field overload Cube adds to `useForm` (cube/types.ts, `UseForm`).
+ * field overload of `useForm` (cube/types/react.ts, `UseForm`).
  */
 import { describe, it, expect, vi } from "vitest";
 import { act, fireEvent, render, renderHook } from "@testing-library/react";
@@ -161,7 +161,7 @@ describe("a node handed down as a prop, level after level", () => {
 });
 
 // ─── Types ────────────────────────────────────────────────────────────────────
-// Checked by `npm run typecheck:cube`; never called (the hooks inside need no renderer).
+// Checked by `npm run typecheck`; never called (the hooks inside need no renderer).
 
 function TypeLevel({ customer, field, loose }: { customer: PalistorProxy<Customer>; field: FieldProxyNode<string>; loose: any }): null {
   // ── A field in, the same field out.
@@ -171,7 +171,7 @@ function TypeLevel({ customer, field, loose }: { customer: PalistorProxy<Custome
   // @ts-expect-error the value type of the leaf is kept
   leaf.onValueChange(1);
 
-  // ── The store's overloads still answer first.
+  // ── The earlier overloads still answer first.
   const store = new Palistor({ config: orderConfig() });
   const root = useForm(store);
   const group = useForm(customer);
@@ -186,7 +186,7 @@ function TypeLevel({ customer, field, loose }: { customer: PalistorProxy<Custome
   const number: FieldProxyNode<string> = root.number;
   const fromRoot: string = useForm(root.customer.address.city).value;
 
-  // ── An `any` argument resolves as before the field overload (the store's first overload).
+  // ── An `any` argument resolves as before the field overload (the first overload).
   const anything: string = useForm(loose).whatever.value;
 
   // ── Raw nodes stay forbidden, a group as well as a leaf.

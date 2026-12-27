@@ -2,12 +2,11 @@
  * useStoreContext on a root form: the hook merges its object into
  * store.context on mount and on every new object; a resolver that read a
  * context key re-runs when the hook changes that key, and only then; the
- * context outlives the hook. New in the contract (Phase 2.2); the list
- * resolver case is sliceC/listResolveContext.test.tsx.
+ * context outlives the hook. The list resolver case is sliceC/listResolveContext.test.tsx.
  */
 import { describe, it, expect, vi } from "vitest";
 import { act, renderHook } from "@testing-library/react";
-import { Palistor, useStoreContext } from "@impl";
+import { Palistor, useStoreContext } from "../../index";
 
 const flushPromises = () => new Promise<void>((r) => setTimeout(r, 0));
 

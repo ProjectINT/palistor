@@ -29,7 +29,7 @@ import { stableStringify } from "./filter";
 import type { Hub } from "./hub";
 import type { ListCube } from "./listCube";
 import { CUBE, type PublicNode } from "./node";
-import { getAt } from "./registry";
+import { getAt, MISSING } from "./registry";
 import { Signal, track, untracked } from "./track";
 
 export type SortDir = "asc" | "desc";
@@ -40,7 +40,7 @@ export interface SortEntry {
   readonly dir: SortDir;
 }
 
-/** The resolver's `ctx.sort` (store/store/types.ts, SortRequest). */
+/** The resolver's `ctx.sort` (cube/types/store.ts, SortRequest). */
 export interface SortRequest {
   by: Array<{ key: string; param: string; dir: SortDir }>;
   key: string;
@@ -509,7 +509,7 @@ export class SortCube extends Cube {
       if (!row) return undefined;
       if (col.by) return col.by(row);
       const v = getAt(row, col.path!);
-      return v === getAt.MISSING ? col.dflt : v;
+      return v === MISSING ? col.dflt : v;
     });
     const empty = values.map(isSortEmpty);
     const collator = this.collator;

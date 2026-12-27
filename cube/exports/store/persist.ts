@@ -1,8 +1,3 @@
-/**
- * `palistor/store/persist` on the Cube core: the export list of
- * store/persist/index.ts. `PersistManager` is a type here — Cube has no
- * persist manager class; `store.persist` exposes the same methods.
- */
-export type { PersistDriver, PersistOptions } from "../../../store/persist/types";
-export type { PersistManager } from "../../../store/persist/persistManager";
+/** `palistor/store/persist`: the storage drivers and the persistence types (`PersistManager` is the type of `store.persist`). */
+export type { PersistDriver, PersistManager, PersistOptions } from "../../types";
 export { localStorageDriver, sessionStorageDriver } from "../../index";

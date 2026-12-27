@@ -17,10 +17,8 @@ npm run dev       # http://localhost:3001/palistor/
 
 | Script | What it does |
 | --- | --- |
-| `npm run dev` | Dev server on :3001, on the Cube core (the package entry) |
-| `npm run dev:store` | Dev server on :3002, on the legacy `store` implementation (`PALISTOR_IMPL=store`, `tsconfig.store.json`) |
-| `npm run test:e2e` | Playwright suite (`e2e/`) on Cube; starts the dev server if none runs |
-| `npm run test:e2e:store` | The same suite on `store`; the `/ssr` and `/lists` specs are skipped there |
+| `npm run dev` | Dev server on :3001 |
+| `npm run test:e2e` | Playwright suite (`e2e/`); starts the dev server if none runs |
 | `npm run build` | Static export to `out/` (`basePath: /palistor`), as GitHub Pages serves it |
 | `npm run lint` | ESLint over the app and the specs |
 
@@ -42,14 +40,12 @@ The side panel ([`src/modules/state-preview/`](src/modules/state-preview)) print
 active tab works on.
 
 The `/ssr` routes ([`src/app/ssr/`](src/app/ssr)) render on the server in the App Router: `/ssr`, `/ssr/form`,
-`/ssr/catalog`, `/ssr/flow`, `/ssr/runtime`. Each is a Server Component (`page.cube.tsx`) that loads its data
-and hands it to a client view that builds its store with `usePalistor`. They need the Cube core: on
-`store` the `.cube.tsx` extension is not a page extension, so the routes do not exist there
-([`next.config.ts`](next.config.ts)).
+`/ssr/catalog`, `/ssr/flow`, `/ssr/runtime`. Each is a Server Component (`page.tsx`) that loads its data
+and hands it to a client view that builds its store with `usePalistor`.
 
 The `/lists` routes ([`src/app/lists/`](src/app/lists)) show the list features one page each, built the same
-way as `/ssr` (a `page.cube.tsx` Server Component, a client view with `usePalistor`, Cube only; the Lists
-tab links to them on Cube):
+way as `/ssr` (a `page.tsx` Server Component, a client view with `usePalistor`); the Lists tab links
+to them:
 
 | Route | Shows | View |
 | --- | --- | --- |
@@ -59,7 +55,7 @@ tab links to them on Cube):
 | `/lists/feeds` | Feed: an `infinite` list with Load more, the end through `nextCursor: null`, `maxPages`, a server sort Newest / Oldest (`sort: { $default: "-createdAt" }`, `ctx.sort`; a change is one request and starts the window over at page 1), and its window and scroll anchor saved with `usePersist` (`persist: "window"`, `setScrollAnchor`; the sort is not saved, so a window saved under Oldest is not reused); Journal: `cursor` mode, Back from the cache, `suspense: true` under `<Suspense>`. One store per block | [`feeds/FeedsView.tsx`](src/app/lists/feeds/FeedsView.tsx), [`feeds/feedsConfig.ts`](src/app/lists/feeds/feedsConfig.ts) |
 
 The shared frame (title, nav, locale switch) is [`src/app/lists/shared/ListsShell.tsx`](src/app/lists/shared/ListsShell.tsx);
-the specs are `e2e/lists-*.spec.ts` (`e2e/lists.spec.ts` covers the Lists tab) and skip themselves on `store`.
+the specs are `e2e/lists-*.spec.ts` (`e2e/lists.spec.ts` covers the Lists tab).
 
 ## How the components connect to a store
 

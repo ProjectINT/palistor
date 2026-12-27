@@ -1,6 +1,6 @@
 // The "backend" of /ssr/catalog. Two sides use it:
 //
-// - the Server Component (page.cube.tsx) runs the queries below against the
+// - the Server Component (page.tsx) runs the queries below against the
 //   JSON files, as it would query a database;
 // - the browser calls the fake endpoints from the store's resolvers. They run
 //   the same queries over the same JSON, answer after a delay and count their

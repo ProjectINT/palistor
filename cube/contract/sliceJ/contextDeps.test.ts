@@ -1,17 +1,13 @@
 /**
  * Contract (slice J, Phase 2.8): `resolve.contextDeps` — a group resolve does
  * not start until every listed `store.context` key is non-null; setContext
- * starts it. store queued the entry (status idle) and flushed the queue on
- * setContext; nothing tested it. palirent relies on it (the vehicle form's
+ * starts it. palirent relies on it (the vehicle form's
  * root resolve waits for `vehicleSlug` and `accountId`, the user search for
  * `accountId`).
- *
- * Runs in both vitest projects: `store` proves the test itself is right,
- * `cube` shows parity. Imports only from "@impl".
  */
 
 import { describe, it, expect, vi } from "vitest";
-import { Palistor } from "@impl";
+import { Palistor } from "../../index";
 
 const flush = () => new Promise<void>((r) => setTimeout(r, 0));
 

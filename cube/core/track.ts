@@ -3,8 +3,7 @@
 // Anything that can change is a Source with a version. Whoever reads it calls
 // track(source); the current Observer records the version it saw. A memo, a
 // resolve run or a signature is fresh while every recorded version still
-// matches. That replaces groupDeps, dependencies, topologicalSort, recompute*
-// and the values tracking proxies of store/.
+// matches. There is no dependency graph to build and no recompute pass.
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** A cube, a list, the translator, a context key: anything with a version. */

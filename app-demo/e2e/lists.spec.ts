@@ -113,9 +113,7 @@ test.describe("entity edit modal", () => {
     await expect(m.getByText("Invalid email")).toHaveCount(0);
 
     await m.getByRole("textbox", { name: "Name*" }).fill("Robert Smith");
-    // The store implementation computes an entity view's `dirty` on read: an edit made in a
-    // field component does not re-render the modal that shows it.
-    if (process.env.PALISTOR_IMPL !== "store") await expect(m.getByText("Unsaved changes")).toBeVisible();
+    await expect(m.getByText("Unsaved changes")).toBeVisible();
     await m.getByRole("button", { name: "Save" }).click();
     await expect(m.getByText("User saved successfully")).toBeVisible();
     await expect(m).toHaveCount(0, { timeout: 5_000 });

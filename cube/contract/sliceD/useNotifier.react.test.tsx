@@ -1,12 +1,11 @@
 /**
  * useNotifier: the notifier registered from a layout is what resolver onError
  * reaches as ctx.notify; switching it routes errors to the new one; after
- * unmount ctx.notify is a no-op. New in the contract (Phase 2.2): store
- * covered setNotifier only at the store level.
+ * unmount ctx.notify is a no-op.
  */
 import { describe, it, expect, vi } from "vitest";
 import { act, renderHook } from "@testing-library/react";
-import { Palistor, useNotifier } from "@impl";
+import { Palistor, useNotifier } from "../../index";
 
 const flushPromises = () => new Promise<void>((r) => setTimeout(r, 0));
 

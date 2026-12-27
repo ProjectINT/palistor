@@ -1,9 +1,4 @@
 /**
- * Contract (slice I, Phase 2.7): store/flow/defineFlow.test.ts through the
- * public API. Section 3 read store internals (nodes.allFlowStates, FlowState,
- * stepToFlow): it now checks the same facts through the flow node, flow.steps
- * and the persist snapshot (the flow's path keys `__flows`).
- *
  * Tests for defineFlow / defineStep — config structure and registration.
  *
  * Covers:
@@ -15,7 +10,7 @@
  *  6. Flow-proxy spread: group + flow keys, no internal keys
  */
 import { describe, it, expect, vi } from "vitest";
-import { Palistor, defineFlow, defineStep } from "@impl";
+import { Palistor, defineFlow, defineStep } from "../../index";
 
 /** The defineFlow marker: a service key of the flow's config node holding the step order. */
 const FLOW_STEPS_PROP = "__flowSteps";

@@ -1,2 +1,2 @@
-/** `palistor/react/usePersist` on the Cube core. */
+/** `palistor/react/usePersist` */
 export { usePersist } from "../../index";

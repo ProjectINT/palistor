@@ -1,5 +1,5 @@
 /**
- * `initialData` for a flow step (experiments/SsrPlan.md, Stage 3), Cube only.
+ * `initialData` for a flow step (experiments/SsrPlan.md, Stage 3).
  * Entering a step runs onEnter → the step's resolve → onReady. A step whose
  * result came as `initialData` has nothing to request: its first entry fires
  * onEnter and then onReady right away. onReady still fires once per step —

@@ -1,7 +1,5 @@
 /**
- * Persist surface beyond store's persist tests. New in the contract (Phase
- * 2.4); every case is what store's PersistManager and usePersist do by design
- * and is green on store:
+ * Persist surface beyond persist.test.ts:
  *
  *  - usePersist: mount hydrates and autosaves, unmount flushes the pending
  *    change and disables, a key change moves to the new key, StrictMode with a
@@ -21,7 +19,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { StrictMode } from "react";
 import { act, render, renderHook, screen } from "@testing-library/react";
-import { Palistor, defineList, localStorageDriver, sessionStorageDriver, useForm, usePersist } from "@impl";
+import { Palistor, defineList, localStorageDriver, sessionStorageDriver, useForm, usePersist } from "../../index";
 
 const flushPromises = () => new Promise<void>((r) => setTimeout(r, 0));
 const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));

@@ -1,6 +1,6 @@
 // The demo's "backend". Two sides use it:
 //
-// - the Server Component (page.cube.tsx) runs `queryEngineers` against
+// - the Server Component (page.tsx) runs `queryEngineers` against
 //   engineers.json, as it would query a database;
 // - the browser calls the fake endpoints below from the store's resolvers.
 //   They answer from memory after a delay and count their calls

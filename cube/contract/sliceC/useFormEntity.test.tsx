@@ -4,10 +4,7 @@
  */
 import { describe, it, expect, vi } from "vitest";
 import { renderHook, act } from "@testing-library/react";
-import { Palistor, useForm } from "@impl";
-
-/** Contract helper: store keeps `{ value }` leaf nodes in the registry, cube plain rows. */
-const leaf = (v: any) => (v && typeof v === "object" && "value" in v ? v.value : v);
+import { Palistor, useForm } from "../../index";
 
 /**
  * Config with a list + a separate edit template.
@@ -129,7 +126,7 @@ describe("useForm(entity, templateSelector)", () => {
     });
 
     expect(result.current.name.value).toBe("Alice Cooper");
-    expect(leaf((store.entityRegistry.get("u1") as any)?.name)).toBe("Alice Cooper");
+    expect((store.entityRegistry.get("u1") as any)?.name).toBe("Alice Cooper");
   });
 
   it("entity and list share the same leaf node — both update on write", () => {

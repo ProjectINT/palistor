@@ -1,6 +1,6 @@
 // The "backend" of /lists/customers. Two sides use it:
 //
-// - the Server Component (page.cube.tsx) reads the accounts, as it would
+// - the Server Component (page.tsx) reads the accounts, as it would
 //   query a database: they reach the store as `initialData`;
 // - the browser calls the fake endpoints from the store's resolvers. They
 //   answer from the JSON files after a delay and count their calls

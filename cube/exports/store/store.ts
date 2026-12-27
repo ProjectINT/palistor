@@ -1,11 +1,9 @@
-/**
- * `palistor/store/store` on the Cube core: the export list of
- * store/store/index.ts, runtime from cube/index.ts, types from the store.
- */
-export type { FieldState } from "../../../store/compute/index";
-export type { Resolve, NotifyFn } from "../../../store/resolvePipeline";
-export type { SubmitResult } from "../../../store/submitPipeline/submitPipeline";
+/** `palistor/store/store`: the class and the store-level types. */
 export type {
+  FieldState,
+  Resolve,
+  NotifyFn,
+  SubmitResult,
   Unsubscribe,
   MaybeComputed,
   MaybeTranslatable,
@@ -22,5 +20,5 @@ export type {
   ExtractValues,
   ProxyStoreOptions,
   ProxyStore,
-} from "../../../store/store/types";
+} from "../../types";
 export { Palistor } from "../../index";

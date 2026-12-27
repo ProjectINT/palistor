@@ -11,7 +11,7 @@
  * See GroupDepsMap.getTrackingWrap.
  */
 import { describe, it, expect } from "vitest";
-import { Palistor } from "@impl";
+import { Palistor } from "../../index";
 
 describe("cross-group group isVisible — targeted recompute", () => {
   it("a group's isVisible reacts to a sibling group's leaf", () => {

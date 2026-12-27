@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import type { Translate } from "../core";
+import type { ProxyStore, TranslateFn } from "../types";
 
 /**
  * Registers a translation function with a store (store.setTranslator on mount
@@ -10,10 +10,12 @@ import type { Translate } from "../core";
  * `description`, computed flags and `validate` then receive it; without one
  * they get the identity, so a label function returns its key.
  *
- * Only nodes whose translated output actually changes re-render on a switch
- * (store re-rendered every component that read any leaf).
+ * Only nodes whose translated output actually changes re-render on a switch.
  */
-export function useTranslator(store: { setTranslator(t: Translate | null): void }, translator: Translate): void {
+export function useTranslator<TConfig extends Record<string, any>>(
+  store: ProxyStore<TConfig>,
+  translator: TranslateFn,
+): void {
   useEffect(() => {
     store.setTranslator(translator);
     return () => {

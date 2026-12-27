@@ -1,11 +1,7 @@
 /**
  * List pagination (PaginationPlan.md, Phase 1 — paged mode, root lists).
- * Ported from store/pagination/pagination.test.ts (Phase 2.5): import from
- * @impl; cache internals through the slice shim (paging.ts); the resolve
- * manager's dep set / retrigger counter checks (B1, B2) dropped; F6 (store's
- * snapshot-proxy unit) cut. F1 (fieldMapping) was cut in 2.5 and came back
- * with step 2.6, its configs cast `as any` (an `any` map makes the config
- * validator reject every key; the store original was never type-checked).
+ * Cache internals are read through paging.ts. The F1 (fieldMapping) configs are
+ * cast `as any`: an `any` map makes the config validator reject every key.
  *
  *  A. Cache hits & navigation (no-resolver hot path, getters, tracking keys)
  *  B. queryKey invalidation (auto-deps, $context, unchanged value, re-key in place)
@@ -17,9 +13,8 @@
  *     nested lists, config validation, self-slot read)
  */
 import { describe, it, expect, vi } from "vitest";
-import { defineList, Palistor, type PageRequest } from "@impl";
-import { familyOf, LIST_SPREAD_KEYS, PAGINATION_SPREAD_KEYS, paging, trackKey } from "./paging";
-import { LOADING_ON_FIRST_READ } from "../impl";
+import { defineList, Palistor, type PageRequest } from "../../index";
+import { familyOf, LIST_SPREAD_KEYS, PAGINATION_SPREAD_KEYS, paging } from "./paging";
 
 function flushPromises() {
   return new Promise<void>((r) => setTimeout(r, 0));
@@ -101,8 +96,8 @@ function makeStore(opts: {
     context: opts.context,
   });
   const list = () => (store.proxy as any).users;
-  /** The pagination sidecar (store ListState.pagination, cube ListCube.pager). */
-  const pg = () => paging(store, list()).p;
+  /** The page cache (ListCube.pager). */
+  const pg = () => paging(list()).p;
   const ids = () => list().items.map((i: any) => i.id);
   return { store, list, pg, ids, resolver, calls, pending };
 }
@@ -129,11 +124,11 @@ describe("A. Cache hits & navigation", () => {
     expect(s.ids()).toEqual(ALL.slice(20, 40).map((u) => u.id));
 
     // Back to page 1: synchronous, no await, no resolver.
-    const before = s.store.getNodeVersion(trackKey(s.list()));
+    const before = s.store.getNodeVersion(s.list());
     s.list().setPage(1);
     expect(s.list().page).toBe(1);
     expect(s.ids()).toEqual(ALL.slice(0, 20).map((u) => u.id));
-    expect(s.store.getNodeVersion(trackKey(s.list()))).toBeGreaterThan(before);
+    expect(s.store.getNodeVersion(s.list())).toBeGreaterThan(before);
     await flushPromises();
     expect(s.resolver).toHaveBeenCalledTimes(2);
   });
@@ -172,7 +167,7 @@ describe("A. Cache hits & navigation", () => {
     const s = makeStore({ gate: true });
     const l = s.list();
     expect(l.isFetching).toBe(false);
-    expect(l.loading).toBe(LOADING_ON_FIRST_READ); // Cube: the read makes the first fetch due
+    expect(l.loading).toBe(true); // the read makes the first fetch due
     void l.items;
     await flushPromises();
     expect(l.isFetching).toBe(true);
@@ -508,7 +503,7 @@ describe("C. Races", () => {
     await flushPromises();
     expect(calls).toEqual(["User 4"]);
     expect(list.items.map((i: any) => i.id)).toEqual(["u4", "u40", "u41", "u42", "u43", "u44", "u45"]);
-    const p = paging(store, list).p;
+    const p = paging(list).p;
     expect(p.families.size).toBe(1);
     expect(p.currentQueryKey).toContain("User 4");
     // The refined family key matches the live values: a later notify is a no-op.
@@ -930,7 +925,7 @@ describe("F. Compat", () => {
     expect(Reflect.ownKeys(pl)).toEqual(LIST_SPREAD_KEYS);
     expect(pl.page).toBeUndefined();
     expect(pl.setPage).toBeUndefined();
-    expect(paging(plain, pl).p).toBeUndefined();
+    expect(paging(pl).p).toBeUndefined();
     void pl.items;
     await flushPromises();
     expect(pl.items.length).toBe(3);
@@ -1045,7 +1040,7 @@ describe("F. Compat", () => {
     const selfWarns = warn.mock.calls.filter((c) => String(c[0]).includes("reads its own slot"));
     expect(selfWarns.length).toBe(1);
     // The self slot is excluded from the queryKey — paging never re-keyed.
-    expect(paging(store, list).p.families.size).toBe(1);
+    expect(paging(list).p.families.size).toBe(1);
     warn.mockRestore();
   });
 });
