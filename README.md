@@ -8,6 +8,8 @@
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![react](https://img.shields.io/badge/react-%5E19-61dafb.svg)](https://react.dev)
 
+![Palistor Cube animation showing fields forming a user object with its own form actions](./docs/assets/palistor-cube-en.gif)
+
 > **Palistor 0.2** runs on the new Cube core and adds server rendering (`usePalistor`, `initialData`) and agent skills. Coming from 0.0.x: see [Migrating to 0.2](#migrating-to-02).
 
 **Palistor is a declarative MVVM-like framework for stateful, data-driven React interfaces.**

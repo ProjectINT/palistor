@@ -8,6 +8,8 @@
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![react](https://img.shields.io/badge/react-%5E19-61dafb.svg)](https://react.dev)
 
+![Как поля в Palistor Cube образуют объект user с действиями формы](./docs/assets/palistor-cube-ru.gif)
+
 > **Palistor 0.2** работает на новом ядре Cube; в нём появились серверный рендер (`usePalistor`, `initialData`) и скиллы для агентов. Переход с 0.0.x — в разделе [Миграция на 0.2](#миграция-на-02).
 
 **Palistor — декларативный MVVM like фреймворк для stateful, data-driven интерфейсов на React.**
