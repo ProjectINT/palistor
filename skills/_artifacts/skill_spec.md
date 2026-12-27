@@ -187,9 +187,9 @@ Decisions that belong to the maintainer. None blocks the skills; each states wha
 
 | Skill | Question | Status |
 | --- | --- | --- |
-| `palistor` | Should a hidden field or group be exempt from submit validation? Today it is validated in both implementations, so the README quick start (a hidden `passport` group with a required field) cannot submit for a card payment. The skills document the current behavior and the same-predicate workaround | open |
+| `palistor` | Should a hidden field or group be exempt from submit validation? Cube validates hidden form fields. The README quick start puts a branch-only rule into the field's own `validate`; the core skill uses the same predicate for visibility and requiredness. | open |
 | `palistor` | Which release first ships the skills? `metadata.library_version` is the current `package.json` version; run `intent validate --set-version <version>` before that release | resolved 2026-12-26: 0.2.0 is the first regular release with the skills (the maintainer's decision); 0.1 was published as prereleases only |
-| `palistor` | `setValues` and formatters: README and JSDoc say formatters are skipped, the runtime runs them | open |
+| `palistor` | `GroupProxyNode.setValues` JSDoc still says formatters are skipped. The README and skill describe the formatters that Cube runs. | open |
 | `palistor` | `ProxyStore.setContext` JSDoc says "replaces wholesale"; the runtime (and the README) merge | open |
 | all | Public types live in `store/**`; when `store/` is removed (Cube plan, Phase 4) the `sources` of all four skills must be remapped | resolved 2026-12-25: the types live in `cube/types/**`, the `sources` of the five skills point there |
 | all | The package is also published to GitHub Packages as `@projectint/palistor`; every example imports from `"palistor"` | open |
@@ -939,3 +939,16 @@ of exports is the same, 80 names at the root (`cube/contract/surface.test.tsx`).
 
 The release that ships this is `0.2.0` (the maintainer's decision, 2026-12-26): `intent validate
 --set-version 0.2.0` set the five skills, the "Targets" line follows. No guidance changed with it.
+
+### README review — 2026-12-26, Palistor 0.2.0
+
+Reviewed both READMEs against `115bacc`. No runtime or public API change. The review also drafted a
+shorter rewrite of both READMEs; the maintainer did not keep it (2026-12-27). The READMEs keep the text
+of `115bacc`, with the statements about what a persisted snapshot holds corrected from this review.
+`docs/assets/**` (the README animations merged from `main`, #31) is added to `review.ignore`: an
+illustration cannot change behavior a skill describes.
+
+- The core integrations example isolates order drafts and accounts for empty `pick`. The list references distinguish restoring filter and sort controls from saving query metadata. `cube/core/persist.ts` selects top-level values before adding page windows. `cube/core/pagination.ts` can include excluded dependencies and context in those windows.
+- The flow guide covers repeated entry, preloaded steps, a resolver waiting for context and clearing the draft on a successful step submit. Evidence includes `cube/core/flow.ts`, `cube/core/resolve.ts`, `cube/core/cube.ts` and `cube/ssr/initialDataFlow.test.ts`. The skill tree tracks the additional sources.
+- Intent validated five skills. The existing task suite passed 58 checks and rejected 17 expected mistakes. Temporary tests covered draft isolation, saved query data, step entry while waiting for context and draft clearing after step submit.
+- A fresh consumer used the packed package with `palistor init` and read the core and list skills, including integrations and pagination. It kept the note and rows with `pick` and disabled window persistence. The same check accepted that solution and rejected the original, which exposed the query and account ID. This was one draft task. No new discovery or independent flow evaluation was run.

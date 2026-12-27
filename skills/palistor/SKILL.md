@@ -32,6 +32,7 @@ sources:
   - 'ProjectINT/palistor:cube/core/node.ts'
   - 'ProjectINT/palistor:cube/core/resolve.ts'
   - 'ProjectINT/palistor:cube/core/persist.ts'
+  - 'ProjectINT/palistor:cube/core/pagination.ts'
   - 'ProjectINT/palistor:cube/core/hub.ts'
   - 'ProjectINT/palistor:cube/react/*.ts'
   - 'ProjectINT/palistor:cube/types/react.ts'
