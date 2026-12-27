@@ -69,7 +69,7 @@ How it runs:
 - `items`, `map`, `length` and iteration follow the sort; `map`'s `index` is the position on screen. `getById`, `getValues()`, `dirty`, `store.getValues()` and the submit payload keep the list's own order. With a client filter, the filter narrows the sorted rows and keeps their order.
 - A client sort calls no resolver: a sort change requests nothing, and the resolver's `ctx.sort.by` is empty.
 - Re-rendering: a header that calls `useForm(sort)` re-renders when the sort state changes. When the order changes, the list component re-renders, and with it the headers and every row component, unless the row is wrapped in `React.memo` (the row node is the same object from render to render, so `memo` keeps unchanged rows out). A value edit re-renders that row only. A sort change that leaves the order as it was re-renders the headers alone.
-- The sort is outside the form: not in `getValues()`, the submit payload or a persisted draft, and `store.reset()` keeps it. `sort.reset()` returns to `$default`, `sort.clear()` to no sort.
+- The sort stays outside `getValues()` and the submit payload. `store.reset()` keeps it. `sort.reset()` returns to `$default` and `sort.clear()` removes sorting.
 
 Source: `cube/core/sort.test.ts` ("toggle", "a projection over the membership", "the resolver", "outside the form"), `cube/react/sort.react.test.tsx` ("a sortable table: who re-renders", with a `memo` row), `cube/core/listCube.ts` (`visibleIds`).
 
@@ -275,7 +275,7 @@ export const orders = defineList<Order>({
 - Without a server sort (nothing sorted), `ctx.queryKey` and `ctx.page.queryKey` are what a list without a sort block gets.
 - With a server filter: a sort change while a filter field's `debounce` is running carries the pending value in the same request, and the debounce then sends nothing (`filter.isPending` stays `true` until it runs out). There is no public way to group a filter change and a sort change: `filter.set(…)` or `filter.apply()` followed by `sort.toggle(…)` in one handler is two requests (on a paginated list the second replaces the first; a plain list runs once more after the first run lands).
 - `initialData` answers the sort the store starts with: the rows must already be in the `$default` order. There is no request after construction, and the first sort change is one request. See the `palistor-ssr` skill.
-- The sort state is never persisted. A window saved by `usePersist` under another sort is not restored for a store that starts at `$default`: it fetches.
+- A [saved page window](pagination.md#persist-suspense-nested-lists) can include the `$sort` key for query matching. It does not restore the control. A store starting at `$default` fetches if the saved query had another sort.
 - A custom `pagination.queryKey` replaces the whole automatic key, the sort included: a sort change then sends no request, and the rows keep their old order under the new header. Do not combine a server sort with `queryKey`.
 
 Source: `cube/core/sort.ts` (header, `serverKey`, `request`, `launch`, `markIssued`, `check`), `cube/core/pagination.ts` (`SORT_DEP`, `commitKeys`, `invalidate`, `keyFromPairs`, `retrigger`), `cube/core/resolve.ts` (`invalidate`), `cube/core/listCube.ts` (`resolveContext`), `cube/core/restore.ts`, `cube/core/sortServer.test.ts`, `cube/ssr/initialDataLists.test.tsx` ("initialData: a paginated list with a server sort"); `queryKey`: `cube/core/pagination.ts` (`computeKey`) and a release-audit probe; two requests for a filter change and a sort change in one handler, and one request per quick press on a paginated list: authoring probe.
@@ -294,7 +294,7 @@ Source: `cube/types/store.ts` (`SortProxyNode`, `SortKey`, `ListProxyNode.sort`,
 
 - One sort key at a time. `by` is an array so that a multi-column sort can be added later.
 - Root lists only: a `sort` block on a list nested in a row is ignored with a console warning.
-- The sort state is not persisted and has no slot in `initialData`: set the starting sort with `$default`.
+- Set the starting sort with `$default`. Neither `usePersist` nor `initialData` initializes the sort control.
 - A `fieldMapping` leaves the block as written: its keys and options are not field props.
 
 Source: `cube/core/sort.ts` (`warnNestedSorts`, header comment), `cube/core/sort.test.ts` ("a sort on a nested (per-entity) list is ignored with a warning", "fieldMapping").

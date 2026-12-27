@@ -60,6 +60,7 @@ skills:
       - "submit / reset / setValues on the root, a group or a field; SubmitResult"
       - "group resolve (async loading); onError(error, { notify, t }) and its two strict-TypeScript forms; a group has no reload / resolveStatus / error"
       - "usePersist, useTranslator, useNotifier, useStoreContext"
+      - "What pick and omit select, how to isolate drafts by record and when saved page metadata includes dependencies"
       - "ExtractValues, DeepPartialValues, PalistorProxy, FieldProxyNode"
       - "routing to the four sub-skills"
     tasks:
@@ -168,6 +169,7 @@ skills:
       - "filter Apply mode: $apply: \"manual\" / apply per field, drafts vs applied values, filter.apply() / revert() / isDraft / applied, useForm(props.filter)"
       - "sort block: sort: true or named fields (true, { by }, { compare }, { param }), $default, $locale, $server; list.sort (toggle, set, clear, reset, refresh, dirOf, sortDescriptor / onSortChange); the client order as a snapshot; the server class (ctx.sort, one request per change, $sort in the page key); SortProxyNode / SortKey typing"
       - "resolve.pagination: paged, infinite, cursor; page cache; PagedResult and ctx.page; nextCursor: null ends a cursor / infinite feed"
+      - "Save rows without the page window and its query dependencies using resolve.pagination.persist: false"
       - "lists nested in a row: filled by their own resolver, add / setItems or initialData (not by the outer resolver); dirty goes up to the owner row, its list and the form; store.reset() returns them to the loaded rows and requests nothing"
       - "list onError(error, { notify, t }): the cast form inside defineList"
       - "PalistorRef, PalistorList, InferEntity, TemplateConfig, ListResolver"
@@ -409,7 +411,7 @@ skills:
       - "step status and the steps collection"
       - "branching through a step isVisible"
       - "step entry lifecycle: onEnter, resolve, onReady (not entered without `window` until store.start(); in a usePalistor store the first step is entered after the component's first commit)"
-      - "persisted navigation"
+      - "Step entry with initialData or missing contextDeps, persisted navigation and draft clearing on a successful step submit"
       - "FlowProxyNode, FlowStepProxy, FlowStepsProxy, FlowValues, StepStatus, FlowError"
     tasks:
       - "Build a multi-step wizard with next and back navigation"
@@ -725,15 +727,15 @@ cross_references:
 gaps:
   - skill: palistor
     question: "Should a hidden field (or a hidden group) be exempt from submit validation?"
-    context: "Today it is validated in both implementations; the README quick start (a hidden `passport` group with a required field) therefore cannot submit for a card payment. The skills document the current behavior and the same-predicate workaround."
+    context: "Cube validates hidden form fields. The old payment example could block submission on a hidden passport field. The 0.2 README quick start puts a branch-only rule into the field's own validate; the skill uses one predicate for visibility and requiredness. The question of changing validation remains open."
     status: open
   - skill: palistor
     question: "Which release first ships the skills?"
     context: "0.2.0 is the first regular release with them (the maintainer's decision, 2026-12-26); 0.1 was published as prereleases only. `intent validate --set-version 0.2.0` set the five skills."
     status: resolved
   - skill: palistor
-    question: "setValues and formatters: the README and the JSDoc say formatters are skipped, the runtime runs them."
-    context: "The skills state the runtime behavior. One of the two has to change."
+    question: "Should the GroupProxyNode.setValues JSDoc be aligned with Cube?"
+    context: "The README and skills document that formatters run. The JSDoc in cube/types/store.ts still says they are skipped."
     status: open
   - skill: palistor
     question: "Type files move when store/ is removed (Cube plan, Phase 4)."

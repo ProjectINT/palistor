@@ -224,7 +224,7 @@ These throw when the store is created:
 Other limits:
 
 - A `filter` block on a list nested inside a row is ignored with a console warning.
-- Filter values are not persisted by `usePersist`. `$persist` is accepted and has no effect.
+- `usePersist` does not restore filter controls. `$persist` is accepted and ignored. Before saving a paginated list, [check its query metadata](pagination.md#persist-suspense-nested-lists). The saved `$filter` key can include the search text.
 - With `fieldMapping`, filter field configs are written and read in the mapped names, like form fields. A mapping that renames a prop to a list key such as `values` or `filter` throws when the store is created.
 
 Source for the manual-mode rules: `cube/core/filter.ts` (`normalize`, `FILTER_BUILTINS`), `cube/core/filterApply.test.ts` ("dead or invalid apply config throws at construction").

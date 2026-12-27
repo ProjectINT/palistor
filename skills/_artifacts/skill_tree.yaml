@@ -22,6 +22,7 @@ review:
     - '.gitignore'
     - 'LICENSE'
     - '*.png'
+    - 'docs/assets/**'
     - '*.svg'
     - 'README.md'
     - 'README.ru.md'
@@ -60,6 +61,7 @@ skills:
       - ProjectINT/palistor:cube/core/node.ts
       - ProjectINT/palistor:cube/core/resolve.ts
       - ProjectINT/palistor:cube/core/persist.ts
+      - ProjectINT/palistor:cube/core/pagination.ts
       - ProjectINT/palistor:cube/core/hub.ts
       - ProjectINT/palistor:cube/react/*.ts
       - ProjectINT/palistor:cube/types/react.ts
@@ -108,6 +110,7 @@ skills:
       - ProjectINT/palistor:cube/core/filter.ts
       - ProjectINT/palistor:cube/core/sort.ts
       - ProjectINT/palistor:cube/core/pagination.ts
+      - ProjectINT/palistor:cube/core/persist.ts
       - ProjectINT/palistor:cube/core/resolve.ts
       - ProjectINT/palistor:cube/core/node.ts
       - ProjectINT/palistor:cube/core/hub.ts
@@ -148,6 +151,9 @@ skills:
     sources:
       - ProjectINT/palistor:cube/defineFlow.ts
       - ProjectINT/palistor:cube/core/flow.ts
+      - ProjectINT/palistor:cube/core/cube.ts
+      - ProjectINT/palistor:cube/core/resolve.ts
+      - ProjectINT/palistor:cube/core/persist.ts
       - ProjectINT/palistor:cube/react/usePalistor.ts
       - ProjectINT/palistor:cube/types/flow.ts
     references:

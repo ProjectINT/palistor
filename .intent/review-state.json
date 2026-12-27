@@ -19,25 +19,28 @@
       ]
     },
     "skill:skills/palistor-flows/SKILL.md": {
-      "fingerprint": "6690da48806a9c4ce3e3fb57a3a066d7d8a658e2a95d9f03a3f47a5a6ccde7ce",
+      "fingerprint": "ea95b680b29626061b2b0d02de2e8834a51338a0c0509e3021381a6118051d93",
       "snapshot": {
+        "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
         "cube/core/flow.ts": "c4b4b0fa8aa0f75cb39f7917493886e2c55105ac23361b00a10f387f475bab1c",
+        "cube/core/persist.ts": "bff226106f9830fa15e7c11fb37dc9047103366a8dcdbe03d5d7ac64447d2cdf",
+        "cube/core/resolve.ts": "3fb87a92acb0ea23e0eb032f4dccc446b5a616ec5814000f6877e5db013908dd",
         "cube/defineFlow.ts": "d4d414de5e5373cfe29eae4b6c43f47ab515ab01107dd38c205d83729f02e6c4",
         "cube/react/usePalistor.ts": "6e871205c8c315094311159dd42b0e683fa3892002b4699731492b12590145b1",
         "cube/types/flow.ts": "fe1b347d1783c9cb6f7c609767f29a7de6d9632214549e4f76ab823cc4ea5baa",
-        "skills/palistor-flows/SKILL.md": "4291df09fc52a6489d369ec3cf6dca54af0669116f5f27549dbb9bdd74eb30e6",
+        "skills/palistor-flows/SKILL.md": "e17bfbd69aba777e81daf1126fcc06dd73a47a16da96a43811eca13d6c1da41a",
         "skills/palistor-flows/references/flow-api.md": "cb851933afdb9924fc92098cdbed18b67365f8372b83c1ab215b39a028ebb0c9"
       },
-      "head": "5c2afba9dbd710a738550740f2e710bbef6e002d",
-      "outcome": "no-change",
-      "reason": "Release-only change for 0.2.0: metadata.library_version. The guidance was reviewed against these sources in the review recorded with 5c2afba; since then the library changed in one comment of cube/core/index.ts.",
+      "head": "115bacc665e79aa548fea70877d6acfd5bfbc2ee",
+      "outcome": "updated",
+      "reason": "Document when step entry calls onReady, including a cached step, initialData and a resolver waiting for context. A successful step submit clears the shared draft.",
       "evidence": [
-        "git diff 5c2afba -- cube skills",
-        "On 0.2.0: npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed), npm pack --dry-run (193 files, skills/palistor*/** only). Fresh consumer session: not run, no guidance changed."
+        "cube/core/flow.ts enterCurrent, cube/core/resolve.ts park, cube/core/cube.ts submit and cube/core/persist.ts clear at 115bacc. cube/ssr/initialDataFlow.test.ts and the flow task passed. A temporary test observed onReady before a delayed request and an empty draft after successful step submission. No independent flow session.",
+        "Palistor 0.2.0 at 115bacc. Library runtime unchanged. npm run typecheck and typecheck:skills passed. npm test passed 1289 with 1 todo. test:skills passed 58 with 17 expected failures. test:cli passed 21. intent validate skills passed all 5."
       ]
     },
     "skill:skills/palistor-lists/SKILL.md": {
-      "fingerprint": "fa86d2abf09867073e1fc2b396bccefb1c0d3c8bc61158798b9407f35fef0d06",
+      "fingerprint": "a11f7cc60112e6a945a81f78ba5a8d9e5569a2b7e72c8d34776b9dd2d5039df7",
       "snapshot": {
         "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
         "cube/core/filter.ts": "e127351bb5e165743000d9307ea6f59e13dfe1776f94cd124f8dc88aa6fb7424",
@@ -45,6 +48,7 @@
         "cube/core/listCube.ts": "613665819048fadd89494ea90d04f69e1d0b245668ab0806887ca912da76f3de",
         "cube/core/node.ts": "cabf473b90a634f0dbfabe0016fb0c9ce1eb33882493c6ff75eb3f93ac93426f",
         "cube/core/pagination.ts": "996f766463eccc4ad73a095e37d843d851494d63f3b42d267aab437c1cc3514a",
+        "cube/core/persist.ts": "bff226106f9830fa15e7c11fb37dc9047103366a8dcdbe03d5d7ac64447d2cdf",
         "cube/core/registry.ts": "7f559b573c14eefe05e64d7e53333779224b29c805bd5f7fa3a4e8765b1bdd42",
         "cube/core/resolve.ts": "3fb87a92acb0ea23e0eb032f4dccc446b5a616ec5814000f6877e5db013908dd",
         "cube/core/sort.ts": "e78c8b67e1515a55c9040271e5327524d925beb3eb45f92d09a40a78926cb315",
@@ -53,28 +57,29 @@
         "cube/react/usePalistor.ts": "6e871205c8c315094311159dd42b0e683fa3892002b4699731492b12590145b1",
         "cube/types/react.ts": "5b10079571b57ba958774a08048d40a80e2dd5cd88555ede1a7f07cd794a9f49",
         "cube/types/store.ts": "608dea18ea97ef4bbba102ea79e427f26c1229dbbeec86e0aacfe2917a3d0056",
-        "skills/palistor-lists/SKILL.md": "8efa8597f81ca8c6a053b7252b21b08b3422865ea65572ee9b728501bd5b68c4",
+        "skills/palistor-lists/SKILL.md": "277e608d4a304705b8301b7b1695475f60c79532e37621a05e27504eff52ebb3",
         "skills/palistor-lists/references/entity-editing.md": "e145b654f3d67b60af057c861c4e2213523fdd658c4284691faa3f0d51ee7fa6",
-        "skills/palistor-lists/references/filtering.md": "9453424fa398bb996ac096335cfcbff04f6a8ca97d104ea076e08c714e1f303f",
+        "skills/palistor-lists/references/filtering.md": "4350c498af6fc96e0c2de110f68965b3cbcc4be049f680c989f0a6ddd8f861b7",
         "skills/palistor-lists/references/list-api.md": "e508e01ac35a6f7650889764024ecb5e7d39d2936ca18493cd4bb8f2259edca4",
-        "skills/palistor-lists/references/pagination.md": "9fad42455ed32b693b567c7b1c5fb496723068312f9c611544bb57fc5077aeb3",
-        "skills/palistor-lists/references/sorting.md": "8d3cb68837eab8a5dc373c2a8dce8ced38fbd84b3f197b1280f8f6c10e91f4cf"
+        "skills/palistor-lists/references/pagination.md": "5ba1fd30b49ec506f6dbbf7e89648b9320a33d14ac471efa0ed4474a95cdeefc",
+        "skills/palistor-lists/references/sorting.md": "a6d493e4e26c5017a72d99bf20c5dc0a40c5ed2284d847d857870139876639ec"
       },
-      "head": "5c2afba9dbd710a738550740f2e710bbef6e002d",
-      "outcome": "no-change",
-      "reason": "Release-only change for 0.2.0: metadata.library_version. The guidance was reviewed against these sources in the review recorded with 5c2afba; since then the library changed in one comment of cube/core/index.ts.",
+      "head": "115bacc665e79aa548fea70877d6acfd5bfbc2ee",
+      "outcome": "updated",
+      "reason": "Distinguish controls restored at defaults from values saved in page metadata. The filter and sort keys, context and other query dependencies can appear in a persisted window.",
       "evidence": [
-        "git diff 5c2afba -- cube skills",
-        "On 0.2.0: npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed), npm pack --dry-run (193 files, skills/palistor*/** only). Fresh consumer session: not run, no guidance changed."
+        "cube/core/persist.ts withPages and cube/core/pagination.ts readDep and serialize at 115bacc. A temporary test observed $filter, $sort, a context value and an excluded field in __pagination. A fresh consumer used the installed pagination guidance and kept rows while excluding query data. No independent sort or filter session.",
+        "Palistor 0.2.0 at 115bacc. Library runtime unchanged. npm run typecheck and typecheck:skills passed. npm test passed 1289 with 1 todo. test:skills passed 58 with 17 expected failures. test:cli passed 21. intent validate skills passed all 5."
       ]
     },
     "skill:skills/palistor/SKILL.md": {
-      "fingerprint": "8c359613796fe24e04b5f26ce396726ff57669a394624801afc9c235e94294cf",
+      "fingerprint": "26a06cc3f858ff5e696b79e5a0314e836ec376d074e1bf07114d71e64a695524",
       "snapshot": {
         "cube/core/config.ts": "606a8821b0ef9527faf6a9eca5bbc17bb7fff5646a38af5d579901c75cca111c",
         "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
         "cube/core/hub.ts": "186f0bb70456361d64ea47c6903a4c080b3fd0cd3c19c3fda0ef3b973bb009c2",
         "cube/core/node.ts": "cabf473b90a634f0dbfabe0016fb0c9ce1eb33882493c6ff75eb3f93ac93426f",
+        "cube/core/pagination.ts": "996f766463eccc4ad73a095e37d843d851494d63f3b42d267aab437c1cc3514a",
         "cube/core/persist.ts": "bff226106f9830fa15e7c11fb37dc9047103366a8dcdbe03d5d7ac64447d2cdf",
         "cube/core/resolve.ts": "3fb87a92acb0ea23e0eb032f4dccc446b5a616ec5814000f6877e5db013908dd",
         "cube/index.ts": "2517145043963b5810b8b3b067083be1a412ec4101a53e8f3f8267d314eecbcc",
@@ -91,23 +96,23 @@
         "cube/types/resolve.ts": "6638febaa9256a84d78575d8e8b5f33822a892a6c2aab2cd22f0fa8c9937ca6d",
         "cube/types/store.ts": "608dea18ea97ef4bbba102ea79e427f26c1229dbbeec86e0aacfe2917a3d0056",
         "index.ts": "58231f3cd8efe0a1ce1e17a34d04a89c2c92a82ffce79b6be62c92b1883cfabe",
-        "skills/palistor/SKILL.md": "aaad8d250f70c895c47a7d46fb67485c8bf41a5b2b26fc836652a32ec08727db",
+        "skills/palistor/SKILL.md": "9d98ca96755ddd9ff8e6ba25dbdb31a86141c779b56ef7181297efe1ee41ceb8",
         "skills/palistor/references/async-resolve.md": "1e5250fe3e57b396f5ac2c7d7bcade66c3a7b8c7d78ac5730badf2356dc94437",
         "skills/palistor/references/config-options.md": "b93f57bdda71385a371e683a70c3e9a4c06d1677b86ffe4796bf96716f1f34cf",
-        "skills/palistor/references/integrations.md": "5531b9a2a7dfa4d66cd9a59784ef275bfd23d5e4878eb898de62ee733af075fe",
+        "skills/palistor/references/integrations.md": "0f3ce2d4adc1e81e8f822fc81d34fbbb404204416fe671f37df240e99c76e17a",
         "skills/palistor/references/proxy-api.md": "3465a8b2727464cd6dee28758e3ed1b21897faa6a38561b2167a906f4934b1ff",
         "skills/palistor/references/typescript.md": "db1986233148f4b5d5de5770ab6b88ad08b3d885b1933f867f54e2a157aa80ef"
       },
-      "head": "5c2afba9dbd710a738550740f2e710bbef6e002d",
-      "outcome": "no-change",
-      "reason": "Release-only change for 0.2.0: metadata.library_version and the 'Targets palistor v' line. The guidance was reviewed against these sources in the review recorded with 5c2afba; since then the library changed in one comment of cube/core/index.ts.",
+      "head": "115bacc665e79aa548fea70877d6acfd5bfbc2ee",
+      "outcome": "updated",
+      "reason": "Use a fresh store per order draft and explain the limits of pick, omit and context exclusion. A nonempty pick filters form values before the store attaches page windows and navigation.",
       "evidence": [
-        "git diff 5c2afba -- cube skills",
-        "On 0.2.0: npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed), npm pack --dry-run (193 files, skills/palistor*/** only). Fresh consumer session: not run, no guidance changed."
+        "cube/core/persist.ts values and withPages, cube/core/pagination.ts serialize and cube/react/usePersist.ts at 115bacc. A component test switched orders and restored the first note. A fresh consumer read the installed integrations and pagination references after palistor init. Its draft passed the same privacy, row retention and refetch checks that rejected the original.",
+        "Palistor 0.2.0 at 115bacc. Library runtime unchanged. npm run typecheck and typecheck:skills passed. npm test passed 1289 with 1 todo. test:skills passed 58 with 17 expected failures. test:cli passed 21. intent validate skills passed all 5."
       ]
     },
     "planning:skills/_artifacts": {
-      "fingerprint": "56614c221d22dc830a1996e44a0f0b8381ba573efb48f2e5abeeb688eb283d4b",
+      "fingerprint": "7b32157629d418b0ada0fc67167e25f72e31deb67236ad75f54f9a45318e9b7c",
       "snapshot": {
         "cube/core/config.ts": "606a8821b0ef9527faf6a9eca5bbc17bb7fff5646a38af5d579901c75cca111c",
         "cube/core/cube.ts": "b8358be268e239c384d0d99ddd4c85242a4d6ffc4a6840cd2dffa10285e5dbfc",
@@ -142,32 +147,33 @@
         "cube/types/resolve.ts": "6638febaa9256a84d78575d8e8b5f33822a892a6c2aab2cd22f0fa8c9937ca6d",
         "cube/types/store.ts": "608dea18ea97ef4bbba102ea79e427f26c1229dbbeec86e0aacfe2917a3d0056",
         "index.ts": "58231f3cd8efe0a1ce1e17a34d04a89c2c92a82ffce79b6be62c92b1883cfabe",
-        "skills/_artifacts/domain_map.yaml": "ab3c7582c4638213309d6c97a65e1c0a5bb5487e9fe1c5b2153a99c470484ebd",
-        "skills/_artifacts/skill_spec.md": "cd178c3c49a75b5c8f6bf04942beed14bdc8f8cd9ce724ef611afb06833f7047",
-        "skills/_artifacts/skill_tree.yaml": "7b12f190a9218d012b23acb87282564b409aa1e1c738afba8035642309994955",
+        "skills/_artifacts/domain_map.yaml": "9959b955c5b6343b303abbe180e4e5d3f7458b8e94c2cfb37a6538c6d323e29b",
+        "skills/_artifacts/skill_spec.md": "f24b6b13492c500fb5b5b23b14ff2253d8d1bf4881628a9fb8fb191d6e260282",
+        "skills/_artifacts/skill_tree.yaml": "1a633da085303bacc0dbe5551be06002e42b67f6c2b2304ac349c3f1b38f1b25",
         "skills/palistor-field-mapping/SKILL.md": "08432a4f56c733791086aa152061159ed62865bd336681453b04794beb102dd4",
-        "skills/palistor-flows/SKILL.md": "4291df09fc52a6489d369ec3cf6dca54af0669116f5f27549dbb9bdd74eb30e6",
+        "skills/palistor-flows/SKILL.md": "e17bfbd69aba777e81daf1126fcc06dd73a47a16da96a43811eca13d6c1da41a",
         "skills/palistor-flows/references/flow-api.md": "cb851933afdb9924fc92098cdbed18b67365f8372b83c1ab215b39a028ebb0c9",
-        "skills/palistor-lists/SKILL.md": "8efa8597f81ca8c6a053b7252b21b08b3422865ea65572ee9b728501bd5b68c4",
+        "skills/palistor-lists/SKILL.md": "277e608d4a304705b8301b7b1695475f60c79532e37621a05e27504eff52ebb3",
         "skills/palistor-lists/references/entity-editing.md": "e145b654f3d67b60af057c861c4e2213523fdd658c4284691faa3f0d51ee7fa6",
-        "skills/palistor-lists/references/filtering.md": "9453424fa398bb996ac096335cfcbff04f6a8ca97d104ea076e08c714e1f303f",
+        "skills/palistor-lists/references/filtering.md": "4350c498af6fc96e0c2de110f68965b3cbcc4be049f680c989f0a6ddd8f861b7",
         "skills/palistor-lists/references/list-api.md": "e508e01ac35a6f7650889764024ecb5e7d39d2936ca18493cd4bb8f2259edca4",
-        "skills/palistor-lists/references/pagination.md": "9fad42455ed32b693b567c7b1c5fb496723068312f9c611544bb57fc5077aeb3",
-        "skills/palistor-lists/references/sorting.md": "8d3cb68837eab8a5dc373c2a8dce8ced38fbd84b3f197b1280f8f6c10e91f4cf",
+        "skills/palistor-lists/references/pagination.md": "5ba1fd30b49ec506f6dbbf7e89648b9320a33d14ac471efa0ed4474a95cdeefc",
+        "skills/palistor-lists/references/sorting.md": "a6d493e4e26c5017a72d99bf20c5dc0a40c5ed2284d847d857870139876639ec",
         "skills/palistor-ssr/SKILL.md": "e2dccf597342e466bc10e2bef9c13bb75067c14e0d71196008b5a047d78bb799",
-        "skills/palistor/SKILL.md": "aaad8d250f70c895c47a7d46fb67485c8bf41a5b2b26fc836652a32ec08727db",
+        "skills/palistor/SKILL.md": "9d98ca96755ddd9ff8e6ba25dbdb31a86141c779b56ef7181297efe1ee41ceb8",
         "skills/palistor/references/async-resolve.md": "1e5250fe3e57b396f5ac2c7d7bcade66c3a7b8c7d78ac5730badf2356dc94437",
         "skills/palistor/references/config-options.md": "b93f57bdda71385a371e683a70c3e9a4c06d1677b86ffe4796bf96716f1f34cf",
-        "skills/palistor/references/integrations.md": "5531b9a2a7dfa4d66cd9a59784ef275bfd23d5e4878eb898de62ee733af075fe",
+        "skills/palistor/references/integrations.md": "0f3ce2d4adc1e81e8f822fc81d34fbbb404204416fe671f37df240e99c76e17a",
         "skills/palistor/references/proxy-api.md": "3465a8b2727464cd6dee28758e3ed1b21897faa6a38561b2167a906f4934b1ff",
         "skills/palistor/references/typescript.md": "db1986233148f4b5d5de5770ab6b88ad08b3d885b1933f867f54e2a157aa80ef"
       },
-      "head": "5c2afba9dbd710a738550740f2e710bbef6e002d",
+      "head": "6f736045dad7069e1b895b6b1f34ee09d64a2338",
       "outcome": "updated",
-      "reason": "skill_spec.md and domain_map.yaml: the question 'which release first ships the skills' is resolved (0.2.0, the maintainer's decision); the group resolve API and `t` in ResolveErrorContext are marked as planned and not in 0.2.0 (they were announced for 0.1); the 2026-12-25 section names the release. skill_tree.yaml stays accurate: no skill, source or reference changed.",
+      "reason": "The maintainer did not keep the shorter README rewrite drafted in the 2026-12-26 review, so the records no longer describe it: skill_spec.md and domain_map.yaml say what the kept README quick start does about hidden-field validation (a branch-only rule in the field's own validate), and the review section drops the count of the rewrite's examples. skill_tree.yaml adds docs/assets/** to review.ignore for the README animations merged from main (#31). Task boundaries, skill paths and the package version are unchanged.",
       "evidence": [
-        "git diff 5c2afba -- skills/_artifacts",
-        "On 0.2.0: npm test (94 files, 1289 passed, 1 todo), npm run typecheck, intent validate (5 skills), npm run typecheck:skills, npm run test:skills (58 passed, 17 expected failures), npm run test:cli (21 passed), npm pack --dry-run (193 files, skills/palistor*/** only). Fresh consumer session: not run, no guidance changed."
+        "git diff 115bacc -- skills/_artifacts README.md README.ru.md at 6f73604: the three planning files and four statements in each README about what a persisted snapshot holds.",
+        "cube/core/persist.ts withPages and cube/core/pagination.ts serialize and readDep at 6f73604. A temporary test (4 passed) found a context value, a form field left out by pick, the server filter's value and the server sort param in __pagination; with pagination.persist: false there was no __pagination and the rows stayed; with the list's key omitted nothing of the list was saved; after a reload the filter and the sort started at their defaults.",
+        "npm run typecheck:skills passed. npm run test:skills passed 58 with 17 expected failures. Both YAML files parse. No fresh-consumer run in this step: the skill guidance itself did not change after the runs recorded with the skill items."
       ]
     },
     "skill:skills/palistor-ssr/SKILL.md": {
